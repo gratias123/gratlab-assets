@@ -26,7 +26,7 @@
 
   const fmtSize = b => b > 1048576 ? (b / 1048576).toFixed(1) + ' Mo' : Math.max(1, Math.round(b / 1024)) + ' Ko';
   const fmtNum = n => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.0', '') + ' k' : String(n);
-  const fmtDate = s => new Date(s.replace(' ', 'T') + 'Z').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const fmtDate = s => new Date(s).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 
   // ----- État -----
   const state = { q: '', category: '', format: '', sort: 'recent', fav: false, page: 0, total: 0, hasMore: true, loading: false, token: 0 };
