@@ -1,68 +1,65 @@
 'use strict';
 const path = require('path');
-const fs = require('fs');
 const crypto = require('crypto');
 const express = require('express');
 const compression = require('compression');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
-const multer = require('multer');
-const os = require('os');
 
-const { db, DATA_DIR } = require('./db');
-const { ingest, CATEGORIES, FORMATS } = require('./lib/ingest');
+const { sb, bucket, publicUrl, baseUrl } = require('./lib/supabase');
+const { CATEGORIES, FORMATS, MAX_FILE_MB } = require('./lib/constants');
 
 const PORT = process.env.PORT || 3000;
-const ADMIN_TOKEN = process.env.ADMIN_TOKEN || '';
 const PAGE_SIZE = 24;
-const MAX_UPLOAD_MB = Number(process.env.MAX_UPLOAD_MB || 80);
+const ID_RE = /^[a-f0-9]{20}$/;
 
 const app = express();
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
 
+const supaOrigin = (() => { try { return new URL(baseUrl()).origin; } catch { return null; } })();
 app.use(helmet({
   contentSecurityPolicy: {
     useDefaults: true,
     directives: {
-      'img-src': ["'self'", 'data:', 'blob:'],
+      'img-src': ["'self'", 'data:', 'blob:', ...(supaOrigin ? [supaOrigin] : [])],
+      'connect-src': ["'self'", ...(supaOrigin ? [supaOrigin] : [])],
       'script-src': ["'self'"],
-      'style-src': ["'self'", "'unsafe-inline'"],
-      'font-src': ["'self'"]
+      'style-src': ["'self'", "'unsafe-inline'"]
     }
   },
-  crossOriginResourcePolicy: { policy: 'same-origin' }
+  crossOriginResourcePolicy: { policy: 'cross-origin' }
 }));
 app.use(compression());
-app.use(express.json({ limit: '10kb' }));
+app.use(express.json({ limit: '20kb' }));
 
 const apiLimiter = rateLimit({ windowMs: 60_000, limit: 240, standardHeaders: true, legacyHeaders: false });
 const dlLimiter = rateLimit({ windowMs: 60_000, limit: 60, standardHeaders: true, legacyHeaders: false });
-const writeLimiter = rateLimit({ windowMs: 60_000, limit: 20, standardHeaders: true, legacyHeaders: false });
+const writeLimiter = rateLimit({ windowMs: 60_000, limit: 30, standardHeaders: true, legacyHeaders: false });
 
 // ---------- Helpers ----------
-const SORTS = {
-  recent: 'a.created_at DESC, a.id DESC',
-  popular: 'a.downloads DESC, a.id DESC',
-  liked: 'a.likes DESC, a.id DESC'
-};
-
-function toFtsQuery(q) {
-  // Préfixe chaque terme ; supprime tout ce qui n'est pas lettre/chiffre (évite l'injection FTS)
-  const terms = String(q).normalize('NFC').split(/\s+/)
-    .map(t => t.replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean).slice(0, 8);
-  return terms.length ? terms.map(t => `"${t}"*`).join(' AND ') : '';
-}
+const ah = fn => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
+const fail = (status, message) => Object.assign(new Error(message), { status, expose: true });
+const cdn = (s, swr = 300) => `public, max-age=0, s-maxage=${s}, stale-while-revalidate=${swr}`;
 
 function publicAsset(r) {
+  const isPsd = r.format === 'psd';
   return {
     id: r.id, title: r.title, description: r.description, category: r.category,
-    tags: r.tags ? r.tags.split(',') : [], format: r.format,
+    tags: r.tags || [], format: r.format,
     width: r.width, height: r.height, size: r.size, color: r.color,
     downloads: r.downloads, likes: r.likes, createdAt: r.created_at,
-    thumb: `/thumbs/${r.thumb}`
+    thumb: publicUrl(r.thumb_path),
+    // Aperçu grand format : le fichier lui-même (sauf PSD, non affichable par un navigateur)
+    preview: !isPsd && r.file_path ? publicUrl(r.file_path) : publicUrl(r.thumb_path)
   };
 }
+
+const parseId = v => {
+  const id = Number(v);
+  if (!Number.isSafeInteger(id) || id < 1) throw fail(400, 'Identifiant invalide');
+  return id;
+};
 
 function safeEqual(a, b) {
   const ba = Buffer.from(a), bb = Buffer.from(b);
@@ -70,160 +67,148 @@ function safeEqual(a, b) {
 }
 
 function requireAdmin(req, res, next) {
+  const expected = process.env.ADMIN_TOKEN || '';
   const token = req.get('x-admin-token') || '';
-  if (!ADMIN_TOKEN || !safeEqual(token, ADMIN_TOKEN)) {
-    return res.status(401).json({ error: 'Accès refusé' });
-  }
+  if (!expected || !safeEqual(token, expected)) return res.status(401).json({ error: 'Accès refusé' });
   next();
 }
 
-// ---------- API ----------
+// ---------- API publique ----------
 app.use('/api', apiLimiter);
 
-app.get('/api/meta', (req, res) => {
-  const counts = db.prepare('SELECT category, COUNT(*) n FROM assets GROUP BY category').all();
-  const byCat = Object.fromEntries(counts.map(c => [c.category, c.n]));
-  const total = db.prepare('SELECT COUNT(*) n, COALESCE(SUM(downloads),0) d FROM assets').get();
-  const formats = db.prepare('SELECT format, COUNT(*) n FROM assets GROUP BY format').all();
-  res.set('Cache-Control', 'public, max-age=30');
+app.get('/api/meta', ah(async (req, res) => {
+  const { data, error } = await sb().from('ga_assets').select('category, format, downloads');
+  if (error) throw error;
+  const byCat = {}, byFmt = {};
+  let downloads = 0;
+  for (const r of data) {
+    byCat[r.category] = (byCat[r.category] || 0) + 1;
+    byFmt[r.format] = (byFmt[r.format] || 0) + 1;
+    downloads += r.downloads;
+  }
+  res.set('Cache-Control', cdn(60));
   res.json({
     categories: CATEGORIES.map(name => ({ name, count: byCat[name] || 0 })),
-    formats: formats.map(f => ({ name: f.format, count: f.n })),
-    total: total.n, downloads: total.d,
-    uploadEnabled: Boolean(ADMIN_TOKEN)
+    formats: Object.entries(byFmt).map(([name, count]) => ({ name, count })),
+    total: data.length, downloads,
+    uploadEnabled: Boolean(process.env.ADMIN_TOKEN)
   });
-});
+}));
 
-app.get('/api/assets', (req, res) => {
+app.get('/api/assets', ah(async (req, res) => {
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
-  const sort = SORTS[req.query.sort] ? req.query.sort : 'recent';
-  const where = [];
-  const params = {};
-
-  if (req.query.category && CATEGORIES.includes(req.query.category)) {
-    where.push('a.category = @category'); params.category = req.query.category;
-  }
-  if (req.query.format && FORMATS.has(String(req.query.format))) {
-    where.push('a.format = @format'); params.format = req.query.format;
-  }
+  const sort = ['recent', 'popular', 'liked'].includes(req.query.sort) ? req.query.sort : 'recent';
+  let ids = null;
   if (req.query.ids) {
-    const ids = String(req.query.ids).split(',').map(n => parseInt(n, 10)).filter(Number.isInteger).slice(0, 300);
-    where.push(`a.id IN (${ids.length ? ids.join(',') : '0'})`);
+    ids = String(req.query.ids).split(',').map(Number).filter(Number.isSafeInteger).slice(0, 300);
+    if (!ids.length) ids = [0];
   }
-  const fts = req.query.q ? toFtsQuery(req.query.q) : '';
-  if (fts) { where.push('a.id IN (SELECT rowid FROM assets_fts WHERE assets_fts MATCH @fts)'); params.fts = fts; }
-
-  const w = where.length ? 'WHERE ' + where.join(' AND ') : '';
-  const total = db.prepare(`SELECT COUNT(*) n FROM assets a ${w}`).get(params).n;
-  const rows = db.prepare(
-    `SELECT a.* FROM assets a ${w} ORDER BY ${SORTS[sort]} LIMIT @limit OFFSET @offset`
-  ).all({ ...params, limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE });
-
-  res.set('Cache-Control', 'public, max-age=15');
+  const { data, error } = await sb().rpc('ga_search_assets', {
+    q: String(req.query.q || '').slice(0, 100),
+    cat: CATEGORIES.includes(req.query.category) ? req.query.category : null,
+    fmt: FORMATS.has(String(req.query.format)) ? String(req.query.format) : null,
+    sort_by: sort, ids, lim: PAGE_SIZE, off: (page - 1) * PAGE_SIZE
+  });
+  if (error) throw error;
+  res.set('Cache-Control', ids ? 'no-store' : cdn(30));
   res.json({
-    items: rows.map(publicAsset),
-    page, pageSize: PAGE_SIZE, total,
-    hasMore: page * PAGE_SIZE < total
+    items: data.items.map(publicAsset),
+    page, pageSize: PAGE_SIZE, total: data.total,
+    hasMore: page * PAGE_SIZE < data.total
   });
-});
+}));
 
-app.get('/api/assets/:id', (req, res) => {
-  const id = parseInt(req.params.id, 10);
-  const row = db.prepare('SELECT * FROM assets WHERE id = ?').get(id);
-  if (!row) return res.status(404).json({ error: 'Introuvable' });
-  const similar = db.prepare(
-    'SELECT * FROM assets WHERE category = ? AND id != ? ORDER BY downloads DESC, id DESC LIMIT 8'
-  ).all(row.category, row.id);
-  res.json({ ...publicAsset(row), similar: similar.map(publicAsset) });
-});
+app.get('/api/assets/:id', ah(async (req, res) => {
+  const id = parseId(req.params.id);
+  const { data: row, error } = await sb().from('ga_assets').select('*').eq('id', id).maybeSingle();
+  if (error) throw error;
+  if (!row) throw fail(404, 'Introuvable');
+  const { data: similar } = await sb().from('ga_assets').select('*')
+    .eq('category', row.category).neq('id', id)
+    .order('downloads', { ascending: false }).order('id', { ascending: false }).limit(8);
+  res.set('Cache-Control', cdn(15));
+  res.json({ ...publicAsset(row), similar: (similar || []).map(publicAsset) });
+}));
 
-app.get('/api/assets/:id/download', dlLimiter, (req, res) => {
-  const id = parseInt(req.params.id, 10);
-  const row = db.prepare('SELECT * FROM assets WHERE id = ?').get(id);
-  if (!row) return res.status(404).json({ error: 'Introuvable' });
-  const file = path.join(DATA_DIR, 'files', row.filename);
-  if (!fs.existsSync(file)) return res.status(410).json({ error: 'Fichier indisponible' });
-  db.prepare('UPDATE assets SET downloads = downloads + 1 WHERE id = ?').run(id);
-  const nice = row.title.normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'asset';
-  res.download(file, `${nice}.${row.format}`);
-});
+// Compte le téléchargement puis redirige vers le CDN Supabase (le fichier ne transite pas par la fonction)
+app.get('/api/assets/:id/download', dlLimiter, ah(async (req, res) => {
+  const id = parseId(req.params.id);
+  const { data: row, error } = await sb().from('ga_assets').select('title, format, file_path').eq('id', id).maybeSingle();
+  if (error) throw error;
+  if (!row) throw fail(404, 'Introuvable');
+  await sb().rpc('ga_bump', { asset_id: id, col: 'downloads', delta: 1 });
+  const nice = row.title.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'asset';
+  res.set('Cache-Control', 'no-store');
+  res.redirect(302, `${publicUrl(row.file_path)}?download=${encodeURIComponent(`${nice}.${row.format}`)}`);
+}));
 
-app.post('/api/assets/:id/like', writeLimiter, (req, res) => {
-  const id = parseInt(req.params.id, 10);
-  const delta = req.body && req.body.undo ? -1 : 1;
-  const info = db.prepare(
-    'UPDATE assets SET likes = MAX(0, likes + ?) WHERE id = ?'
-  ).run(delta, id);
-  if (!info.changes) return res.status(404).json({ error: 'Introuvable' });
-  res.json({ likes: db.prepare('SELECT likes FROM assets WHERE id = ?').get(id).likes });
-});
+app.post('/api/assets/:id/like', writeLimiter, ah(async (req, res) => {
+  const id = parseId(req.params.id);
+  const { data, error } = await sb().rpc('ga_bump', { asset_id: id, col: 'likes', delta: req.body && req.body.undo ? -1 : 1 });
+  if (error) throw error;
+  if (data == null) throw fail(404, 'Introuvable');
+  res.json({ likes: data });
+}));
 
-// ---------- Upload (admin) ----------
-const upload = multer({
-  storage: multer.diskStorage({
-    destination: os.tmpdir(),
-    filename: (req, file, cb) => cb(null, 'up-' + crypto.randomBytes(8).toString('hex'))
-  }),
-  limits: { fileSize: MAX_UPLOAD_MB * 1024 * 1024, files: 2 }
-}).fields([{ name: 'file', maxCount: 1 }, { name: 'preview', maxCount: 1 }]);
+// ---------- Administration ----------
+// 1) URLs signées : le navigateur envoie les fichiers directement à Supabase (contourne la limite de 4,5 Mo des fonctions)
+app.post('/api/admin/upload-urls', writeLimiter, requireAdmin, ah(async (req, res) => {
+  const format = String((req.body && req.body.format) || '').toLowerCase().replace('jpeg', 'jpg');
+  if (!FORMATS.has(format)) throw fail(400, 'Format accepté : PNG, PSD, JPG, WEBP, SVG');
+  const id = crypto.randomBytes(10).toString('hex');
+  const filePath = `files/${id}.${format}`, thumbPath = `thumbs/${id}.webp`;
+  const [f, t] = await Promise.all([bucket().createSignedUploadUrl(filePath), bucket().createSignedUploadUrl(thumbPath)]);
+  if (f.error) throw f.error;
+  if (t.error) throw t.error;
+  res.json({ format, maxMb: MAX_FILE_MB, file: { path: filePath, url: f.data.signedUrl }, thumb: { path: thumbPath, url: t.data.signedUrl } });
+}));
 
-app.post('/api/assets', writeLimiter, requireAdmin, (req, res) => {
-  upload(req, res, async err => {
-    const cleanup = () => Object.values(req.files || {}).flat().forEach(f => fs.unlink(f.path, () => {}));
-    try {
-      if (err) throw new Error(err.code === 'LIMIT_FILE_SIZE' ? `Fichier trop lourd (max ${MAX_UPLOAD_MB} Mo)` : err.message);
-      const file = req.files && req.files.file && req.files.file[0];
-      if (!file) throw new Error('Fichier manquant');
+// 2) Enregistrement en base une fois les fichiers envoyés
+app.post('/api/admin/assets', writeLimiter, requireAdmin, ah(async (req, res) => {
+  const b = req.body || {};
+  const fm = /^files\/([a-f0-9]{20})\.(png|psd|jpg|webp|svg)$/.exec(String(b.filePath));
+  const tm = /^thumbs\/([a-f0-9]{20})\.webp$/.exec(String(b.thumbPath));
+  if (!fm || !tm || fm[1] !== tm[1] || fm[2] !== b.format) throw fail(400, 'Chemins de fichiers invalides');
+  const title = String(b.title || '').trim();
+  if (!title || title.length > 120) throw fail(400, 'Titre requis (120 caractères max)');
+  if (!CATEGORIES.includes(b.category)) throw fail(400, 'Catégorie invalide');
+  const int = (v, min, max) => Math.min(max, Math.max(min, Math.round(Number(v) || 0)));
 
-      const ext = path.extname(file.originalname).slice(1).toLowerCase().replace('jpeg', 'jpg');
-      if (!FORMATS.has(ext)) throw new Error('Format accepté : PNG, PSD, JPG, WEBP, SVG');
-      const preview = req.files.preview && req.files.preview[0];
-      if (ext === 'psd' && !preview) throw new Error('Un PSD nécessite une image d’aperçu (PNG/JPG)');
+  const [e1, e2] = await Promise.all([bucket().exists(b.filePath), bucket().exists(b.thumbPath)]);
+  if (!e1.data || !e2.data) throw fail(400, 'Fichier non reçu : relance l’envoi');
 
-      const { title, description, category, tags } = req.body;
-      if (!title || !title.trim()) throw new Error('Titre requis');
-      if (!CATEGORIES.includes(category)) throw new Error('Catégorie invalide');
+  const row = {
+    title, description: String(b.description || '').trim().slice(0, 600), category: b.category,
+    tags: (Array.isArray(b.tags) ? b.tags : []).map(t => String(t).trim().toLowerCase()).filter(Boolean).slice(0, 12),
+    format: b.format, file_path: b.filePath, thumb_path: b.thumbPath,
+    width: int(b.width, 0, 30000), height: int(b.height, 0, 30000), size: int(b.size, 0, MAX_FILE_MB * 1048576),
+    color: /^#[0-9a-f]{6}$/i.test(b.color) ? b.color : '#222222'
+  };
+  const { data, error } = await sb().from('ga_assets').insert(row).select('id').single();
+  if (error) { await bucket().remove([b.filePath, b.thumbPath]); throw error; }
+  res.status(201).json({ id: data.id });
+}));
 
-      const id = await ingest({
-        title, description, category, format: ext,
-        tags: String(tags || '').split(','),
-        srcPath: file.path,
-        previewPath: preview ? preview.path : undefined
-      });
-      cleanup();
-      res.status(201).json({ id });
-    } catch (e) {
-      cleanup();
-      res.status(400).json({ error: e.message });
-    }
-  });
-});
-
-app.delete('/api/assets/:id', writeLimiter, requireAdmin, (req, res) => {
-  const id = parseInt(req.params.id, 10);
-  const row = db.prepare('SELECT * FROM assets WHERE id = ?').get(id);
-  if (!row) return res.status(404).json({ error: 'Introuvable' });
-  db.prepare('DELETE FROM assets WHERE id = ?').run(id);
-  fs.unlink(path.join(DATA_DIR, 'files', row.filename), () => {});
-  fs.unlink(path.join(DATA_DIR, 'thumbs', row.thumb), () => {});
+app.delete('/api/assets/:id', writeLimiter, requireAdmin, ah(async (req, res) => {
+  const id = parseId(req.params.id);
+  const { data: row } = await sb().from('ga_assets').select('file_path, thumb_path').eq('id', id).maybeSingle();
+  if (!row) throw fail(404, 'Introuvable');
+  const { error } = await sb().from('ga_assets').delete().eq('id', id);
+  if (error) throw error;
+  await bucket().remove([row.file_path, row.thumb_path]);
   res.json({ ok: true });
-});
+}));
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'Route inconnue' }));
 
-// ---------- Fichiers statiques ----------
-app.use('/thumbs', express.static(path.join(DATA_DIR, 'thumbs'), {
-  maxAge: '30d', immutable: true, index: false, fallthrough: false
-}));
+// ---------- Statique (en local ; sur Vercel, public/ est servi par le CDN) ----------
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', extensions: ['html'] }));
-
-// Chaque asset a une URL partageable (/a/12) servie par la même page
 app.get('/a/:id', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
 app.use((err, req, res, next) => {
-  console.error(err);
-  res.status(500).json({ error: 'Erreur serveur' });
+  const status = err.status || 500;
+  if (status >= 500) console.error(err);
+  res.status(status).json({ error: status < 500 || err.expose ? err.message : 'Erreur serveur' });
 });
 
 if (require.main === module) {

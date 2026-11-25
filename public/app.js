@@ -218,7 +218,7 @@
     $('dCat').textContent = a.category;
     $('dTitle').textContent = a.title;
     $('dDesc').textContent = a.description;
-    const big = el('img', { src: a.thumb, alt: a.title, width: a.width, height: a.height });
+    const big = el('img', { src: a.preview || a.thumb, alt: a.title });
     $('dMedia').replaceChildren(big);
 
     const metaRow = (k, v) => el('div', {}, el('dt', { text: k }), el('dd', { text: v }));
@@ -309,19 +309,80 @@
     const f = e.target.files[0];
     $('uPreviewRow').hidden = !(f && /\.psd$/i.test(f.name));
   });
+  // --- Préparation côté navigateur : miniature WebP, dimensions, couleur dominante ---
+  const loadImg = file => new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => resolve({ img, url });
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Image illisible : ' + file.name)); };
+    img.src = url;
+  });
+  const toBlob = (canvas, type, q) => new Promise(r => canvas.toBlob(r, type, q));
+  async function prepare(imageFile) {
+    const { img, url } = await loadImg(imageFile);
+    const w = img.naturalWidth || 800, h = img.naturalHeight || 800;
+    const tw = Math.min(640, w), th = Math.max(1, Math.round(h * tw / w));
+    const c = document.createElement('canvas'); c.width = tw; c.height = th;
+    c.getContext('2d').drawImage(img, 0, 0, tw, th);
+    const s = document.createElement('canvas'); s.width = s.height = 8;
+    const sx = s.getContext('2d', { willReadFrequently: true }); sx.drawImage(img, 0, 0, 8, 8);
+    const px = sx.getImageData(0, 0, 8, 8).data; let r = 0, g = 0, b = 0;
+    for (let i = 0; i < px.length; i += 4) { r += px[i]; g += px[i + 1]; b += px[i + 2]; }
+    const n = px.length / 4, hex = v => Math.round(v / n).toString(16).padStart(2, '0');
+    const blob = await toBlob(c, 'image/webp', 0.78);
+    URL.revokeObjectURL(url);
+    if (!blob) throw new Error('Impossible de créer la miniature');
+    return { w, h, color: '#' + hex(r) + hex(g) + hex(b), thumb: blob };
+  }
+  async function psdSize(file) {
+    const v = new DataView(await file.slice(0, 26).arrayBuffer());
+    if (v.getUint32(0) !== 0x38425053) throw new Error('Fichier PSD invalide');
+    return { h: v.getUint32(14), w: v.getUint32(18) };
+  }
+  async function putSigned(url, blob, type, onFail) {
+    const body = new FormData(); body.append('cacheControl', '31536000'); body.append('', blob);
+    const r = await fetch(url, { method: 'PUT', body, headers: { 'x-upsert': 'false' } });
+    if (!r.ok) throw new Error(onFail + ' (' + r.status + ')');
+  }
+
   $('uForm').addEventListener('submit', async e => {
     e.preventDefault();
     const msg = $('uMsg'), btn = $('uSubmit');
     const fd = new FormData(e.target);
-    const token = fd.get('token'); fd.delete('token');
-    if (!fd.get('preview') || !fd.get('preview').size) fd.delete('preview');
-    btn.disabled = true; msg.className = 'u-msg'; msg.textContent = 'Envoi en cours…';
+    const token = fd.get('token'), file = fd.get('file'), prev = fd.get('preview');
+    const hasPrev = prev && prev.size;
+    const say = (t, err) => { msg.className = 'u-msg' + (err ? ' err' : ''); msg.textContent = t; };
+    btn.disabled = true;
     try {
-      await api('/api/assets', { method: 'POST', headers: { 'x-admin-token': token }, body: fd });
+      const ext = (file.name.split('.').pop() || '').toLowerCase().replace('jpeg', 'jpg');
+      const isPsd = ext === 'psd';
+      if (isPsd && !hasPrev) throw new Error('Un PSD nécessite une image d’aperçu (PNG/JPG)');
+      say('Préparation de l’aperçu…');
+      const info = await prepare(isPsd ? prev : file);
+      if (isPsd) { const d = await psdSize(file); info.w = d.w; info.h = d.h; }
+
+      say('Autorisation d’envoi…');
+      const auth = { 'content-type': 'application/json', 'x-admin-token': token };
+      const urls = await api('/api/admin/upload-urls', { method: 'POST', headers: auth, body: JSON.stringify({ format: ext }) });
+      if (file.size > urls.maxMb * 1048576) throw new Error(`Fichier trop lourd (max ${urls.maxMb} Mo)`);
+
+      say('Envoi du fichier…');
+      await putSigned(urls.file.url, file, file.type, 'Échec de l’envoi du fichier');
+      await putSigned(urls.thumb.url, info.thumb, 'image/webp', 'Échec de l’envoi de la miniature');
+
+      say('Enregistrement…');
+      await api('/api/admin/assets', {
+        method: 'POST', headers: auth,
+        body: JSON.stringify({
+          title: fd.get('title'), description: fd.get('description'), category: fd.get('category'),
+          tags: String(fd.get('tags') || '').split(','), format: urls.format,
+          filePath: urls.file.path, thumbPath: urls.thumb.path,
+          width: info.w, height: info.h, size: file.size, color: info.color
+        })
+      });
       sessionStorage.setItem('adminToken', token);
-      e.target.reset(); $('uPreviewRow').hidden = true;
+      e.target.reset(); $('uPreviewRow').hidden = true; say('');
       ud.close(); toast('Asset publié'); loadMeta(); refresh();
-    } catch (err) { msg.className = 'u-msg err'; msg.textContent = err.message; }
+    } catch (err) { say(err.message, true); }
     finally { btn.disabled = false; }
   });
 

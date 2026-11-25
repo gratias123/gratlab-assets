@@ -2,35 +2,43 @@
 
 Banque de visuels type Pinterest : affiches, mockups, textures, logos, fonds… à télécharger en **PSD** ou **PNG** pour vos projets web et mobile.
 
+**Stack :** Express (Vercel Functions) · Supabase Postgres (recherche plein texte sans accents) · Supabase Storage (fichiers + miniatures servis par CDN) · front HTML/CSS/JS sans framework.
+
 ## Fonctionnalités
 - Grille *masonry* responsive (2 → 6 colonnes), défilement infini, squelettes de chargement
-- Recherche plein texte instantanée (SQLite FTS5, insensible aux accents), filtres catégorie / format, tris
-- Fiche détail avec URL partageable (`/a/:id`), assets similaires, favoris (locaux), compteur de téléchargements
-- Miniatures WebP générées à l'import (sharp), mises en cache 30 jours
-- Upload / suppression protégés par jeton admin ; PSD accepté avec image d'aperçu
-- Sécurité : Helmet (CSP), limitation de débit, validation stricte des formats, requêtes SQL préparées
-- Accessible (clavier, `aria-*`, `prefers-reduced-motion`) et mode sombre automatique
+- Recherche instantanée (accents ignorés, préfixes), filtres catégorie / format, tris
+- Fiche détail avec URL partageable (`/a/:id`), assets similaires, favoris, compteur de téléchargements
+- Les fichiers ne passent jamais par la fonction serverless : envoi direct navigateur → Supabase (URLs signées), téléchargement par redirection vers le CDN
+- Réponses de l'API mises en cache sur le CDN Vercel (`s-maxage` + `stale-while-revalidate`)
+- Ajout / suppression protégés par jeton admin ; PSD accepté avec une image d'aperçu
+- Helmet (CSP), limitation de débit, validation stricte des chemins/formats, RLS activée (la base n'est lisible que par le serveur)
+- Accessible (clavier, `aria-*`, `prefers-reduced-motion`), mode sombre automatique
 
-## Démarrer
+## Mise en route locale
 ```bash
 npm install
-cp .env.example .env        # puis définir ADMIN_TOKEN
-npm start                   # génère 31 assets de démo au 1er lancement, puis sert sur :3000
+cp .env.example .env     # renseigner SUPABASE_SERVICE_ROLE_KEY et ADMIN_TOKEN
+npm run seed             # (optionnel) envoie 31 visuels de démo originaux
+npm run dev              # http://localhost:3000
 ```
-Sans `ADMIN_TOKEN`, le site est en lecture seule (aucun bouton d'ajout).
+
+## Déploiement sur Vercel
+1. Importer le dépôt GitHub sur vercel.com (preset détecté automatiquement).
+2. Variables d'environnement : `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_TOKEN`.
+3. Déployer. Les visuels de démo : lancer `npm run seed` une fois en local, ou ajouter les vôtres depuis le bouton **Ajouter**.
+
+## Base de données (déjà appliquée)
+Tables et fonctions préfixées `ga_` (`ga_assets`, `ga_search_assets`, `ga_bump`) + bucket public `ga-assets`. RLS activée sans policy : seul `service_role` y accède.
 
 ## API
 | Méthode | Route | Rôle |
 |---|---|---|
 | GET | `/api/assets?q=&category=&format=&sort=&page=` | Liste paginée (24/page) |
 | GET | `/api/assets/:id` | Détail + similaires |
-| GET | `/api/assets/:id/download` | Téléchargement (compte +1) |
+| GET | `/api/assets/:id/download` | +1 téléchargement puis redirection CDN |
 | POST | `/api/assets/:id/like` | Favori (+1 / `{undo:true}`) |
-| POST | `/api/assets` | Upload (en-tête `x-admin-token`) |
+| POST | `/api/admin/upload-urls` | URLs signées d'envoi (admin) |
+| POST | `/api/admin/assets` | Enregistre un asset envoyé (admin) |
 | DELETE | `/api/assets/:id` | Suppression (admin) |
 
-## Déploiement (Render)
-`render.yaml` est fourni. Définir `ADMIN_TOKEN` ; pour conserver les uploads, ajouter un disque persistant et `DATA_DIR=/var/data` (le disque gratuit est éphémère : la démo est régénérée au redémarrage).
-
-## Structure
-`server.js` (API) · `db.js` (SQLite + FTS) · `lib/ingest.js` (import + miniatures) · `scripts/seed.js` (assets de démo originaux) · `public/` (interface)
+Limite de taille d'un fichier : 50 Mo (plan gratuit Supabase).

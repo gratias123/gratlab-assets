@@ -2,13 +2,13 @@
 /**
  * Génère des assets de démonstration 100 % originaux (SVG → PNG, + quelques PSD à calques)
  * pour que la plateforme ne soit pas vide au premier lancement.
- * Usage : npm run seed   (n'ajoute rien si la base contient déjà des assets, sauf --force)
+ * Usage : npm run seed   (nécessite .env ; n'ajoute rien si la base contient déjà des assets, sauf --force)
  */
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const sharp = require('sharp');
-const { db } = require('../db');
+const { sb } = require('../lib/supabase');
 const { ingest } = require('../lib/ingest');
 
 const force = process.argv.includes('--force');
@@ -229,7 +229,8 @@ async function writePsdFile(pngBuffer, w, h, outPath, palette) {
 }
 
 (async () => {
-  const have = db.prepare('SELECT COUNT(*) n FROM assets').get().n;
+  const { count: have, error: cErr } = await sb().from('ga_assets').select('id', { count: 'exact', head: true });
+  if (cErr) throw cErr;
   if (have > 0 && !force) { console.log(`Base déjà remplie (${have} assets). Utilise --force pour ajouter quand même.`); return; }
 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'seed-'));
