@@ -42,3 +42,9 @@ Tables et fonctions préfixées `ga_` (`ga_assets`, `ga_search_assets`, `ga_bump
 | DELETE | `/api/assets/:id` | Suppression (admin) |
 
 Limite de taille d'un fichier : 50 Mo (plan gratuit Supabase).
+
+## Mise à jour (Vercel)
+
+- Les 31 assets de démo (PNG + PSD à calques) sont **générés au build** (`npm run build` → `scripts/build-demo.js`) dans `public/demo/`.
+- Variables Vercel : `SUPABASE_URL`, `SUPABASE_ANON_KEY` (lecture), `ADMIN_TOKEN`.
+- Pour activer « Ajouter » / suppression : ajouter `SUPABASE_SERVICE_ROLE_KEY` dans Vercel (jamais dans Git) puis redéployer.

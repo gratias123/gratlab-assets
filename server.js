@@ -6,12 +6,12 @@ const compression = require('compression');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 
-const { sb, bucket, publicUrl, baseUrl } = require('./lib/supabase');
+const { sb, bucket, publicUrl, baseUrl, hasServiceKey } = require('./lib/supabase');
 const { CATEGORIES, FORMATS, MAX_FILE_MB } = require('./lib/constants');
 
 const PORT = process.env.PORT || 3000;
 const PAGE_SIZE = 24;
-const ID_RE = /^[a-f0-9]{20}$/;
+const COLS = 'id, title, description, category, tags, format, file_path, thumb_path, width, height, size, color, downloads, likes, created_at';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -91,7 +91,7 @@ app.get('/api/meta', ah(async (req, res) => {
     categories: CATEGORIES.map(name => ({ name, count: byCat[name] || 0 })),
     formats: Object.entries(byFmt).map(([name, count]) => ({ name, count })),
     total: data.length, downloads,
-    uploadEnabled: Boolean(process.env.ADMIN_TOKEN)
+    uploadEnabled: Boolean(process.env.ADMIN_TOKEN) && hasServiceKey()
   });
 }));
 
@@ -120,10 +120,10 @@ app.get('/api/assets', ah(async (req, res) => {
 
 app.get('/api/assets/:id', ah(async (req, res) => {
   const id = parseId(req.params.id);
-  const { data: row, error } = await sb().from('ga_assets').select('*').eq('id', id).maybeSingle();
+  const { data: row, error } = await sb().from('ga_assets').select(COLS).eq('id', id).maybeSingle();
   if (error) throw error;
   if (!row) throw fail(404, 'Introuvable');
-  const { data: similar } = await sb().from('ga_assets').select('*')
+  const { data: similar } = await sb().from('ga_assets').select(COLS)
     .eq('category', row.category).neq('id', id)
     .order('downloads', { ascending: false }).order('id', { ascending: false }).limit(8);
   res.set('Cache-Control', cdn(15));

@@ -1,17 +1,13 @@
 'use strict';
 /**
- * Génère des assets de démonstration 100 % originaux (SVG → PNG, + quelques PSD à calques)
- * pour que la plateforme ne soit pas vide au premier lancement.
- * Usage : npm run seed   (nécessite .env ; n'ajoute rien si la base contient déjà des assets, sauf --force)
+ * Génère les 31 visuels de démonstration (100 % originaux : PNG + PSD à calques) et leurs miniatures WebP
+ * dans public/demo/. Exécuté au build (npm run build) : les fichiers sont ensuite servis par le CDN.
+ * Écrit aussi scripts/demo-manifest.json (métadonnées pour la base).
  */
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const sharp = require('sharp');
-const { sb } = require('../lib/supabase');
-const { ingest } = require('../lib/ingest');
-
-const force = process.argv.includes('--force');
 
 // PRNG déterministe : mêmes assets à chaque exécution
 function rng(seed) {
@@ -228,35 +224,36 @@ async function writePsdFile(pngBuffer, w, h, outPath, palette) {
   fs.writeFileSync(outPath, Buffer.from(writePsd(psd, { generateThumbnail: false })));
 }
 
-(async () => {
-  const { count: have, error: cErr } = await sb().from('ga_assets').select('id', { count: 'exact', head: true });
-  if (cErr) throw cErr;
-  if (have > 0 && !force) { console.log(`Base déjà remplie (${have} assets). Utilise --force pour ajouter quand même.`); return; }
 
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'seed-'));
-  let n = 0;
+const OUT = path.join(__dirname, '..', 'public', 'demo');
+const slug = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+(async () => {
+  fs.rmSync(OUT, { recursive: true, force: true });
+  fs.mkdirSync(path.join(OUT, 'files'), { recursive: true });
+  fs.mkdirSync(path.join(OUT, 'thumbs'), { recursive: true });
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'demo-'));
+  const manifest = [];
   for (const [i, spec] of SPEC.entries()) {
     const [title, category, kind, [w, h], pal, tags, format, text] = spec;
     const p = PALETTES[pal % PALETTES.length];
     const r = rng(1000 + i * 7919);
     const svg = render(kind, w, h, p, r, text);
     const pngBuf = await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
-    const pngPath = path.join(tmp, `a${i}.png`);
-    fs.writeFileSync(pngPath, pngBuf);
-
-    let srcPath = pngPath, previewPath;
-    if (format === 'psd') {
-      srcPath = path.join(tmp, `a${i}.psd`);
-      await writePsdFile(pngBuf, w, h, srcPath, p);
-      previewPath = pngPath;
-    }
-    await ingest({
-      title, category, tags, format, srcPath, previewPath,
+    const name = `${slug(title)}`;
+    const filePath = path.join(OUT, 'files', `${name}.${format}`);
+    if (format === 'psd') await writePsdFile(pngBuf, w, h, filePath, p);
+    else fs.writeFileSync(filePath, pngBuf);
+    await sharp(pngBuf).resize({ width: 640, withoutEnlargement: true }).webp({ quality: 78, effort: 4 }).toFile(path.join(OUT, 'thumbs', `${name}.webp`));
+    const { dominant } = await sharp(pngBuf).stats();
+    const color = '#' + [dominant.r, dominant.g, dominant.b].map(v => v.toString(16).padStart(2, '0')).join('');
+    manifest.push({
+      title, category, tags, format, width: w, height: h, size: fs.statSync(filePath).size, color,
+      file_path: `/demo/files/${name}.${format}`, thumb_path: `/demo/thumbs/${name}.webp`,
       description: `${title} — ${w}×${h}px, ${format.toUpperCase()}${format === 'psd' ? ' à calques' : ''}. Libre pour vos projets web, mobile et print.`
     });
-    n++;
-    process.stdout.write(`\r${n}/${SPEC.length} assets générés`);
   }
   fs.rmSync(tmp, { recursive: true, force: true });
-  console.log('\nTerminé.');
+  fs.writeFileSync(path.join(__dirname, 'demo-manifest.json'), JSON.stringify(manifest, null, 1));
+  console.log(`${manifest.length} visuels de démo générés dans public/demo`);
 })().catch(e => { console.error(e); process.exit(1); });

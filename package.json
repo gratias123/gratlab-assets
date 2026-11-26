@@ -8,18 +8,16 @@
     "node": ">=20"
   },
   "scripts": {
+    "build": "node scripts/build-demo.js",
     "start": "node server.js",
-    "dev": "node --env-file=.env --watch server.js",
-    "seed": "node --env-file=.env scripts/seed.js"
+    "dev": "node --env-file=.env --watch server.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0",
     "compression": "^1.7.5",
     "express": "^4.21.2",
     "express-rate-limit": "^7.4.1",
-    "helmet": "^8.0.0"
-  },
-  "devDependencies": {
+    "helmet": "^8.0.0",
     "ag-psd": "^28.0.0",
     "sharp": "^0.33.5"
   }
