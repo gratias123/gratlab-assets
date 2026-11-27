@@ -8,17 +8,25 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "node scripts/build-demo.js",
+    "build": "node scripts/build-assets.js",
     "start": "node server.js",
     "dev": "node --env-file=.env --watch server.js"
   },
   "dependencies": {
+    "@expo-google-fonts/bebas-neue": "^0.4.1",
+    "@expo-google-fonts/bricolage-grotesque": "^0.4.1",
+    "@expo-google-fonts/dm-sans": "^0.4.2",
+    "@expo-google-fonts/dm-serif-display": "^0.4.2",
+    "@expo-google-fonts/space-grotesk": "^0.4.1",
+    "@expo-google-fonts/syne": "^0.4.2",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@supabase/supabase-js": "^2.45.0",
+    "ag-psd": "^28.0.0",
     "compression": "^1.7.5",
     "express": "^4.21.2",
     "express-rate-limit": "^7.4.1",
     "helmet": "^8.0.0",
-    "ag-psd": "^28.0.0",
+    "opentype.js": "^1.3.4",
     "sharp": "^0.33.5"
   }
 }

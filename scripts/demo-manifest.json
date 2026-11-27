@@ -1,532 +1,650 @@
 [
  {
-  "title": "Affiche Concert Néon",
-  "category": "Affiches",
+  "title": "Mockup Téléphone — Face",
+  "category": "Mockups",
   "tags": [
-   "affiche",
-   "concert",
-   "musique",
-   "événement"
+   "mockup",
+   "téléphone",
+   "application",
+   "fintech"
   ],
   "format": "psd",
-  "width": 1080,
-  "height": 1500,
-  "size": 375216,
-  "color": "#081828",
-  "file_path": "/demo/files/affiche-concert-neon.psd",
-  "thumb_path": "/demo/thumbs/affiche-concert-neon.webp",
-  "description": "Affiche Concert Néon — 1080×1500px, PSD à calques. Libre pour vos projets web, mobile et print."
+  "width": 1500,
+  "height": 1800,
+  "size": 2410322,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/mockup-telephone-face.psd",
+  "thumb_path": "/demo/thumbs/mockup-telephone-face.webp",
+  "description": "Mockup d’un téléphone vu de face, écran « Portefeuille » prêt à remplacer par votre interface. Fichier PSD à 4 calques : Fond, Appareil, Écran (à remplacer), Reflet & encoche. 1500×1800 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Affiche Festival Géométrique",
-  "category": "Affiches",
-  "tags": [
-   "festival",
-   "géométrique",
-   "été"
-  ],
-  "format": "png",
-  "width": 1080,
-  "height": 1440,
-  "size": 50243,
-  "color": "#380868",
-  "file_path": "/demo/files/affiche-festival-geometrique.png",
-  "thumb_path": "/demo/thumbs/affiche-festival-geometrique.webp",
-  "description": "Affiche Festival Géométrique — 1080×1440px, PNG. Libre pour vos projets web, mobile et print."
- },
- {
-  "title": "Affiche Conférence Tech",
-  "category": "Affiches",
-  "tags": [
-   "conférence",
-   "tech",
-   "startup"
-  ],
-  "format": "png",
-  "width": 1000,
-  "height": 1400,
-  "size": 46174,
-  "color": "#082848",
-  "file_path": "/demo/files/affiche-conference-tech.png",
-  "thumb_path": "/demo/thumbs/affiche-conference-tech.webp",
-  "description": "Affiche Conférence Tech — 1000×1400px, PNG. Libre pour vos projets web, mobile et print."
- },
- {
-  "title": "Affiche Soldes Flash",
-  "category": "Affiches",
-  "tags": [
-   "soldes",
-   "promo",
-   "commerce"
-  ],
-  "format": "png",
-  "width": 1080,
-  "height": 1350,
-  "size": 47766,
-  "color": "#480808",
-  "file_path": "/demo/files/affiche-soldes-flash.png",
-  "thumb_path": "/demo/thumbs/affiche-soldes-flash.webp",
-  "description": "Affiche Soldes Flash — 1080×1350px, PNG. Libre pour vos projets web, mobile et print."
- },
- {
-  "title": "Affiche Formation Express",
-  "category": "Affiches",
-  "tags": [
-   "formation",
-   "éducation",
-   "étudiants"
-  ],
-  "format": "psd",
-  "width": 1000,
-  "height": 1500,
-  "size": 345134,
-  "color": "#082818",
-  "file_path": "/demo/files/affiche-formation-express.psd",
-  "thumb_path": "/demo/thumbs/affiche-formation-express.webp",
-  "description": "Affiche Formation Express — 1000×1500px, PSD à calques. Libre pour vos projets web, mobile et print."
- },
- {
-  "title": "Post Instagram Lancement",
+  "title": "Post Instagram — Citation",
   "category": "Réseaux sociaux",
   "tags": [
    "instagram",
-   "lancement",
-   "produit"
+   "citation",
+   "typographie",
+   "post"
   ],
   "format": "psd",
   "width": 1080,
-  "height": 1080,
-  "size": 934639,
-  "color": "#884818",
-  "file_path": "/demo/files/post-instagram-lancement.psd",
-  "thumb_path": "/demo/thumbs/post-instagram-lancement.webp",
-  "description": "Post Instagram Lancement — 1080×1080px, PSD à calques. Libre pour vos projets web, mobile et print."
+  "height": 1350,
+  "size": 2393533,
+  "color": "#584898",
+  "file_path": "/demo/files/post-instagram-citation.psd",
+  "thumb_path": "/demo/thumbs/post-instagram-citation.webp",
+  "description": "Post carré 4:5 typographique, avec citation et signature modifiables. Fichier PSD à 5 calques : Fond, Formes, Guillemet, Citation (modifiable), Signature. 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Story Promo Violette",
+  "title": "Flyer A5 — Atelier",
+  "category": "Print & papeterie",
+  "tags": [
+   "flyer",
+   "a5",
+   "événement",
+   "atelier"
+  ],
+  "format": "psd",
+  "width": 1480,
+  "height": 2100,
+  "size": 1996710,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/flyer-a5-atelier.psd",
+  "thumb_path": "/demo/thumbs/flyer-a5-atelier.webp",
+  "description": "Flyer A5 portrait pour un atelier ou une formation : titre, description, date, lieu et bouton de réservation. Fichier PSD à 6 calques : Fond, Bloc image, Titre (modifiable), Description, Infos pratiques, Bouton. 1480×2100 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Monogrammes — 8 logos",
+  "category": "Logos & Branding",
+  "tags": [
+   "logo",
+   "monogramme",
+   "marque",
+   "identité"
+  ],
+  "format": "svg",
+  "width": 1600,
+  "height": 1200,
+  "size": 20167,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/monogrammes-8-logos.svg",
+  "thumb_path": "/demo/thumbs/monogrammes-8-logos.webp",
+  "description": "Planche de 8 logotypes simples et déclinables, vectoriels, à adapter au nom de votre marque. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Mockup Deux téléphones",
+  "category": "Mockups",
+  "tags": [
+   "mockup",
+   "téléphones",
+   "présentation",
+   "app"
+  ],
+  "format": "psd",
+  "width": 1800,
+  "height": 1500,
+  "size": 2926397,
+  "color": "#380818",
+  "file_path": "/demo/files/mockup-deux-telephones.psd",
+  "thumb_path": "/demo/thumbs/mockup-deux-telephones.webp",
+  "description": "Deux téléphones inclinés pour présenter deux écrans côte à côte. Chaque écran est un calque indépendant. Fichier PSD à 5 calques : Fond, Téléphone gauche, Écran gauche (à remplacer), Téléphone droit, Écran droit (à remplacer). 1800×1500 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Couverture de carrousel — 5 conseils",
+  "category": "Réseaux sociaux",
+  "tags": [
+   "carrousel",
+   "instagram",
+   "linkedin",
+   "conseils"
+  ],
+  "format": "psd",
+  "width": 1080,
+  "height": 1350,
+  "size": 730103,
+  "color": "#f84828",
+  "file_path": "/demo/files/couverture-de-carrousel-5-conseils.psd",
+  "thumb_path": "/demo/thumbs/couverture-de-carrousel-5-conseils.webp",
+  "description": "Première slide d’un carrousel « liste de conseils », chiffre géant et appel à glisser. Fichier PSD à 5 calques : Fond, Grille, Chiffre, Titre (modifiable), Bouton. 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Carte de visite — Développeur",
+  "category": "Print & papeterie",
+  "tags": [
+   "carte de visite",
+   "recto verso",
+   "print",
+   "freelance"
+  ],
+  "format": "psd",
+  "width": 1800,
+  "height": 1000,
+  "size": 586654,
+  "color": "#e8e8e8",
+  "file_path": "/demo/files/carte-de-visite-developpeur.psd",
+  "thumb_path": "/demo/thumbs/carte-de-visite-developpeur.webp",
+  "description": "Recto-verso au format 90×50 mm, sobre et lisible, pour indépendant ou petite entreprise. Fichier PSD à 3 calques : Fond, Recto, Verso. 1800×1000 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Motif wax — Éventails",
+  "category": "Motifs & Textures",
+  "tags": [
+   "motif",
+   "wax",
+   "textile",
+   "répétable"
+  ],
+  "format": "svg",
+  "width": 1600,
+  "height": 1600,
+  "size": 1632,
+  "color": "#380818",
+  "file_path": "/demo/files/motif-wax-eventails.svg",
+  "thumb_path": "/demo/thumbs/motif-wax-eventails.webp",
+  "description": "Motif géométrique d’éventails inspiré des tissus wax. Vectoriel et répétable sans couture. 1600×1600 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Mockup Ordinateur portable",
+  "category": "Mockups",
+  "tags": [
+   "mockup",
+   "laptop",
+   "dashboard",
+   "web"
+  ],
+  "format": "psd",
+  "width": 1800,
+  "height": 1300,
+  "size": 1305055,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/mockup-ordinateur-portable.psd",
+  "thumb_path": "/demo/thumbs/mockup-ordinateur-portable.webp",
+  "description": "Ordinateur portable face caméra pour présenter un site ou un tableau de bord. Fichier PSD à 4 calques : Fond, Ordinateur, Écran (à remplacer), Caméra. 1800×1300 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Story — Promotion flash",
   "category": "Réseaux sociaux",
   "tags": [
    "story",
    "promo",
+   "vente",
    "mobile"
   ],
-  "format": "png",
+  "format": "psd",
   "width": 1080,
   "height": 1920,
-  "size": 189556,
-  "color": "#8828a8",
-  "file_path": "/demo/files/story-promo-violette.png",
-  "thumb_path": "/demo/thumbs/story-promo-violette.webp",
-  "description": "Story Promo Violette — 1080×1920px, PNG. Libre pour vos projets web, mobile et print."
+  "size": 2650225,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/story-promotion-flash.psd",
+  "thumb_path": "/demo/thumbs/story-promotion-flash.webp",
+  "description": "Story verticale 9:16 pour annoncer une remise, avec bouton d’action. Fichier PSD à 4 calques : Fond, Cercles, Offre (modifiable), Bouton. 1080×1920 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Bannière Facebook Business",
-  "category": "Réseaux sociaux",
+  "title": "CV une page — Développeur web",
+  "category": "Print & papeterie",
   "tags": [
-   "facebook",
-   "bannière",
-   "business"
+   "cv",
+   "curriculum",
+   "a4",
+   "candidature"
   ],
-  "format": "png",
-  "width": 1640,
-  "height": 720,
-  "size": 144075,
-  "color": "#086898",
-  "file_path": "/demo/files/banniere-facebook-business.png",
-  "thumb_path": "/demo/thumbs/banniere-facebook-business.webp",
-  "description": "Bannière Facebook Business — 1640×720px, PNG. Libre pour vos projets web, mobile et print."
+  "format": "psd",
+  "width": 1240,
+  "height": 1754,
+  "size": 2068564,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/cv-une-page-developpeur-web.psd",
+  "thumb_path": "/demo/thumbs/cv-une-page-developpeur-web.webp",
+  "description": "CV A4 en une page avec en-tête, expérience, compétences et formation. Chaque bloc est un calque. Fichier PSD à 7 calques : Fond, En-tête, Profil, Expérience, Compétences, Projets, Formation. 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Post Citation Minimal",
-  "category": "Réseaux sociaux",
+  "title": "Motif Losanges",
+  "category": "Motifs & Textures",
   "tags": [
-   "citation",
-   "minimal",
-   "motivation"
+   "motif",
+   "losange",
+   "géométrique",
+   "répétable"
   ],
-  "format": "png",
-  "width": 1080,
-  "height": 1350,
-  "size": 134763,
-  "color": "#987808",
-  "file_path": "/demo/files/post-citation-minimal.png",
-  "thumb_path": "/demo/thumbs/post-citation-minimal.webp",
-  "description": "Post Citation Minimal — 1080×1350px, PNG. Libre pour vos projets web, mobile et print."
+  "format": "svg",
+  "width": 1600,
+  "height": 1600,
+  "size": 713,
+  "color": "#082828",
+  "file_path": "/demo/files/motif-losanges.svg",
+  "thumb_path": "/demo/thumbs/motif-losanges.webp",
+  "description": "Losanges emboîtés, motif vectoriel répétable pour fonds, emballages et textiles. 1600×1600 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Miniature YouTube Tutoriel",
+  "title": "Mockup Fenêtre de navigateur",
+  "category": "Mockups",
+  "tags": [
+   "mockup",
+   "navigateur",
+   "site web",
+   "saas"
+  ],
+  "format": "psd",
+  "width": 1800,
+  "height": 1200,
+  "size": 1562665,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/mockup-fenetre-de-navigateur.psd",
+  "thumb_path": "/demo/thumbs/mockup-fenetre-de-navigateur.webp",
+  "description": "Fenêtre de navigateur flottante avec barre d’adresse. Idéale pour captures de sites et d’applications web. Fichier PSD à 3 calques : Fond, Fenêtre, Contenu (à remplacer). 1800×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Miniature YouTube — Tutoriel",
   "category": "Réseaux sociaux",
   "tags": [
    "youtube",
    "miniature",
-   "tutoriel"
+   "tutoriel",
+   "vidéo"
   ],
-  "format": "png",
+  "format": "psd",
   "width": 1280,
   "height": 720,
-  "size": 99661,
-  "color": "#982828",
-  "file_path": "/demo/files/miniature-youtube-tutoriel.png",
+  "size": 712070,
+  "color": "#d8e8f8",
+  "file_path": "/demo/files/miniature-youtube-tutoriel.psd",
   "thumb_path": "/demo/thumbs/miniature-youtube-tutoriel.webp",
-  "description": "Miniature YouTube Tutoriel — 1280×720px, PNG. Libre pour vos projets web, mobile et print."
+  "description": "Miniature 1280×720 avec emplacement portrait et gros titre lisible en petit format. Fichier PSD à 4 calques : Fond, Portrait (à remplacer), Titre (modifiable), Bandeau. 1280×720 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Logo Orbite",
-  "category": "Logos & Branding",
+  "title": "Facture — Prestation de service",
+  "category": "Print & papeterie",
   "tags": [
-   "logo",
-   "orbite",
-   "tech"
+   "facture",
+   "devis",
+   "a4",
+   "freelance"
   ],
-  "format": "png",
-  "width": 900,
-  "height": 900,
-  "size": 22757,
+  "format": "psd",
+  "width": 1240,
+  "height": 1754,
+  "size": 1567371,
   "color": "#f8f8f8",
-  "file_path": "/demo/files/logo-orbite.png",
-  "thumb_path": "/demo/thumbs/logo-orbite.webp",
-  "description": "Logo Orbite — 900×900px, PNG. Libre pour vos projets web, mobile et print."
+  "file_path": "/demo/files/facture-prestation-de-service.psd",
+  "thumb_path": "/demo/thumbs/facture-prestation-de-service.webp",
+  "description": "Modèle de facture A4 en F CFA avec lignes détaillées, total et moyens de paiement. Fichier PSD à 6 calques : Fond, Émetteur, Client & dates, Lignes, Total, Paiement. 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Logo Prisme",
-  "category": "Logos & Branding",
+  "title": "Motif Vagues",
+  "category": "Motifs & Textures",
   "tags": [
-   "logo",
-   "prisme",
-   "studio"
+   "motif",
+   "vagues",
+   "eau",
+   "répétable"
   ],
-  "format": "png",
-  "width": 900,
-  "height": 900,
-  "size": 18665,
+  "format": "svg",
+  "width": 1600,
+  "height": 1600,
+  "size": 578,
   "color": "#e8f8f8",
-  "file_path": "/demo/files/logo-prisme.png",
-  "thumb_path": "/demo/thumbs/logo-prisme.webp",
-  "description": "Logo Prisme — 900×900px, PNG. Libre pour vos projets web, mobile et print."
+  "file_path": "/demo/files/motif-vagues.svg",
+  "thumb_path": "/demo/thumbs/motif-vagues.webp",
+  "description": "Vagues régulières en deux tons, répétables. Idéales pour bannières et packaging. 1600×1600 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Logo Losange",
-  "category": "Logos & Branding",
+  "title": "Mockup Cartes de visite",
+  "category": "Mockups",
   "tags": [
-   "logo",
-   "losange",
+   "mockup",
+   "carte de visite",
+   "print",
+   "branding"
+  ],
+  "format": "psd",
+  "width": 1800,
+  "height": 1200,
+  "size": 1095278,
+  "color": "#f8f8e8",
+  "file_path": "/demo/files/mockup-cartes-de-visite.psd",
+  "thumb_path": "/demo/thumbs/mockup-cartes-de-visite.webp",
+  "description": "Recto et verso de carte de visite sur plan de travail. Textes et couleurs modifiables. Fichier PSD à 3 calques : Surface, Carte verso, Carte recto (à personnaliser). 1800×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Bannière LinkedIn — Profil pro",
+  "category": "Réseaux sociaux",
+  "tags": [
+   "linkedin",
+   "bannière",
+   "profil",
+   "freelance"
+  ],
+  "format": "psd",
+  "width": 1584,
+  "height": 396,
+  "size": 299655,
+  "color": "#081818",
+  "file_path": "/demo/files/banniere-linkedin-profil-pro.psd",
+  "thumb_path": "/demo/thumbs/banniere-linkedin-profil-pro.webp",
+  "description": "Bannière de profil 1584×396 pour développeur, designer ou consultant. Fichier PSD à 3 calques : Fond, Formes, Texte (modifiable). 1584×396 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Menu de restaurant — Cuisine locale",
+  "category": "Print & papeterie",
+  "tags": [
+   "menu",
+   "restaurant",
+   "a4",
+   "cuisine"
+  ],
+  "format": "psd",
+  "width": 1240,
+  "height": 1754,
+  "size": 1347960,
+  "color": "#f8f8e8",
+  "file_path": "/demo/files/menu-de-restaurant-cuisine-locale.psd",
+  "thumb_path": "/demo/thumbs/menu-de-restaurant-cuisine-locale.webp",
+  "description": "Menu A4 élégant avec entrées, plats, desserts et boissons. Prix et plats à modifier. Fichier PSD à 4 calques : Fond, Titre, Entrées & plats, Desserts & boissons. 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Motif Points",
+  "category": "Motifs & Textures",
+  "tags": [
+   "motif",
+   "points",
+   "pop",
+   "répétable"
+  ],
+  "format": "svg",
+  "width": 1600,
+  "height": 1600,
+  "size": 554,
+  "color": "#181838",
+  "file_path": "/demo/files/motif-points.svg",
+  "thumb_path": "/demo/thumbs/motif-points.webp",
+  "description": "Trame de points en quinconce, vectorielle, pour fonds et mises en page. 1600×1600 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Mockup Affiche encadrée",
+  "category": "Mockups",
+  "tags": [
+   "mockup",
+   "affiche",
+   "cadre",
+   "décoration"
+  ],
+  "format": "psd",
+  "width": 1600,
+  "height": 2000,
+  "size": 2144829,
+  "color": "#f8f8e8",
+  "file_path": "/demo/files/mockup-affiche-encadree.psd",
+  "thumb_path": "/demo/thumbs/mockup-affiche-encadree.webp",
+  "description": "Affiche dans un cadre noir sur mur clair avec étagère. Remplacez le calque « Affiche ». Fichier PSD à 4 calques : Mur, Étagère & objets, Cadre, Affiche (à remplacer). 1600×2000 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Couverture Facebook — Boutique",
+  "category": "Réseaux sociaux",
+  "tags": [
+   "facebook",
+   "couverture",
+   "boutique",
    "mode"
   ],
   "format": "psd",
-  "width": 900,
-  "height": 900,
-  "size": 158197,
+  "width": 1640,
+  "height": 624,
+  "size": 522549,
+  "color": "#c89848",
+  "file_path": "/demo/files/couverture-facebook-boutique.psd",
+  "thumb_path": "/demo/thumbs/couverture-facebook-boutique.webp",
+  "description": "Couverture de page Facebook pour une marque de mode ou d’artisanat. Fichier PSD à 4 calques : Fond, Formes, Texte (modifiable), Bouton. 1640×624 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Certificat de réussite",
+  "category": "Print & papeterie",
+  "tags": [
+   "certificat",
+   "diplôme",
+   "formation",
+   "a4 paysage"
+  ],
+  "format": "psd",
+  "width": 1754,
+  "height": 1240,
+  "size": 1144028,
   "color": "#f8f8f8",
-  "file_path": "/demo/files/logo-losange.psd",
-  "thumb_path": "/demo/thumbs/logo-losange.webp",
-  "description": "Logo Losange — 900×900px, PSD à calques. Libre pour vos projets web, mobile et print."
+  "file_path": "/demo/files/certificat-de-reussite.psd",
+  "thumb_path": "/demo/thumbs/certificat-de-reussite.webp",
+  "description": "Certificat A4 paysage avec médaillon et zones de signatures. Fichier PSD à 4 calques : Fond, Médaillon, Texte (modifiable), Signatures. 1754×1240 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Mockup App Mobile Fintech",
-  "category": "Mockups",
+  "title": "Texture Papier grainé",
+  "category": "Motifs & Textures",
   "tags": [
-   "mockup",
-   "application",
-   "mobile",
-   "fintech"
-  ],
-  "format": "psd",
-  "width": 1200,
-  "height": 1500,
-  "size": 563966,
-  "color": "#081828",
-  "file_path": "/demo/files/mockup-app-mobile-fintech.psd",
-  "thumb_path": "/demo/thumbs/mockup-app-mobile-fintech.webp",
-  "description": "Mockup App Mobile Fintech — 1200×1500px, PSD à calques. Libre pour vos projets web, mobile et print."
- },
- {
-  "title": "Mockup App Livraison",
-  "category": "Mockups",
-  "tags": [
-   "mockup",
-   "livraison",
-   "ui"
+   "texture",
+   "papier",
+   "grain",
+   "print"
   ],
   "format": "png",
-  "width": 1200,
-  "height": 1400,
-  "size": 73974,
-  "color": "#480808",
-  "file_path": "/demo/files/mockup-app-livraison.png",
-  "thumb_path": "/demo/thumbs/mockup-app-livraison.webp",
-  "description": "Mockup App Livraison — 1200×1400px, PNG. Libre pour vos projets web, mobile et print."
- },
- {
-  "title": "Mockup App Éducation",
-  "category": "Mockups",
-  "tags": [
-   "mockup",
-   "éducation",
-   "app"
-  ],
-  "format": "png",
-  "width": 1200,
+  "width": 1600,
   "height": 1600,
-  "size": 75243,
-  "color": "#082818",
-  "file_path": "/demo/files/mockup-app-education.png",
-  "thumb_path": "/demo/thumbs/mockup-app-education.webp",
-  "description": "Mockup App Éducation — 1200×1600px, PNG. Libre pour vos projets web, mobile et print."
+  "size": 3072771,
+  "color": "#d8d8c8",
+  "file_path": "/demo/files/texture-papier-graine.png",
+  "thumb_path": "/demo/thumbs/texture-papier-graine.webp",
+  "description": "Papier légèrement grainé, pour donner de la matière à vos affiches et mockups. 1600×1600 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Texture Grain Papier",
-  "category": "Textures",
+  "title": "Annonce d’événement — Portes ouvertes",
+  "category": "Réseaux sociaux",
   "tags": [
-   "texture",
-   "grain",
-   "papier"
-  ],
-  "format": "png",
-  "width": 1600,
-  "height": 1100,
-  "size": 1211403,
-  "color": "#281818",
-  "file_path": "/demo/files/texture-grain-papier.png",
-  "thumb_path": "/demo/thumbs/texture-grain-papier.webp",
-  "description": "Texture Grain Papier — 1600×1100px, PNG. Libre pour vos projets web, mobile et print."
- },
- {
-  "title": "Texture Marbre Nuit",
-  "category": "Textures",
-  "tags": [
-   "texture",
-   "marbre",
-   "luxe"
-  ],
-  "format": "png",
-  "width": 1400,
-  "height": 1800,
-  "size": 1619492,
-  "color": "#081838",
-  "file_path": "/demo/files/texture-marbre-nuit.png",
-  "thumb_path": "/demo/thumbs/texture-marbre-nuit.webp",
-  "description": "Texture Marbre Nuit — 1400×1800px, PNG. Libre pour vos projets web, mobile et print."
- },
- {
-  "title": "Texture Nuage Doux",
-  "category": "Textures",
-  "tags": [
-   "texture",
-   "nuage",
-   "doux"
-  ],
-  "format": "png",
-  "width": 1600,
-  "height": 900,
-  "size": 1046366,
-  "color": "#083868",
-  "file_path": "/demo/files/texture-nuage-doux.png",
-  "thumb_path": "/demo/thumbs/texture-nuage-doux.webp",
-  "description": "Texture Nuage Doux — 1600×900px, PNG. Libre pour vos projets web, mobile et print."
- },
- {
-  "title": "Texture Grain Néon",
-  "category": "Textures",
-  "tags": [
-   "texture",
-   "grain",
-   "néon"
-  ],
-  "format": "png",
-  "width": 1200,
-  "height": 1500,
-  "size": 1641979,
-  "color": "#480878",
-  "file_path": "/demo/files/texture-grain-neon.png",
-  "thumb_path": "/demo/thumbs/texture-grain-neon.webp",
-  "description": "Texture Grain Néon — 1200×1500px, PNG. Libre pour vos projets web, mobile et print."
- },
- {
-  "title": "Pack Icônes Géométriques",
-  "category": "Icônes & UI",
-  "tags": [
-   "icônes",
-   "ui",
-   "pack",
-   "géométrique"
-  ],
-  "format": "png",
-  "width": 1200,
-  "height": 1200,
-  "size": 77119,
-  "color": "#182838",
-  "file_path": "/demo/files/pack-icones-geometriques.png",
-  "thumb_path": "/demo/thumbs/pack-icones-geometriques.webp",
-  "description": "Pack Icônes Géométriques — 1200×1200px, PNG. Libre pour vos projets web, mobile et print."
- },
- {
-  "title": "Pack Icônes Chaleureux",
-  "category": "Icônes & UI",
-  "tags": [
-   "icônes",
-   "ui",
-   "orange"
-  ],
-  "format": "png",
-  "width": 1200,
-  "height": 1200,
-  "size": 76400,
-  "color": "#282828",
-  "file_path": "/demo/files/pack-icones-chaleureux.png",
-  "thumb_path": "/demo/thumbs/pack-icones-chaleureux.webp",
-  "description": "Pack Icônes Chaleureux — 1200×1200px, PNG. Libre pour vos projets web, mobile et print."
- },
- {
-  "title": "Pack Icônes Nature",
-  "category": "Icônes & UI",
-  "tags": [
-   "icônes",
-   "nature",
-   "vert"
+   "événement",
+   "invitation",
+   "instagram",
+   "date"
   ],
   "format": "psd",
-  "width": 1200,
-  "height": 1200,
-  "size": 431630,
-  "color": "#183828",
-  "file_path": "/demo/files/pack-icones-nature.psd",
-  "thumb_path": "/demo/thumbs/pack-icones-nature.webp",
-  "description": "Pack Icônes Nature — 1200×1200px, PSD à calques. Libre pour vos projets web, mobile et print."
+  "width": 1080,
+  "height": 1080,
+  "size": 615151,
+  "color": "#f8f8e8",
+  "file_path": "/demo/files/annonce-d-evenement-portes-ouvertes.psd",
+  "thumb_path": "/demo/thumbs/annonce-d-evenement-portes-ouvertes.webp",
+  "description": "Visuel carré d’invitation avec grande date et lieu. Fichier PSD à 4 calques : Fond, Bloc couleur, Date, Titre (modifiable). 1080×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Dégradé Aurore",
+  "title": "Texture Béton brut",
+  "category": "Motifs & Textures",
+  "tags": [
+   "texture",
+   "béton",
+   "mur",
+   "urbain"
+  ],
+  "format": "png",
+  "width": 1600,
+  "height": 1600,
+  "size": 1967751,
+  "color": "#a8a8a8",
+  "file_path": "/demo/files/texture-beton-brut.png",
+  "thumb_path": "/demo/thumbs/texture-beton-brut.webp",
+  "description": "Surface de béton gris, calme et neutre, pour fonds de présentations et mockups. 1600×1600 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Texture Encre nocturne",
+  "category": "Motifs & Textures",
+  "tags": [
+   "texture",
+   "encre",
+   "marbre",
+   "sombre"
+  ],
+  "format": "png",
+  "width": 1600,
+  "height": 1600,
+  "size": 1074580,
+  "color": "#283888",
+  "file_path": "/demo/files/texture-encre-nocturne.png",
+  "thumb_path": "/demo/thumbs/texture-encre-nocturne.webp",
+  "description": "Veines d’encre bleu nuit, pour couvertures et arrière-plans profonds. 1600×1600 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Demi-teinte — Rose",
+  "category": "Motifs & Textures",
+  "tags": [
+   "demi-teinte",
+   "trame",
+   "pop art",
+   "affiche"
+  ],
+  "format": "png",
+  "width": 1600,
+  "height": 1600,
+  "size": 276308,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/demi-teinte-rose.png",
+  "thumb_path": "/demo/thumbs/demi-teinte-rose.webp",
+  "description": "Trame de points dégradée au centre, à superposer sur une photo ou un aplat. 1600×1600 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Dégradé maillé — Aurore",
   "category": "Arrière-plans",
   "tags": [
    "dégradé",
+   "maillé",
    "aurore",
    "fond"
   ],
   "format": "png",
   "width": 1920,
   "height": 1080,
-  "size": 556410,
-  "color": "#d848e8",
-  "file_path": "/demo/files/degrade-aurore.png",
-  "thumb_path": "/demo/thumbs/degrade-aurore.webp",
-  "description": "Dégradé Aurore — 1920×1080px, PNG. Libre pour vos projets web, mobile et print."
+  "size": 387783,
+  "color": "#f8a8c8",
+  "file_path": "/demo/files/degrade-maille-aurore.png",
+  "thumb_path": "/demo/thumbs/degrade-maille-aurore.webp",
+  "description": "Dégradé maillé 1920×1080 aux transitions douces, pour héros de site et présentations. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Dégradé Océan Vertical",
+  "title": "Dégradé maillé — Océan",
   "category": "Arrière-plans",
   "tags": [
    "dégradé",
    "océan",
-   "mobile"
+   "bleu",
+   "fond"
   ],
   "format": "png",
-  "width": 1080,
-  "height": 1920,
-  "size": 522772,
-  "color": "#38b8e8",
-  "file_path": "/demo/files/degrade-ocean-vertical.png",
-  "thumb_path": "/demo/thumbs/degrade-ocean-vertical.webp",
-  "description": "Dégradé Océan Vertical — 1080×1920px, PNG. Libre pour vos projets web, mobile et print."
+  "width": 1920,
+  "height": 1080,
+  "size": 549241,
+  "color": "#68b8d8",
+  "file_path": "/demo/files/degrade-maille-ocean.png",
+  "thumb_path": "/demo/thumbs/degrade-maille-ocean.webp",
+  "description": "Dégradé maillé bleu profond, en 16:9, prêt pour un arrière-plan d’écran ou de site. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Dégradé Braise",
+  "title": "Dégradé maillé — Braise (mobile)",
   "category": "Arrière-plans",
   "tags": [
    "dégradé",
    "chaud",
-   "fond"
+   "mobile",
+   "story"
   ],
   "format": "png",
-  "width": 1600,
-  "height": 1200,
-  "size": 601626,
-  "color": "#e87858",
-  "file_path": "/demo/files/degrade-braise.png",
-  "thumb_path": "/demo/thumbs/degrade-braise.webp",
-  "description": "Dégradé Braise — 1600×1200px, PNG. Libre pour vos projets web, mobile et print."
+  "width": 1080,
+  "height": 1920,
+  "size": 594126,
+  "color": "#f89848",
+  "file_path": "/demo/files/degrade-maille-braise-mobile.png",
+  "thumb_path": "/demo/thumbs/degrade-maille-braise-mobile.webp",
+  "description": "Dégradé chaud vertical 9:19 pour fond d’écran, story ou écran d’accueil d’application. 1080×1920 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Dégradé Forêt",
+  "title": "Dégradé maillé — Forêt",
   "category": "Arrière-plans",
   "tags": [
    "dégradé",
    "vert",
+   "carré",
    "fond"
   ],
   "format": "png",
-  "width": 1500,
-  "height": 1500,
-  "size": 362320,
-  "color": "#18b858",
-  "file_path": "/demo/files/degrade-foret.png",
-  "thumb_path": "/demo/thumbs/degrade-foret.webp",
-  "description": "Dégradé Forêt — 1500×1500px, PNG. Libre pour vos projets web, mobile et print."
+  "width": 1600,
+  "height": 1600,
+  "size": 806909,
+  "color": "#d8e8c8",
+  "file_path": "/demo/files/degrade-maille-foret.png",
+  "thumb_path": "/demo/thumbs/degrade-maille-foret.webp",
+  "description": "Dégradé vert carré, pour post, pochette ou couverture. 1600×1600 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Paysage Nocturne",
+  "title": "Icônes essentielles — 24 pictos",
+  "category": "Icônes & UI",
+  "tags": [
+   "icônes",
+   "ui",
+   "trait",
+   "pictogrammes"
+  ],
+  "format": "svg",
+  "width": 1600,
+  "height": 1200,
+  "size": 116391,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/icones-essentielles-24-pictos.svg",
+  "thumb_path": "/demo/thumbs/icones-essentielles-24-pictos.webp",
+  "description": "24 pictogrammes à trait sur grille 24 px, pour interfaces web et mobile. Vectoriel. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Illustration — Marché du soir",
   "category": "Illustrations",
   "tags": [
    "illustration",
+   "marché",
+   "soir",
+   "afrique"
+  ],
+  "format": "psd",
+  "width": 1600,
+  "height": 1200,
+  "size": 604338,
+  "color": "#380818",
+  "file_path": "/demo/files/illustration-marche-du-soir.psd",
+  "thumb_path": "/demo/thumbs/illustration-marche-du-soir.webp",
+  "description": "Scène de marché en aplats, au coucher du soleil. Calques ciel, étals et sol. Fichier PSD à 3 calques : Ciel, Étals, Sol. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Illustration — Village lacustre",
+  "category": "Illustrations",
+  "tags": [
+   "illustration",
+   "pirogue",
+   "lac",
+   "village"
+  ],
+  "format": "psd",
+  "width": 1600,
+  "height": 1200,
+  "size": 878908,
+  "color": "#082838",
+  "file_path": "/demo/files/illustration-village-lacustre.psd",
+  "thumb_path": "/demo/thumbs/illustration-village-lacustre.webp",
+  "description": "Maisons sur pilotis et pirogue sur l’eau, inspirées des villages lacustres du sud du Bénin. Fichier PSD à 4 calques : Ciel, Eau, Maisons sur pilotis, Pirogue. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Illustration — Ville de nuit",
+  "category": "Illustrations",
+  "tags": [
+   "illustration",
+   "ville",
    "nuit",
-   "paysage"
+   "skyline"
   ],
   "format": "png",
   "width": 1600,
-  "height": 1000,
-  "size": 40389,
-  "color": "#5868f8",
-  "file_path": "/demo/files/paysage-nocturne.png",
-  "thumb_path": "/demo/thumbs/paysage-nocturne.webp",
-  "description": "Paysage Nocturne — 1600×1000px, PNG. Libre pour vos projets web, mobile et print."
- },
- {
-  "title": "Collines & Lune",
-  "category": "Illustrations",
-  "tags": [
-   "illustration",
-   "lune",
-   "collines"
-  ],
-  "format": "png",
-  "width": 1200,
-  "height": 1500,
-  "size": 39832,
-  "color": "#d848e8",
-  "file_path": "/demo/files/collines-lune.png",
-  "thumb_path": "/demo/thumbs/collines-lune.webp",
-  "description": "Collines & Lune — 1200×1500px, PNG. Libre pour vos projets web, mobile et print."
- },
- {
-  "title": "Soir d’Été",
-  "category": "Illustrations",
-  "tags": [
-   "illustration",
-   "été",
-   "coucher de soleil"
-  ],
-  "format": "png",
-  "width": 1500,
-  "height": 1500,
-  "size": 44025,
-  "color": "#e84848",
-  "file_path": "/demo/files/soir-d-ete.png",
-  "thumb_path": "/demo/thumbs/soir-d-ete.webp",
-  "description": "Soir d’Été — 1500×1500px, PNG. Libre pour vos projets web, mobile et print."
- },
- {
-  "title": "Horizon Turquoise",
-  "category": "Illustrations",
-  "tags": [
-   "illustration",
-   "horizon",
-   "turquoise"
-  ],
-  "format": "psd",
-  "width": 1800,
-  "height": 1000,
-  "size": 276927,
-  "color": "#18b8a8",
-  "file_path": "/demo/files/horizon-turquoise.psd",
-  "thumb_path": "/demo/thumbs/horizon-turquoise.webp",
-  "description": "Horizon Turquoise — 1800×1000px, PSD à calques. Libre pour vos projets web, mobile et print."
+  "height": 1200,
+  "size": 48865,
+  "color": "#181858",
+  "file_path": "/demo/files/illustration-ville-de-nuit.png",
+  "thumb_path": "/demo/thumbs/illustration-ville-de-nuit.webp",
+  "description": "Skyline nocturne sous une lune, pour couvertures et pages d’accueil sombres. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
  }
 ]

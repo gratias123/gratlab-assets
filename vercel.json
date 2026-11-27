@@ -1,12 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
-  "rewrites": [
-    {
-      "source": "/a/:id",
-      "destination": "/index.html"
-    }
-  ],
   "headers": [
     {
       "source": "/demo/files/(.*)",
@@ -38,6 +32,20 @@
           "value": "public, max-age=3600, stale-while-revalidate=86400"
         }
       ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
-  ]
+  ],
+  "functions": {
+    "server.js": {
+      "includeFiles": "views/**"
+    }
+  }
 }

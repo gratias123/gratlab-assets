@@ -1,4 +1,5 @@
 'use strict';
+const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const express = require('express');
@@ -7,7 +8,8 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 
 const { sb, bucket, publicUrl, baseUrl, hasServiceKey } = require('./lib/supabase');
-const { CATEGORIES, FORMATS, MAX_FILE_MB } = require('./lib/constants');
+const { CATEGORIES, FORMATS, MAX_FILE_MB, slugify, CATEGORY_SLUGS } = require('./lib/constants');
+const { renderPage, sitemap, robots } = require('./lib/seo');
 
 const PORT = process.env.PORT || 3000;
 const PAGE_SIZE = 24;
@@ -45,7 +47,7 @@ const cdn = (s, swr = 300) => `public, max-age=0, s-maxage=${s}, stale-while-rev
 function publicAsset(r) {
   const isPsd = r.format === 'psd';
   return {
-    id: r.id, title: r.title, description: r.description, category: r.category,
+    id: r.id, slug: `${r.id}-${slugify(r.title)}`, title: r.title, description: r.description, category: r.category,
     tags: r.tags || [], format: r.format,
     width: r.width, height: r.height, size: r.size, color: r.color,
     downloads: r.downloads, likes: r.likes, createdAt: r.created_at,
@@ -76,46 +78,52 @@ function requireAdmin(req, res, next) {
 // ---------- API publique ----------
 app.use('/api', apiLimiter);
 
-app.get('/api/meta', ah(async (req, res) => {
-  const { data, error } = await sb().from('ga_assets').select('category, format, downloads');
+async function getMeta() {
+  const { data, error } = await sb().from('ga_assets').select('id, category, format, downloads, thumb_path').order('id', { ascending: false });
   if (error) throw error;
-  const byCat = {}, byFmt = {};
+  const byCat = {}, byFmt = {}, covers = {};
   let downloads = 0;
   for (const r of data) {
     byCat[r.category] = (byCat[r.category] || 0) + 1;
     byFmt[r.format] = (byFmt[r.format] || 0) + 1;
+    (covers[r.category] = covers[r.category] || []).length < 2 && covers[r.category].push(publicUrl(r.thumb_path));
     downloads += r.downloads;
   }
-  res.set('Cache-Control', cdn(60));
-  res.json({
-    categories: CATEGORIES.map(name => ({ name, count: byCat[name] || 0 })),
+  return {
+    categories: CATEGORIES.map(name => ({ name, slug: slugify(name), count: byCat[name] || 0, covers: covers[name] || [] })),
     formats: Object.entries(byFmt).map(([name, count]) => ({ name, count })),
     total: data.length, downloads,
     uploadEnabled: Boolean(process.env.ADMIN_TOKEN) && hasServiceKey()
+  };
+}
+
+async function searchAssets({ q = '', category = null, format = null, sort = 'recent', ids = null, page = 1 }) {
+  const { data, error } = await sb().rpc('ga_search_assets', {
+    q: String(q).slice(0, 100),
+    cat: CATEGORIES.includes(category) ? category : null,
+    fmt: FORMATS.has(String(format)) ? String(format) : null,
+    sort_by: ['recent', 'popular', 'liked'].includes(sort) ? sort : 'recent',
+    ids, lim: PAGE_SIZE, off: (page - 1) * PAGE_SIZE
   });
+  if (error) throw error;
+  return { items: data.items.map(publicAsset), page, pageSize: PAGE_SIZE, total: data.total, hasMore: page * PAGE_SIZE < data.total };
+}
+
+app.get('/api/meta', ah(async (req, res) => {
+  res.set('Cache-Control', cdn(60));
+  res.json(await getMeta());
 }));
 
 app.get('/api/assets', ah(async (req, res) => {
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
-  const sort = ['recent', 'popular', 'liked'].includes(req.query.sort) ? req.query.sort : 'recent';
   let ids = null;
   if (req.query.ids) {
     ids = String(req.query.ids).split(',').map(Number).filter(Number.isSafeInteger).slice(0, 300);
     if (!ids.length) ids = [0];
   }
-  const { data, error } = await sb().rpc('ga_search_assets', {
-    q: String(req.query.q || '').slice(0, 100),
-    cat: CATEGORIES.includes(req.query.category) ? req.query.category : null,
-    fmt: FORMATS.has(String(req.query.format)) ? String(req.query.format) : null,
-    sort_by: sort, ids, lim: PAGE_SIZE, off: (page - 1) * PAGE_SIZE
-  });
-  if (error) throw error;
+  const out = await searchAssets({ q: req.query.q, category: req.query.category, format: req.query.format, sort: req.query.sort, ids, page });
   res.set('Cache-Control', ids ? 'no-store' : cdn(30));
-  res.json({
-    items: data.items.map(publicAsset),
-    page, pageSize: PAGE_SIZE, total: data.total,
-    hasMore: page * PAGE_SIZE < data.total
-  });
+  res.json(out);
 }));
 
 app.get('/api/assets/:id', ah(async (req, res) => {
@@ -202,8 +210,46 @@ app.delete('/api/assets/:id', writeLimiter, requireAdmin, ah(async (req, res) =>
 app.use('/api', (req, res) => res.status(404).json({ error: 'Route inconnue' }));
 
 // ---------- Statique (en local ; sur Vercel, public/ est servi par le CDN) ----------
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', extensions: ['html'] }));
-app.get('/a/:id', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+// ---------- Pages rendues côté serveur (SEO) ----------
+const TEMPLATE = fs.readFileSync(path.join(__dirname, 'views', 'index.html'), 'utf8');
+const siteUrl = req => process.env.SITE_URL || `${req.protocol}://${req.get('host')}`;
+const html = (res, status, body, maxAge = 60) => {
+  res.status(status).set('Content-Type', 'text/html; charset=utf-8').set('Cache-Control', `public, max-age=0, s-maxage=${maxAge}, stale-while-revalidate=600`).send(body);
+};
+
+app.get('/', ah(async (req, res) => {
+  const [meta, list] = await Promise.all([getMeta(), searchAssets({})]);
+  html(res, 200, renderPage(TEMPLATE, { kind: 'home', base: siteUrl(req), meta, list }));
+}));
+
+app.get('/c/:slug', ah(async (req, res) => {
+  const category = CATEGORY_SLUGS[req.params.slug];
+  if (!category) return res.redirect(301, '/');
+  const [meta, list] = await Promise.all([getMeta(), searchAssets({ category })]);
+  html(res, 200, renderPage(TEMPLATE, { kind: 'category', base: siteUrl(req), meta, list, category, slug: req.params.slug }));
+}));
+
+app.get('/a/:slug', ah(async (req, res) => {
+  const id = parseInt(req.params.slug, 10);
+  if (!Number.isSafeInteger(id) || id < 1) return res.redirect(301, '/');
+  const { data: row, error } = await sb().from('ga_assets').select(COLS).eq('id', id).maybeSingle();
+  if (error) throw error;
+  const [meta, list] = await Promise.all([getMeta(), searchAssets({})]);
+  if (!row) return html(res, 404, renderPage(TEMPLATE, { kind: 'missing', base: siteUrl(req), meta, list }), 30);
+  const asset = publicAsset(row);
+  if (req.params.slug !== asset.slug) return res.redirect(301, `/a/${asset.slug}`);
+  html(res, 200, renderPage(TEMPLATE, { kind: 'asset', base: siteUrl(req), meta, list, asset }));
+}));
+
+app.get('/sitemap.xml', ah(async (req, res) => {
+  const { data, error } = await sb().from('ga_assets').select(COLS).order('id', { ascending: false }).limit(5000);
+  if (error) throw error;
+  res.set('Content-Type', 'application/xml; charset=utf-8').set('Cache-Control', cdn(3600, 86400)).send(sitemap(siteUrl(req), data.map(publicAsset)));
+}));
+app.get('/robots.txt', (req, res) => res.type('text/plain').set('Cache-Control', cdn(3600, 86400)).send(robots(siteUrl(req))));
+
+// Fichiers statiques (en local ; sur Vercel, public/ est servi par le CDN)
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', index: false, extensions: ['html'] }));
 
 app.use((err, req, res, next) => {
   const status = err.status || 500;

@@ -1,6 +1,7 @@
-'use strict';
+"use strict";
 (() => {
   const $ = id => document.getElementById(id);
+  const boot = (() => { try { return JSON.parse($('boot').textContent); } catch { return { kind: 'home', meta: { categories: [] } }; } })();
   const el = (tag, props = {}, ...kids) => {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(props)) {
@@ -12,293 +13,152 @@
     kids.flat().forEach(c => c != null && n.append(c));
     return n;
   };
-  const svgIcon = (d, size = 18) => {
-    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    s.setAttribute('width', size); s.setAttribute('height', size); s.setAttribute('viewBox', '0 0 24 24');
-    s.setAttribute('aria-hidden', 'true');
-    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', 'currentColor');
-    p.setAttribute('stroke-width', '2'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
-    s.append(p); return s;
-  };
-  const ICON_DL = 'M12 4v12m0 0-4-4m4 4 4-4M4 20h16';
-  const ICON_HEART = 'M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.5 5.3 5.3 0 0 1 21.3 12C19 16.4 12 21 12 21Z';
-
-  const fmtSize = b => b > 1048576 ? (b / 1048576).toFixed(1) + ' Mo' : Math.max(1, Math.round(b / 1024)) + ' Ko';
-  const fmtNum = n => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.0', '') + ' k' : String(n);
-  const fmtDate = s => new Date(s).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-
-  // ----- État -----
-  const state = { q: '', category: '', format: '', sort: 'recent', fav: false, page: 0, total: 0, hasMore: true, loading: false, token: 0 };
-  let meta = null;
-  const items = new Map();   // id -> asset
-  let order = [];            // ids affichés
-  let cols = [], colHeights = [], colCount = 0;
-  const favs = new Set(JSON.parse(localStorage.getItem('favs') || '[]'));
-  const saveFavs = () => { localStorage.setItem('favs', JSON.stringify([...favs])); updateFavCount(); };
-
-  // ----- Toast -----
-  let toastT;
-  function toast(msg) {
-    const t = $('toast'); t.textContent = msg; t.classList.add('show');
-    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400);
+  const fmtSize = b => b > 1048576 ? (b / 1048576).toFixed(1).replace('.', ',') + ' Mo' : Math.max(1, Math.round(b / 1024)) + ' Ko';
+  const slugOf = a => a.slug || String(a.id);
+  const toastEl = $('toast'); let tt;
+  const toast = m => { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('show'), 2400); };
+  async function api(url, opt) {
+    const r = await fetch(url, opt);
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || 'Erreur ' + r.status);
+    return d;
   }
 
-  async function api(path, opts) {
-    const r = await fetch(path, opts);
-    const data = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(data.error || 'Erreur réseau');
-    return data;
+  // ----- Favoris (stockés dans ce navigateur) -----
+  const favs = (() => { try { return new Set(JSON.parse(localStorage.getItem('ga-favs') || '[]')); } catch { return new Set(); } })();
+  const saveFavs = () => { try { localStorage.setItem('ga-favs', JSON.stringify([...favs])); } catch {} };
+  const updateFavCount = () => { const c = $('favCount'); c.textContent = favs.size; c.hidden = !favs.size; };
+  async function toggleFav(a, btn) {
+    const on = !favs.has(a.id);
+    on ? favs.add(a.id) : favs.delete(a.id); saveFavs(); updateFavCount();
+    if (btn) btn.setAttribute('aria-pressed', on);
+    api(`/api/assets/${a.id}/like`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ undo: !on }) }).catch(() => {});
+    toast(on ? 'Ajouté aux favoris' : 'Retiré des favoris');
+    if (state.fav && !on) refresh();
   }
 
-  // ----- Masonry -----
-  const colsFor = w => w < 520 ? 2 : w < 900 ? 3 : w < 1300 ? 4 : w < 1700 ? 5 : 6;
+  // ----- Grille -----
+  const state = { q: '', format: '', sort: 'recent', fav: false, page: 1, total: boot.total || 0, hasMore: !!boot.hasMore, busy: false, seq: 0 };
+  const grid = () => $('grid');
+  const cardEl = a => el('li', { class: 'card', 'data-id': a.id, style: `--tint:${a.color || '#e4e8e2'}` },
+    el('a', { href: '/a/' + slugOf(a), class: 'card-link', 'data-id': a.id },
+      el('span', { class: 'card-img', style: `aspect-ratio:${a.width || 4}/${a.height || 5}` },
+        el('img', { src: a.thumb, alt: `${a.title} — ${a.format.toUpperCase()}`, width: a.width || 640, height: a.height || 800, loading: 'lazy', decoding: 'async' })),
+      el('span', { class: 'card-meta' }, el('span', { class: 'card-title', text: a.title }), el('span', { class: `fmt fmt-${a.format}`, text: a.format.toUpperCase() }))));
 
-  function buildColumns() {
-    const grid = $('grid');
-    colCount = colsFor(grid.clientWidth || window.innerWidth);
-    grid.replaceChildren();
-    cols = Array.from({ length: colCount }, () => el('div', { class: 'col' }));
-    colHeights = new Array(colCount).fill(0);
-    cols.forEach(c => grid.append(c));
-  }
-
-  function makeCard(a, idx) {
-    const ratio = a.height / a.width;
-    const ph = el('div', { class: 'ph', style: `--c:${a.color};aspect-ratio:${a.width}/${a.height}` });
-    const img = el('img', { src: a.thumb, alt: a.title, width: a.width, height: a.height, decoding: 'async', loading: idx < 8 ? 'eager' : 'lazy' });
-    img.addEventListener('load', () => img.classList.add('ok'));
-    if (img.complete) img.classList.add('ok');
-    ph.append(img);
-
-    const dl = el('a', { class: 'dl', href: `/api/assets/${a.id}/download`, download: '', 'aria-label': `Télécharger ${a.title}`, onclick: e => { e.stopPropagation(); bump(a.id); } }, svgIcon(ICON_DL));
-    const lk = el('button', { class: 'lk', type: 'button', 'aria-pressed': favs.has(a.id), 'aria-label': 'Favori', onclick: e => { e.stopPropagation(); toggleFav(a.id); } }, svgIcon(ICON_HEART));
-    lk.dataset.like = a.id;
-
-    const card = el('article', { class: 'card', style: `animation-delay:${Math.min(idx % 12, 11) * 30}ms` },
-      ph,
-      el('div', { class: 'shade' }),
-      el('span', { class: 'badge', text: a.format }),
-      el('div', { class: 'meta' }, el('span', { class: 't', text: a.title }), el('div', { class: 'acts' }, lk, dl))
-    );
-    card.tabIndex = 0;
-    card.setAttribute('role', 'button');
-    card.setAttribute('aria-label', `${a.title} — ${a.format.toUpperCase()}, ouvrir les détails`);
-    card.addEventListener('click', () => openDetail(a.id));
-    card.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === card) { e.preventDefault(); openDetail(a.id); } });
-    return { card, ratio };
-  }
-
-  function place(list, startIdx) {
-    list.forEach((a, i) => {
-      const { card, ratio } = makeCard(a, startIdx + i);
-      let c = 0;
-      for (let k = 1; k < colCount; k++) if (colHeights[k] < colHeights[c] - 0.001) c = k;
-      cols[c].append(card);
-      colHeights[c] += ratio + 0.02; // largeur de colonne = 1 ; marge approximative
-    });
-  }
-
-  function renderSkeletons() {
-    buildColumns();
-    const hs = [1.25, .8, 1, 1.4, .9, 1.15, .75, 1.3, 1, .85, 1.2, 1.05];
-    hs.slice(0, colCount * 2).forEach((h, i) => cols[i % colCount].append(el('div', { class: 'skel', style: `aspect-ratio:1/${h}` })));
-  }
-
-  // ----- Chargement -----
-  function params(page) {
-    const p = new URLSearchParams({ page, sort: state.sort });
-    if (state.q) p.set('q', state.q);
-    if (state.category) p.set('category', state.category);
-    if (state.format) p.set('format', state.format);
-    if (state.fav) p.set('ids', [...favs].join(',') || '0');
-    return p;
-  }
-
-  async function load(reset) {
-    if (state.loading || (!reset && !state.hasMore)) return;
-    state.loading = true;
-    const token = reset ? ++state.token : state.token;
-    if (reset) {
-      state.page = 0; state.hasMore = true; order = []; items.clear();
-      $('grid').setAttribute('aria-busy', 'true');
-      $('empty').hidden = true;
-      renderSkeletons();
-    } else $('loader').hidden = false;
-
-    try {
-      const data = await api('/api/assets?' + params(state.page + 1));
-      if (token !== state.token) return;
-      if (reset) buildColumns();
-      state.page = data.page; state.total = data.total; state.hasMore = data.hasMore;
-      const start = order.length;
-      data.items.forEach(a => { items.set(a.id, a); order.push(a.id); });
-      place(data.items, start);
-      $('empty').hidden = order.length > 0;
-      updateResultLine();
-    } catch (e) {
-      toast(e.message);
-    } finally {
-      if (token === state.token) { state.loading = false; $('loader').hidden = true; $('grid').setAttribute('aria-busy', 'false'); }
-      else state.loading = false;
-      // si l'écran n'est pas rempli, continue
-      requestAnimationFrame(checkSentinel);
-    }
-  }
-
-  function updateResultLine() {
-    const bits = [];
-    if (state.q) bits.push(`« ${state.q} »`);
-    if (state.category) bits.push(state.category);
-    if (state.format) bits.push(state.format.toUpperCase());
-    if (state.fav) bits.push('favoris');
-    $('resultLine').textContent = state.total
-      ? `${state.total} résultat${state.total > 1 ? 's' : ''}${bits.length ? ' · ' + bits.join(' · ') : ''}`
-      : '';
-  }
-
-  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) load(false); }, { rootMargin: '900px 0px' });
-  function checkSentinel() {
-    const r = $('sentinel').getBoundingClientRect();
-    if (r.top < window.innerHeight + 900 && state.hasMore && !state.loading && order.length) load(false);
-  }
-
-  // ----- URL ↔ état -----
-  function syncUrl() {
+  function query(page) {
     const p = new URLSearchParams();
+    if (boot.category) p.set('category', boot.category);
     if (state.q) p.set('q', state.q);
-    if (state.category) p.set('category', state.category);
     if (state.format) p.set('format', state.format);
     if (state.sort !== 'recent') p.set('sort', state.sort);
-    const qs = p.toString();
-    history.replaceState(null, '', location.pathname.startsWith('/a/') ? '/' + (qs ? '?' + qs : '') : location.pathname + (qs ? '?' + qs : ''));
-    document.body.classList.toggle('searching', Boolean(state.q || state.category || state.format || state.fav));
+    if (state.fav) p.set('ids', [...favs].join(',') || '0');
+    p.set('page', page);
+    return '/api/assets?' + p;
   }
-  function refresh() { syncUrl(); load(true); }
-
-  // ----- Filtres -----
-  function renderChips() {
-    const wrap = $('chips'); wrap.replaceChildren();
-    const mk = (name, label, count) => {
-      const b = el('button', { class: 'chip', type: 'button', role: 'tab', 'aria-selected': state.category === name, onclick: () => { state.category = name; renderChips(); refresh(); } },
-        label, count != null ? el('small', { text: count }) : null);
-      wrap.append(b);
-    };
-    mk('', 'Tout', meta ? meta.total : null);
-    (meta ? meta.categories : []).forEach(c => mk(c.name, c.name, c.count));
+  const filtered = () => Boolean(state.q || state.format || state.sort !== 'recent' || state.fav);
+  function paint(items, replace) {
+    const g = grid(); if (!g) return;
+    const apply = () => { if (replace) g.replaceChildren(); items.forEach(a => g.append(cardEl(a))); };
+    replace && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches ? document.startViewTransition(apply) : apply();
   }
-
-  function updateFavCount() {
-    const c = $('favCount'); c.textContent = favs.size; c.hidden = favs.size === 0;
-    document.querySelectorAll('[data-like]').forEach(b => b.setAttribute('aria-pressed', favs.has(Number(b.dataset.like))));
-    if ($('dLike').dataset.id) $('dLike').setAttribute('aria-pressed', favs.has(Number($('dLike').dataset.id)));
+  async function load(replace) {
+    if (state.busy && !replace) return;
+    const seq = ++state.seq; state.busy = true;
+    const page = replace ? 1 : state.page + 1;
+    const g = grid(); g && g.classList.add('swap');
+    try {
+      const d = await api(query(page));
+      if (seq !== state.seq) return;
+      state.page = page; state.total = d.total; state.hasMore = d.hasMore;
+      paint(d.items, replace);
+      $('empty').hidden = d.total > 0;
+      $('resultLine').textContent = d.total ? `${d.total} visuel${d.total > 1 ? 's' : ''}${state.fav ? ' en favoris' : ''}` : '';
+      $('moreBtn').hidden = !d.hasMore;
+    } catch (e) { toast(e.message); }
+    finally { if (seq === state.seq) { state.busy = false; g && g.classList.remove('swap'); } }
   }
+  const refresh = () => load(true);
 
-  async function toggleFav(id) {
-    const undo = favs.has(id);
-    undo ? favs.delete(id) : favs.add(id);
-    saveFavs();
-    api(`/api/assets/${id}/like`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ undo }) }).catch(() => {});
-    if (state.fav && undo) refresh();
-  }
-
-  function bump(id) {
-    const a = items.get(id); if (a) a.downloads++;
-    toast('Téléchargement lancé');
-  }
-
-  // ----- Détail -----
+  // ----- Détail (fenêtre) -----
   const dlg = $('detail');
-  let lastFocus = null;
+  let returnUrl = null;
+  const parseLayers = d => ((d || '').match(/calques? : ([^.]+)\./) || [])[1];
   async function openDetail(id, push = true) {
-    lastFocus = document.activeElement;
     let a;
-    try { a = await api('/api/assets/' + id); } catch (e) { toast(e.message); return; }
-
-    $('dCat').textContent = a.category;
-    $('dTitle').textContent = a.title;
-    $('dDesc').textContent = a.description;
-    const big = el('img', { src: a.preview || a.thumb, alt: a.title });
-    $('dMedia').replaceChildren(big);
-
-    const metaRow = (k, v) => el('div', {}, el('dt', { text: k }), el('dd', { text: v }));
-    $('dMeta').replaceChildren(
-      metaRow('Format', a.format.toUpperCase()), metaRow('Dimensions', `${a.width} × ${a.height} px`),
-      metaRow('Poids', fmtSize(a.size)), metaRow('Téléchargements', fmtNum(a.downloads)),
-      metaRow('Ajouté le', fmtDate(a.createdAt)), metaRow('Favoris', fmtNum(a.likes))
-    );
-    $('dTags').replaceChildren(...a.tags.map(t => el('button', { class: 'tag', type: 'button', text: '#' + t, onclick: () => { closeDetail(); setSearch(t); } })));
-
-    const dl = $('dDownload');
-    dl.href = `/api/assets/${a.id}/download`;
-    $('dDlLabel').textContent = `Télécharger en ${a.format.toUpperCase()} · ${fmtSize(a.size)}`;
-    dl.onclick = () => bump(a.id);
-
-    const like = $('dLike'); like.dataset.id = a.id;
-    like.setAttribute('aria-pressed', favs.has(a.id));
-    like.onclick = () => toggleFav(a.id);
-    $('dShare').onclick = async () => {
-      const url = location.origin + '/a/' + a.id;
-      try { if (navigator.share) await navigator.share({ title: a.title, url }); else { await navigator.clipboard.writeText(url); toast('Lien copié'); } }
-      catch { /* annulé */ }
-    };
-
-    const del = $('dDelete');
-    const tok = sessionStorage.getItem('adminToken');
-    del.hidden = !(meta && meta.uploadEnabled && tok);
+    try { a = await api('/api/assets/' + id); } catch (e) { return toast(e.message); }
+    $('dTitle').textContent = a.title; $('dCat').textContent = a.category; $('dDesc').textContent = a.description;
+    $('dMedia').style.setProperty('--tint', a.color || '#e4e8e2');
+    $('dMedia').replaceChildren(el('img', { src: a.preview, alt: a.title, width: a.width, height: a.height }));
+    $('dMeta').replaceChildren(...[['Format', a.format.toUpperCase()], ['Dimensions', `${a.width}×${a.height} px`], ['Poids', fmtSize(a.size)], ['Téléchargements', a.downloads]]
+      .map(([k, v]) => el('div', {}, el('dt', { text: k }), el('dd', { text: v }))));
+    $('dTags').replaceChildren(...a.tags.map(t => el('span', { text: t })));
+    const old = $('dExtra'); old && old.remove();
+    const layers = parseLayers(a.description);
+    const extra = el('div', { id: 'dExtra' },
+      layers ? [el('h3', { class: 'sub', text: 'Calques' }), el('ul', { class: 'layers' }, ...layers.split(', ').map(l => el('li', { text: l })))] : null,
+      a.color ? el('button', { class: 'swatch', type: 'button', title: 'Copier la couleur', onclick: () => { navigator.clipboard && navigator.clipboard.writeText(a.color).then(() => toast('Couleur copiée : ' + a.color)); } }, el('i', { style: `background:${a.color}` }), 'Couleur dominante ' + a.color) : null);
+    $('dMeta').after(extra);
+    const dl = $('dDownload'); dl.href = `/api/assets/${a.id}/download`; $('dDlLabel').textContent = `Télécharger en ${a.format.toUpperCase()}`;
+    dl.onclick = () => setTimeout(() => toast('Téléchargement lancé'), 200);
+    const like = $('dLike'); like.setAttribute('aria-pressed', favs.has(a.id)); like.onclick = () => toggleFav(a, like);
+    $('dShare').onclick = () => { const u = location.origin + '/a/' + slugOf(a); (navigator.share ? navigator.share({ title: a.title, url: u }).catch(() => {}) : navigator.clipboard.writeText(u).then(() => toast('Lien copié'))); };
+    const del = $('dDelete'), tok = sessionStorage.getItem('adminToken');
+    del.hidden = !(boot.meta.uploadEnabled && tok);
     del.onclick = async () => {
-      if (!confirm('Supprimer définitivement cet asset ?')) return;
-      try { await api('/api/assets/' + a.id, { method: 'DELETE', headers: { 'x-admin-token': tok } }); closeDetail(); toast('Supprimé'); loadMeta(); refresh(); }
-      catch (e) { toast(e.message); }
+      if (!confirm('Supprimer définitivement « ' + a.title + ' » ?')) return;
+      try { await api('/api/assets/' + a.id, { method: 'DELETE', headers: { 'x-admin-token': tok } }); closeDetail(); toast('Supprimé'); refresh(); } catch (e) { toast(e.message); }
     };
-
-    const sim = $('dSimilar'); sim.replaceChildren();
-    a.similar.slice(0, 8).forEach(s => {
-      items.set(s.id, s);
-      sim.append(el('button', { type: 'button', 'aria-label': s.title, onclick: () => openDetail(s.id) }, el('img', { src: s.thumb, alt: '', loading: 'lazy' })));
-    });
-    $('dSimilarWrap').hidden = a.similar.length === 0;
-
+    const sim = $('dSimilar'); $('dSimilarWrap').hidden = !(a.similar && a.similar.length);
+    sim.replaceChildren(...(a.similar || []).slice(0, 4).map(s => el('button', { type: 'button', style: `--tint:${s.color}`, 'aria-label': s.title, onclick: () => openDetail(s.id, false) }, el('img', { src: s.thumb, alt: s.title, loading: 'lazy' }))));
+    if (push) { returnUrl = location.pathname + location.search; history.pushState({ detail: a.id }, '', '/a/' + slugOf(a)); }
+    document.title = `${a.title} — GratLab Assets`;
     if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
-    if (push && location.pathname !== '/a/' + a.id) history.pushState({ asset: a.id }, '', '/a/' + a.id);
-    document.title = `${a.title} — GratLab Assets`;
   }
-
   function closeDetail() { if (dlg.open) dlg.close(); }
   dlg.addEventListener('close', () => {
-    if (location.pathname.startsWith('/a/')) history.pushState(null, '', '/' + location.search);
-    document.title = 'GratLab Assets — Banque de visuels PSD & PNG';
-    if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+    if (returnUrl !== null && /^\/a\//.test(location.pathname)) history.replaceState({}, '', returnUrl);
+    returnUrl = null;
+    document.title = baseTitle;
   });
-  dlg.addEventListener('click', e => { if (e.target === dlg) closeDetail(); });
   $('dClose').addEventListener('click', closeDetail);
-  window.addEventListener('popstate', () => {
-    const m = location.pathname.match(/^\/a\/(\d+)/);
-    if (m) openDetail(Number(m[1]), false); else if (dlg.open) dlg.close();
+  dlg.addEventListener('click', e => { if (e.target === dlg) closeDetail(); });
+  const baseTitle = document.title;
+  window.addEventListener('popstate', () => { if (dlg.open && !/^\/a\//.test(location.pathname)) { returnUrl = null; dlg.close(); } });
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a.card-link');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); openDetail(Number(a.dataset.id));
   });
 
-  // ----- Recherche -----
-  let st;
-  function setSearch(v) { $('q').value = v; state.q = v.trim(); refresh(); }
-  $('q').addEventListener('input', e => {
-    clearTimeout(st);
-    st = setTimeout(() => { const v = e.target.value.trim(); if (v !== state.q) { state.q = v; refresh(); } }, 260);
+  // ----- Recherche et filtres -----
+  const sf = $('searchForm');
+  sf.addEventListener('submit', e => {
+    if (boot.kind === 'home' && grid()) {
+      e.preventDefault(); state.q = $('q').value.trim(); state.fav = false; $('favBtn').setAttribute('aria-pressed', false);
+      history.replaceState({}, '', state.q ? '/?q=' + encodeURIComponent(state.q) : '/'); refresh();
+      $('catalogue') && $('catalogue').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   });
-  $('searchForm').addEventListener('submit', e => { e.preventDefault(); clearTimeout(st); state.q = $('q').value.trim(); refresh(); $('q').blur(); });
+  const catEl = document.getElementById('catalogue');
+  $('format') && $('format').addEventListener('change', e => { state.format = e.target.value; refresh(); });
+  $('sort') && $('sort').addEventListener('change', e => { state.sort = e.target.value; refresh(); });
+  $('moreBtn') && $('moreBtn').addEventListener('click', () => load(false));
+  $('resetBtn') && $('resetBtn').addEventListener('click', () => {
+    Object.assign(state, { q: '', format: '', sort: 'recent', fav: false }); $('q').value = ''; $('format').value = ''; $('sort').value = ''; $('sort').value = 'recent';
+    $('favBtn').setAttribute('aria-pressed', false); history.replaceState({}, '', location.pathname); refresh();
+  });
+  $('favBtn').addEventListener('click', () => {
+    if (!grid()) { location.href = '/'; return; }
+    state.fav = !state.fav; $('favBtn').setAttribute('aria-pressed', state.fav);
+    refresh(); catEl && catEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   document.addEventListener('keydown', e => {
-    if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !dlg.open) { e.preventDefault(); $('q').focus(); }
+    if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); }
   });
-  $('format').addEventListener('change', e => { state.format = e.target.value; refresh(); });
-  $('sort').addEventListener('change', e => { state.sort = e.target.value; refresh(); });
-  $('favBtn').addEventListener('click', e => {
-    state.fav = !state.fav; e.currentTarget.setAttribute('aria-pressed', state.fav); refresh();
-  });
-  $('resetBtn').addEventListener('click', () => {
-    Object.assign(state, { q: '', category: '', format: '', sort: 'recent', fav: false });
-    $('q').value = ''; $('format').value = ''; $('sort').value = 'recent'; $('favBtn').setAttribute('aria-pressed', 'false');
-    renderChips(); refresh();
-  });
+  window.addEventListener('scroll', () => $('top').classList.toggle('scrolled', scrollY > 8), { passive: true });
 
   // ----- Upload -----
   const ud = $('uploadDlg');
@@ -381,44 +241,31 @@
       });
       sessionStorage.setItem('adminToken', token);
       e.target.reset(); $('uPreviewRow').hidden = true; say('');
-      ud.close(); toast('Asset publié'); loadMeta(); refresh();
+      ud.close(); toast('Asset publié'); refresh();
     } catch (err) { say(err.message, true); }
     finally { btn.disabled = false; }
   });
 
-  // ----- Init -----
-  async function loadMeta() {
-    try {
-      meta = await api('/api/meta');
-      renderChips();
-      $('uploadBtn').hidden = !meta.uploadEnabled;
-      const sel = $('uCat'); sel.replaceChildren(...meta.categories.map(c => el('option', { value: c.name, text: c.name })));
-      $('stats').textContent = `${meta.total} visuel${meta.total > 1 ? 's' : ''} · ${fmtNum(meta.downloads)} téléchargement${meta.downloads > 1 ? 's' : ''}`;
-    } catch { /* silencieux */ }
-  }
-
-  let rt, lastCount = 0;
-  window.addEventListener('resize', () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => {
-      const n = colsFor($('grid').clientWidth);
-      if (n !== colCount && order.length) { buildColumns(); place(order.map(id => items.get(id)), 0); }
-    }, 150);
-  });
-  window.addEventListener('scroll', () => $('top').classList.toggle('scrolled', scrollY > 8), { passive: true });
-
+  // ----- Initialisation -----
   (function init() {
-    $('year').textContent = new Date().getFullYear();
-    const deep = location.pathname.match(/^\/a\/(\d+)/);
-    const p = new URLSearchParams(location.search);
-    state.q = p.get('q') || ''; state.category = p.get('category') || ''; state.format = p.get('format') || '';
-    state.sort = ['recent', 'popular', 'liked'].includes(p.get('sort')) ? p.get('sort') : 'recent';
-    $('q').value = state.q; $('format').value = state.format; $('sort').value = state.sort;
     updateFavCount();
-    io.observe($('sentinel'));
-    loadMeta();
-    document.body.classList.toggle('searching', Boolean(state.q || state.category || state.format));
-    load(true);
-    if (deep) openDetail(Number(deep[1]), false);
+    $('uploadBtn').hidden = !boot.meta.uploadEnabled;
+    const sel = $('uCat'); sel && sel.replaceChildren(...boot.meta.categories.map(c => el('option', { value: c.name, text: c.name })));
+    const p = new URLSearchParams(location.search);
+    if (grid() && boot.kind !== 'asset' && boot.kind !== 'missing') {
+      state.q = p.get('q') || ''; state.format = p.get('format') || '';
+      if (['popular', 'liked'].includes(p.get('sort'))) state.sort = p.get('sort');
+      $('q').value = state.q; $('format').value = state.format; $('sort').value = state.sort;
+      if (state.q || state.format || state.sort !== 'recent') { refresh(); if (state.q && catEl) setTimeout(() => catEl.scrollIntoView({ block: 'start' }), 60); }
+    }
+    // Page d’un visuel : ajoute favori et partage à côté du bouton de téléchargement
+    const row = document.querySelector('.actions-row');
+    if (row && boot.assetId) {
+      const like = el('button', { class: 'btn icon', type: 'button', 'aria-label': 'Ajouter aux favoris', 'aria-pressed': favs.has(boot.assetId) });
+      like.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.5 5.3 5.3 0 0 1 21.3 12C19 16.4 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+      like.onclick = () => toggleFav({ id: boot.assetId }, like);
+      const share = el('button', { class: 'btn', type: 'button', onclick: () => navigator.clipboard.writeText(location.href).then(() => toast('Lien copié')) }, 'Copier le lien');
+      row.append(like, share);
+    }
   })();
 })();
