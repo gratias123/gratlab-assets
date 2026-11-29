@@ -112,6 +112,12 @@ module.exports = {
     ['Miniature YouTube — Tutoriel', 'Réseaux sociaux', youtube, { pal: 'ocean' }, ['youtube', 'miniature', 'tutoriel', 'vidéo'], 'Miniature 1280×720 avec emplacement portrait et gros titre lisible en petit format.'],
     ['Bannière LinkedIn — Profil pro', 'Réseaux sociaux', linkedin, { pal: 'ink' }, ['linkedin', 'bannière', 'profil', 'freelance'], 'Bannière de profil 1584×396 pour développeur, designer ou consultant.'],
     ['Couverture Facebook — Boutique', 'Réseaux sociaux', facebook, { pal: 'sand' }, ['facebook', 'couverture', 'boutique', 'mode'], 'Couverture de page Facebook pour une marque de mode ou d’artisanat.'],
-    ['Annonce d’événement — Portes ouvertes', 'Réseaux sociaux', event, { pal: 'forest' }, ['événement', 'invitation', 'instagram', 'date'], 'Visuel carré d’invitation avec grande date et lieu.']
+    ['Annonce d’événement — Portes ouvertes', 'Réseaux sociaux', event, { pal: 'forest' }, ['événement', 'invitation', 'instagram', 'date'], 'Visuel carré d’invitation avec grande date et lieu.'],
+    ['Post Instagram — Citation sable', 'Réseaux sociaux', quote, { pal: 'sand' }, ['instagram', 'citation', 'inspiration', 'post'], 'Post 4:5 typographique aux tons sable, pour citations, conseils et messages de marque.'],,
+    ['Couverture de carrousel — Forêt', 'Réseaux sociaux', carousel, { pal: 'forest' }, ['carrousel', 'instagram', 'conseils', 'formation'], 'Première slide de carrousel en vert, chiffre géant et appel à glisser, pour vos listes de conseils.'],,
+    ['Story — Promotion océan', 'Réseaux sociaux', story, { pal: 'ocean' }, ['story', 'promo', 'soldes', 'mobile'], 'Story verticale 9:16 bleue pour annoncer une offre, avec bouton d’action.'],,
+    ['Miniature YouTube — Rose', 'Réseaux sociaux', youtube, { pal: 'rose' }, ['youtube', 'miniature', 'vidéo', 'chaîne'], 'Miniature 1280×720 rose avec emplacement portrait, titre lisible même en petit format.'],,
+    ['Bannière LinkedIn — Indigo', 'Réseaux sociaux', linkedin, { pal: 'indigo' }, ['linkedin', 'bannière', 'profil', 'consultant'], 'Bannière de profil 1584×396 indigo pour développeur, designer ou consultant.'],,
+    ['Annonce d’événement — Sunset', 'Réseaux sociaux', event, { pal: 'sunset' }, ['événement', 'invitation', 'soirée', 'instagram'], 'Visuel carré d’invitation aux couleurs chaudes, avec grande date et lieu.']
   ]
 };

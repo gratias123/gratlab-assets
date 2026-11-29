@@ -196,6 +196,15 @@ module.exports = {
     ['Icônes essentielles — 24 pictos', 'Icônes & UI', icons, { pal: 'sand' }, ['icônes', 'ui', 'trait', 'pictogrammes'], '24 pictogrammes à trait sur grille 24 px, pour interfaces web et mobile. Vectoriel.', 'svg'],
     ['Illustration — Marché du soir', 'Illustrations', market, { pal: 'sunset' }, ['illustration', 'marché', 'soir', 'afrique'], 'Scène de marché en aplats, au coucher du soleil. Calques ciel, étals et sol.', 'psd'],
     ['Illustration — Village lacustre', 'Illustrations', pirogue, { pal: 'ocean' }, ['illustration', 'pirogue', 'lac', 'village'], 'Maisons sur pilotis et pirogue sur l’eau, inspirées des villages lacustres du sud du Bénin.', 'psd'],
-    ['Illustration — Ville de nuit', 'Illustrations', night, { pal: 'indigo' }, ['illustration', 'ville', 'nuit', 'skyline'], 'Skyline nocturne sous une lune, pour couvertures et pages d’accueil sombres.', 'png']
+    ['Illustration — Ville de nuit', 'Illustrations', night, { pal: 'indigo' }, ['illustration', 'ville', 'nuit', 'skyline'], 'Skyline nocturne sous une lune, pour couvertures et pages d’accueil sombres.', 'png'],
+    ['Monogrammes — Sunset', 'Logos & Branding', monograms, { pal: 'sunset' }, ['logo', 'monogramme', 'marque', 'chaud'], 'Seconde planche de 8 logotypes aux tons chauds, vectoriels, à adapter à votre marque.', 'svg'],,
+    ['Monogrammes — Forêt', 'Logos & Branding', monograms, { pal: 'forest' }, ['logo', 'monogramme', 'nature', 'marque'], 'Planche de 8 logotypes aux tons verts, pour marques nature, bien-être ou agriculture.', 'svg'],,
+    ['Motif wax — Indigo', 'Motifs & Textures', waxFans, { pal: 'indigo' }, ['motif', 'wax', 'textile', 'indigo'], 'Éventails géométriques inspirés du wax, en indigo et cyan. Vectoriel et répétable.', 'svg'],,
+    ['Motif Points — Rose', 'Motifs & Textures', dots, { pal: 'rose' }, ['motif', 'points', 'rose', 'répétable'], 'Trame de points rose en quinconce, vectorielle, pour fonds et emballages.', 'svg'],,
+    ['Dégradé maillé — Indigo', 'Arrière-plans', mesh, { pal: 'indigo', seed: 59 }, ['dégradé', 'indigo', 'tech', 'fond'], 'Dégradé maillé indigo 1920×1080, pour héros de site tech et présentations.', 'png'],,
+    ['Dégradé maillé — Sable (mobile)', 'Arrière-plans', mesh, { pal: 'sand', seed: 67, w: 1080, h: 1920 }, ['dégradé', 'sable', 'mobile', 'fond d’écran'], 'Dégradé sable vertical pour fond d’écran ou écran d’accueil d’application.', 'png'],,
+    ['Icônes essentielles — Encre', 'Icônes & UI', icons, { pal: 'ink' }, ['icônes', 'ui', 'trait', 'jaune'], '24 pictogrammes à trait sur grille 24 px, version encre et jaune. Vectoriel.', 'svg'],,
+    ['Illustration — Marché lilas', 'Illustrations', market, { pal: 'lilac' }, ['illustration', 'marché', 'soir', 'violet'], 'Scène de marché en aplats lilas au crépuscule. Calques ciel, étals et sol.', 'psd'],,
+    ['Illustration — Village lacustre forêt', 'Illustrations', pirogue, { pal: 'forest' }, ['illustration', 'pirogue', 'lac', 'vert'], 'Maisons sur pilotis et pirogue dans une version verte, pour affiches et pages tourisme.', 'psd']
   ]
 };

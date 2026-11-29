@@ -118,6 +118,10 @@ module.exports = {
     ['CV une page — Développeur web', 'Print & papeterie', resume, { pal: 'forest' }, ['cv', 'curriculum', 'a4', 'candidature'], 'CV A4 en une page avec en-tête, expérience, compétences et formation. Chaque bloc est un calque.'],
     ['Facture — Prestation de service', 'Print & papeterie', invoice, { pal: 'rose' }, ['facture', 'devis', 'a4', 'freelance'], 'Modèle de facture A4 en F CFA avec lignes détaillées, total et moyens de paiement.'],
     ['Menu de restaurant — Cuisine locale', 'Print & papeterie', menu, { pal: 'sand' }, ['menu', 'restaurant', 'a4', 'cuisine'], 'Menu A4 élégant avec entrées, plats, desserts et boissons. Prix et plats à modifier.'],
-    ['Certificat de réussite', 'Print & papeterie', certificate, { pal: 'lilac' }, ['certificat', 'diplôme', 'formation', 'a4 paysage'], 'Certificat A4 paysage avec médaillon et zones de signatures.']
+    ['Certificat de réussite', 'Print & papeterie', certificate, { pal: 'lilac' }, ['certificat', 'diplôme', 'formation', 'a4 paysage'], 'Certificat A4 paysage avec médaillon et zones de signatures.'],
+    ['Flyer A5 — Atelier forêt', 'Print & papeterie', flyer, { pal: 'forest' }, ['flyer', 'a5', 'formation', 'événement'], 'Flyer A5 portrait vert pour un atelier, une formation ou une inauguration.'],,
+    ['Facture — Indigo', 'Print & papeterie', invoice, { pal: 'indigo' }, ['facture', 'devis', 'a4', 'entreprise'], 'Modèle de facture A4 sobre en indigo, en F CFA, avec lignes détaillées et total.'],,
+    ['Menu de restaurant — Rose', 'Print & papeterie', menu, { pal: 'rose' }, ['menu', 'restaurant', 'a4', 'café'], 'Menu A4 aux tons rose pour café, pâtisserie ou bar, avec prix modifiables.'],,
+    ['Certificat de réussite — Océan', 'Print & papeterie', certificate, { pal: 'ocean' }, ['certificat', 'diplôme', 'attestation', 'a4 paysage'], 'Certificat A4 paysage bleu avec médaillon et zones de signatures.']
   ]
 };

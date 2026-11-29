@@ -123,6 +123,12 @@ module.exports = {
     ['Mockup Ordinateur portable', 'Mockups', laptop, { pal: 'ocean', screen: 'dashboard' }, ['mockup', 'laptop', 'dashboard', 'web'], 'Ordinateur portable face caméra pour présenter un site ou un tableau de bord.'],
     ['Mockup Fenêtre de navigateur', 'Mockups', browser, { pal: 'rose', screen: 'dashboard' }, ['mockup', 'navigateur', 'site web', 'saas'], 'Fenêtre de navigateur flottante avec barre d’adresse. Idéale pour captures de sites et d’applications web.'],
     ['Mockup Cartes de visite', 'Mockups', cards, { pal: 'forest' }, ['mockup', 'carte de visite', 'print', 'branding'], 'Recto et verso de carte de visite sur plan de travail. Textes et couleurs modifiables.'],
-    ['Mockup Affiche encadrée', 'Mockups', frame, { pal: 'sand' }, ['mockup', 'affiche', 'cadre', 'décoration'], 'Affiche dans un cadre noir sur mur clair avec étagère. Remplacez le calque « Affiche ».']
+    ['Mockup Affiche encadrée', 'Mockups', frame, { pal: 'sand' }, ['mockup', 'affiche', 'cadre', 'décoration'], 'Affiche dans un cadre noir sur mur clair avec étagère. Remplacez le calque « Affiche ».'],
+    ['Mockup Téléphone — Livraison', 'Mockups', phoneFront, { pal: 'sunset', screen: 'delivery' }, ['mockup', 'téléphone', 'livraison', 'application'], 'Téléphone vu de face avec un écran de suivi de livraison, aux tons chauds, prêt à remplacer par votre interface.'],,
+    ['Mockup Téléphone — Apprentissage', 'Mockups', phoneFront, { pal: 'forest', screen: 'learning' }, ['mockup', 'téléphone', 'éducation', 'application'], 'Téléphone vu de face avec un écran d’application d’apprentissage, sur fond vert, pour présenter une app éducative.'],,
+    ['Mockup Ordinateur portable — Rose', 'Mockups', laptop, { pal: 'rose', screen: 'dashboard' }, ['mockup', 'laptop', 'saas', 'web'], 'Ordinateur portable sur fond rose vif, pour montrer un site, un SaaS ou un tableau de bord avec du caractère.'],,
+    ['Mockup Fenêtre de navigateur — Sable', 'Mockups', browser, { pal: 'sand', screen: 'dashboard' }, ['mockup', 'navigateur', 'portfolio', 'site web'], 'Fenêtre de navigateur sur fond sable chaud, idéale pour présenter un portfolio ou une boutique en ligne.'],,
+    ['Mockup Cartes de visite — Indigo', 'Mockups', cards, { pal: 'indigo' }, ['mockup', 'carte de visite', 'print', 'identité'], 'Recto et verso de carte de visite sur surface indigo, textes et couleurs modifiables.'],,
+    ['Mockup Affiche encadrée — Océan', 'Mockups', frame, { pal: 'ocean' }, ['mockup', 'affiche', 'cadre', 'intérieur'], 'Affiche dans un cadre noir sur mur bleu clair avec étagère. Remplacez le calque « Affiche ».']
   ]
 };

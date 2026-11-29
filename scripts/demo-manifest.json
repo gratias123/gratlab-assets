@@ -432,6 +432,24 @@
   "description": "Papier légèrement grainé, pour donner de la matière à vos affiches et mockups. 1600×1600 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
+  "title": "Mockup Téléphone — Livraison",
+  "category": "Mockups",
+  "tags": [
+   "mockup",
+   "téléphone",
+   "livraison",
+   "application"
+  ],
+  "format": "psd",
+  "width": 1500,
+  "height": 1800,
+  "size": 2660359,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/mockup-telephone-livraison.psd",
+  "thumb_path": "/demo/thumbs/mockup-telephone-livraison.webp",
+  "description": "Téléphone vu de face avec un écran de suivi de livraison, aux tons chauds, prêt à remplacer par votre interface. Fichier PSD à 4 calques : Fond, Appareil, Écran (à remplacer), Reflet & encoche. 1500×1800 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
   "title": "Annonce d’événement — Portes ouvertes",
   "category": "Réseaux sociaux",
   "tags": [
@@ -448,6 +466,24 @@
   "file_path": "/demo/files/annonce-d-evenement-portes-ouvertes.psd",
   "thumb_path": "/demo/thumbs/annonce-d-evenement-portes-ouvertes.webp",
   "description": "Visuel carré d’invitation avec grande date et lieu. Fichier PSD à 4 calques : Fond, Bloc couleur, Date, Titre (modifiable). 1080×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Flyer A5 — Atelier forêt",
+  "category": "Print & papeterie",
+  "tags": [
+   "flyer",
+   "a5",
+   "formation",
+   "événement"
+  ],
+  "format": "psd",
+  "width": 1480,
+  "height": 2100,
+  "size": 2006569,
+  "color": "#f8f8e8",
+  "file_path": "/demo/files/flyer-a5-atelier-foret.psd",
+  "thumb_path": "/demo/thumbs/flyer-a5-atelier-foret.webp",
+  "description": "Flyer A5 portrait vert pour un atelier, une formation ou une inauguration. Fichier PSD à 6 calques : Fond, Bloc image, Titre (modifiable), Description, Infos pratiques, Bouton. 1480×2100 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Texture Béton brut",
@@ -468,6 +504,24 @@
   "description": "Surface de béton gris, calme et neutre, pour fonds de présentations et mockups. 1600×1600 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
+  "title": "Post Instagram — Citation sable",
+  "category": "Réseaux sociaux",
+  "tags": [
+   "instagram",
+   "citation",
+   "inspiration",
+   "post"
+  ],
+  "format": "psd",
+  "width": 1080,
+  "height": 1350,
+  "size": 2097871,
+  "color": "#684828",
+  "file_path": "/demo/files/post-instagram-citation-sable.psd",
+  "thumb_path": "/demo/thumbs/post-instagram-citation-sable.webp",
+  "description": "Post 4:5 typographique aux tons sable, pour citations, conseils et messages de marque. Fichier PSD à 5 calques : Fond, Formes, Guillemet, Citation (modifiable), Signature. 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
   "title": "Texture Encre nocturne",
   "category": "Motifs & Textures",
   "tags": [
@@ -484,6 +538,42 @@
   "file_path": "/demo/files/texture-encre-nocturne.png",
   "thumb_path": "/demo/thumbs/texture-encre-nocturne.webp",
   "description": "Veines d’encre bleu nuit, pour couvertures et arrière-plans profonds. 1600×1600 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Mockup Téléphone — Apprentissage",
+  "category": "Mockups",
+  "tags": [
+   "mockup",
+   "téléphone",
+   "éducation",
+   "application"
+  ],
+  "format": "psd",
+  "width": 1500,
+  "height": 1800,
+  "size": 2590774,
+  "color": "#f8f8e8",
+  "file_path": "/demo/files/mockup-telephone-apprentissage.psd",
+  "thumb_path": "/demo/thumbs/mockup-telephone-apprentissage.webp",
+  "description": "Téléphone vu de face avec un écran d’application d’apprentissage, sur fond vert, pour présenter une app éducative. Fichier PSD à 4 calques : Fond, Appareil, Écran (à remplacer), Reflet & encoche. 1500×1800 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Facture — Indigo",
+  "category": "Print & papeterie",
+  "tags": [
+   "facture",
+   "devis",
+   "a4",
+   "entreprise"
+  ],
+  "format": "psd",
+  "width": 1240,
+  "height": 1754,
+  "size": 1572851,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/facture-indigo.psd",
+  "thumb_path": "/demo/thumbs/facture-indigo.webp",
+  "description": "Modèle de facture A4 sobre en indigo, en F CFA, avec lignes détaillées et total. Fichier PSD à 6 calques : Fond, Émetteur, Client & dates, Lignes, Total, Paiement. 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Demi-teinte — Rose",
@@ -504,6 +594,24 @@
   "description": "Trame de points dégradée au centre, à superposer sur une photo ou un aplat. 1600×1600 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
+  "title": "Couverture de carrousel — Forêt",
+  "category": "Réseaux sociaux",
+  "tags": [
+   "carrousel",
+   "instagram",
+   "conseils",
+   "formation"
+  ],
+  "format": "psd",
+  "width": 1080,
+  "height": 1350,
+  "size": 752930,
+  "color": "#189868",
+  "file_path": "/demo/files/couverture-de-carrousel-foret.psd",
+  "thumb_path": "/demo/thumbs/couverture-de-carrousel-foret.webp",
+  "description": "Première slide de carrousel en vert, chiffre géant et appel à glisser, pour vos listes de conseils. Fichier PSD à 5 calques : Fond, Grille, Chiffre, Titre (modifiable), Bouton. 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
   "title": "Dégradé maillé — Aurore",
   "category": "Arrière-plans",
   "tags": [
@@ -520,6 +628,42 @@
   "file_path": "/demo/files/degrade-maille-aurore.png",
   "thumb_path": "/demo/thumbs/degrade-maille-aurore.webp",
   "description": "Dégradé maillé 1920×1080 aux transitions douces, pour héros de site et présentations. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Mockup Ordinateur portable — Rose",
+  "category": "Mockups",
+  "tags": [
+   "mockup",
+   "laptop",
+   "saas",
+   "web"
+  ],
+  "format": "psd",
+  "width": 1800,
+  "height": 1300,
+  "size": 1304351,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/mockup-ordinateur-portable-rose.psd",
+  "thumb_path": "/demo/thumbs/mockup-ordinateur-portable-rose.webp",
+  "description": "Ordinateur portable sur fond rose vif, pour montrer un site, un SaaS ou un tableau de bord avec du caractère. Fichier PSD à 4 calques : Fond, Ordinateur, Écran (à remplacer), Caméra. 1800×1300 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Menu de restaurant — Rose",
+  "category": "Print & papeterie",
+  "tags": [
+   "menu",
+   "restaurant",
+   "a4",
+   "café"
+  ],
+  "format": "psd",
+  "width": 1240,
+  "height": 1754,
+  "size": 1332947,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/menu-de-restaurant-rose.psd",
+  "thumb_path": "/demo/thumbs/menu-de-restaurant-rose.webp",
+  "description": "Menu A4 aux tons rose pour café, pâtisserie ou bar, avec prix modifiables. Fichier PSD à 4 calques : Fond, Titre, Entrées & plats, Desserts & boissons. 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Dégradé maillé — Océan",
@@ -540,6 +684,24 @@
   "description": "Dégradé maillé bleu profond, en 16:9, prêt pour un arrière-plan d’écran ou de site. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
+  "title": "Story — Promotion océan",
+  "category": "Réseaux sociaux",
+  "tags": [
+   "story",
+   "promo",
+   "soldes",
+   "mobile"
+  ],
+  "format": "psd",
+  "width": 1080,
+  "height": 1920,
+  "size": 2609840,
+  "color": "#e8f8f8",
+  "file_path": "/demo/files/story-promotion-ocean.psd",
+  "thumb_path": "/demo/thumbs/story-promotion-ocean.webp",
+  "description": "Story verticale 9:16 bleue pour annoncer une offre, avec bouton d’action. Fichier PSD à 4 calques : Fond, Cercles, Offre (modifiable), Bouton. 1080×1920 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
   "title": "Dégradé maillé — Braise (mobile)",
   "category": "Arrière-plans",
   "tags": [
@@ -556,6 +718,42 @@
   "file_path": "/demo/files/degrade-maille-braise-mobile.png",
   "thumb_path": "/demo/thumbs/degrade-maille-braise-mobile.webp",
   "description": "Dégradé chaud vertical 9:19 pour fond d’écran, story ou écran d’accueil d’application. 1080×1920 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Mockup Fenêtre de navigateur — Sable",
+  "category": "Mockups",
+  "tags": [
+   "mockup",
+   "navigateur",
+   "portfolio",
+   "site web"
+  ],
+  "format": "psd",
+  "width": 1800,
+  "height": 1200,
+  "size": 1623724,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/mockup-fenetre-de-navigateur-sable.psd",
+  "thumb_path": "/demo/thumbs/mockup-fenetre-de-navigateur-sable.webp",
+  "description": "Fenêtre de navigateur sur fond sable chaud, idéale pour présenter un portfolio ou une boutique en ligne. Fichier PSD à 3 calques : Fond, Fenêtre, Contenu (à remplacer). 1800×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Certificat de réussite — Océan",
+  "category": "Print & papeterie",
+  "tags": [
+   "certificat",
+   "diplôme",
+   "attestation",
+   "a4 paysage"
+  ],
+  "format": "psd",
+  "width": 1754,
+  "height": 1240,
+  "size": 1142721,
+  "color": "#e8f8f8",
+  "file_path": "/demo/files/certificat-de-reussite-ocean.psd",
+  "thumb_path": "/demo/thumbs/certificat-de-reussite-ocean.webp",
+  "description": "Certificat A4 paysage bleu avec médaillon et zones de signatures. Fichier PSD à 4 calques : Fond, Médaillon, Texte (modifiable), Signatures. 1754×1240 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Dégradé maillé — Forêt",
@@ -576,6 +774,24 @@
   "description": "Dégradé vert carré, pour post, pochette ou couverture. 1600×1600 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
+  "title": "Miniature YouTube — Rose",
+  "category": "Réseaux sociaux",
+  "tags": [
+   "youtube",
+   "miniature",
+   "vidéo",
+   "chaîne"
+  ],
+  "format": "psd",
+  "width": 1280,
+  "height": 720,
+  "size": 720398,
+  "color": "#f8d8e8",
+  "file_path": "/demo/files/miniature-youtube-rose.psd",
+  "thumb_path": "/demo/thumbs/miniature-youtube-rose.webp",
+  "description": "Miniature 1280×720 rose avec emplacement portrait, titre lisible même en petit format. Fichier PSD à 4 calques : Fond, Portrait (à remplacer), Titre (modifiable), Bandeau. 1280×720 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
   "title": "Icônes essentielles — 24 pictos",
   "category": "Icônes & UI",
   "tags": [
@@ -592,6 +808,24 @@
   "file_path": "/demo/files/icones-essentielles-24-pictos.svg",
   "thumb_path": "/demo/thumbs/icones-essentielles-24-pictos.webp",
   "description": "24 pictogrammes à trait sur grille 24 px, pour interfaces web et mobile. Vectoriel. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Mockup Cartes de visite — Indigo",
+  "category": "Mockups",
+  "tags": [
+   "mockup",
+   "carte de visite",
+   "print",
+   "identité"
+  ],
+  "format": "psd",
+  "width": 1800,
+  "height": 1200,
+  "size": 1083929,
+  "color": "#c8d8f8",
+  "file_path": "/demo/files/mockup-cartes-de-visite-indigo.psd",
+  "thumb_path": "/demo/thumbs/mockup-cartes-de-visite-indigo.webp",
+  "description": "Recto et verso de carte de visite sur surface indigo, textes et couleurs modifiables. Fichier PSD à 3 calques : Surface, Carte verso, Carte recto (à personnaliser). 1800×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Illustration — Marché du soir",
@@ -612,6 +846,24 @@
   "description": "Scène de marché en aplats, au coucher du soleil. Calques ciel, étals et sol. Fichier PSD à 3 calques : Ciel, Étals, Sol. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
+  "title": "Bannière LinkedIn — Indigo",
+  "category": "Réseaux sociaux",
+  "tags": [
+   "linkedin",
+   "bannière",
+   "profil",
+   "consultant"
+  ],
+  "format": "psd",
+  "width": 1584,
+  "height": 396,
+  "size": 307282,
+  "color": "#181858",
+  "file_path": "/demo/files/banniere-linkedin-indigo.psd",
+  "thumb_path": "/demo/thumbs/banniere-linkedin-indigo.webp",
+  "description": "Bannière de profil 1584×396 indigo pour développeur, designer ou consultant. Fichier PSD à 3 calques : Fond, Formes, Texte (modifiable). 1584×396 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
   "title": "Illustration — Village lacustre",
   "category": "Illustrations",
   "tags": [
@@ -630,6 +882,24 @@
   "description": "Maisons sur pilotis et pirogue sur l’eau, inspirées des villages lacustres du sud du Bénin. Fichier PSD à 4 calques : Ciel, Eau, Maisons sur pilotis, Pirogue. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
+  "title": "Mockup Affiche encadrée — Océan",
+  "category": "Mockups",
+  "tags": [
+   "mockup",
+   "affiche",
+   "cadre",
+   "intérieur"
+  ],
+  "format": "psd",
+  "width": 1600,
+  "height": 2000,
+  "size": 2202235,
+  "color": "#e8f8f8",
+  "file_path": "/demo/files/mockup-affiche-encadree-ocean.psd",
+  "thumb_path": "/demo/thumbs/mockup-affiche-encadree-ocean.webp",
+  "description": "Affiche dans un cadre noir sur mur bleu clair avec étagère. Remplacez le calque « Affiche ». Fichier PSD à 4 calques : Mur, Étagère & objets, Cadre, Affiche (à remplacer). 1600×2000 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
   "title": "Illustration — Ville de nuit",
   "category": "Illustrations",
   "tags": [
@@ -646,5 +916,185 @@
   "file_path": "/demo/files/illustration-ville-de-nuit.png",
   "thumb_path": "/demo/thumbs/illustration-ville-de-nuit.webp",
   "description": "Skyline nocturne sous une lune, pour couvertures et pages d’accueil sombres. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Annonce d’événement — Sunset",
+  "category": "Réseaux sociaux",
+  "tags": [
+   "événement",
+   "invitation",
+   "soirée",
+   "instagram"
+  ],
+  "format": "psd",
+  "width": 1080,
+  "height": 1080,
+  "size": 603510,
+  "color": "#f8f8e8",
+  "file_path": "/demo/files/annonce-d-evenement-sunset.psd",
+  "thumb_path": "/demo/thumbs/annonce-d-evenement-sunset.webp",
+  "description": "Visuel carré d’invitation aux couleurs chaudes, avec grande date et lieu. Fichier PSD à 4 calques : Fond, Bloc couleur, Date, Titre (modifiable). 1080×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Monogrammes — Sunset",
+  "category": "Logos & Branding",
+  "tags": [
+   "logo",
+   "monogramme",
+   "marque",
+   "chaud"
+  ],
+  "format": "svg",
+  "width": 1600,
+  "height": 1200,
+  "size": 20167,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/monogrammes-sunset.svg",
+  "thumb_path": "/demo/thumbs/monogrammes-sunset.webp",
+  "description": "Seconde planche de 8 logotypes aux tons chauds, vectoriels, à adapter à votre marque. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Monogrammes — Forêt",
+  "category": "Logos & Branding",
+  "tags": [
+   "logo",
+   "monogramme",
+   "nature",
+   "marque"
+  ],
+  "format": "svg",
+  "width": 1600,
+  "height": 1200,
+  "size": 20167,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/monogrammes-foret.svg",
+  "thumb_path": "/demo/thumbs/monogrammes-foret.webp",
+  "description": "Planche de 8 logotypes aux tons verts, pour marques nature, bien-être ou agriculture. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Motif wax — Indigo",
+  "category": "Motifs & Textures",
+  "tags": [
+   "motif",
+   "wax",
+   "textile",
+   "indigo"
+  ],
+  "format": "svg",
+  "width": 1600,
+  "height": 1600,
+  "size": 1632,
+  "color": "#181858",
+  "file_path": "/demo/files/motif-wax-indigo.svg",
+  "thumb_path": "/demo/thumbs/motif-wax-indigo.webp",
+  "description": "Éventails géométriques inspirés du wax, en indigo et cyan. Vectoriel et répétable. 1600×1600 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Motif Points — Rose",
+  "category": "Motifs & Textures",
+  "tags": [
+   "motif",
+   "points",
+   "rose",
+   "répétable"
+  ],
+  "format": "svg",
+  "width": 1600,
+  "height": 1600,
+  "size": 554,
+  "color": "#280828",
+  "file_path": "/demo/files/motif-points-rose.svg",
+  "thumb_path": "/demo/thumbs/motif-points-rose.webp",
+  "description": "Trame de points rose en quinconce, vectorielle, pour fonds et emballages. 1600×1600 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Dégradé maillé — Indigo",
+  "category": "Arrière-plans",
+  "tags": [
+   "dégradé",
+   "indigo",
+   "tech",
+   "fond"
+  ],
+  "format": "png",
+  "width": 1920,
+  "height": 1080,
+  "size": 551598,
+  "color": "#a8b8f8",
+  "file_path": "/demo/files/degrade-maille-indigo.png",
+  "thumb_path": "/demo/thumbs/degrade-maille-indigo.webp",
+  "description": "Dégradé maillé indigo 1920×1080, pour héros de site tech et présentations. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Dégradé maillé — Sable (mobile)",
+  "category": "Arrière-plans",
+  "tags": [
+   "dégradé",
+   "sable",
+   "mobile",
+   "fond d’écran"
+  ],
+  "format": "png",
+  "width": 1080,
+  "height": 1920,
+  "size": 684251,
+  "color": "#282818",
+  "file_path": "/demo/files/degrade-maille-sable-mobile.png",
+  "thumb_path": "/demo/thumbs/degrade-maille-sable-mobile.webp",
+  "description": "Dégradé sable vertical pour fond d’écran ou écran d’accueil d’application. 1080×1920 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Icônes essentielles — Encre",
+  "category": "Icônes & UI",
+  "tags": [
+   "icônes",
+   "ui",
+   "trait",
+   "jaune"
+  ],
+  "format": "svg",
+  "width": 1600,
+  "height": 1200,
+  "size": 116391,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/icones-essentielles-encre.svg",
+  "thumb_path": "/demo/thumbs/icones-essentielles-encre.webp",
+  "description": "24 pictogrammes à trait sur grille 24 px, version encre et jaune. Vectoriel. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Illustration — Marché lilas",
+  "category": "Illustrations",
+  "tags": [
+   "illustration",
+   "marché",
+   "soir",
+   "violet"
+  ],
+  "format": "psd",
+  "width": 1600,
+  "height": 1200,
+  "size": 608863,
+  "color": "#181838",
+  "file_path": "/demo/files/illustration-marche-lilas.psd",
+  "thumb_path": "/demo/thumbs/illustration-marche-lilas.webp",
+  "description": "Scène de marché en aplats lilas au crépuscule. Calques ciel, étals et sol. Fichier PSD à 3 calques : Ciel, Étals, Sol. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Illustration — Village lacustre forêt",
+  "category": "Illustrations",
+  "tags": [
+   "illustration",
+   "pirogue",
+   "lac",
+   "vert"
+  ],
+  "format": "psd",
+  "width": 1600,
+  "height": 1200,
+  "size": 878273,
+  "color": "#082828",
+  "file_path": "/demo/files/illustration-village-lacustre-foret.psd",
+  "thumb_path": "/demo/thumbs/illustration-village-lacustre-foret.webp",
+  "description": "Maisons sur pilotis et pirogue dans une version verte, pour affiches et pages tourisme. Fichier PSD à 4 calques : Ciel, Eau, Maisons sur pilotis, Pirogue. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
  }
 ]
