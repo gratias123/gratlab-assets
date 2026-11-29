@@ -73,7 +73,7 @@
       state.page = page; state.total = d.total; state.hasMore = d.hasMore;
       paint(d.items, replace);
       $('empty').hidden = d.total > 0;
-      $('resultLine').textContent = d.total ? `${d.total} visuel${d.total > 1 ? 's' : ''}${state.fav ? ' en favoris' : ''}` : '';
+      $('resultLine').textContent = d.total && state.fav ? 'Vos favoris' : '';
       $('moreBtn').hidden = !d.hasMore;
     } catch (e) { toast(e.message); }
     finally { if (seq === state.seq) { state.busy = false; g && g.classList.remove('swap'); } }
