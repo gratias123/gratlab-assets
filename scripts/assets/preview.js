@@ -5,7 +5,7 @@ const sharp = require('sharp');
 const { compositeSvg } = require('./render');
 (async () => {
   const mod = require('./' + process.argv[2]);
-  const out = process.argv[3] || '/tmp/preview.png';
+  const out = process.argv[3] || '/tmp/claude-0/-home-claude/68f5b717-4be4-5a72-bbd9-15f2bd38b0cb/scratchpad/prev.png';
   const tiles = [];
   for (const [title, , fn, args] of mod.list) {
     const prod = fn(args);

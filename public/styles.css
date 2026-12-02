@@ -222,3 +222,46 @@ select{font:600 .93rem var(--font);color:var(--ink);background:var(--card);borde
   .similar{grid-template-columns:repeat(4,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Mouvement et accroche ===== */
+.btn:active{transform:scale(.97)}
+.marquee{overflow:hidden;margin-top:clamp(28px,5vw,56px);border-block:1px solid var(--line);padding:16px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;width:max-content}
+.marquee span{display:flex;align-items:center;gap:36px;padding-right:36px;font:800 clamp(1.4rem,3vw,2.3rem) var(--font);letter-spacing:-.03em;white-space:nowrap}
+.marquee span::after{content:"";width:12px;height:12px;border-radius:3px;background:var(--magenta);transform:rotate(45deg)}
+.marquee span:nth-child(3n)::after{background:var(--cyan)}
+.marquee span:nth-child(3n+1)::after{background:var(--yellow)}
+.card-img{position:relative;isolation:isolate}
+@media (hover:hover){
+  .card-img img{transition:transform .8s var(--ease)}
+  .card-link:hover .card-img img,.card-link:focus-visible .card-img img{transform:scale(1.06)}
+  .card-img::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 52%,rgba(10,20,28,.6));opacity:0;transition:opacity .3s}
+  .card-img::before{content:"Voir le visuel";position:absolute;left:12px;bottom:12px;z-index:2;pointer-events:none;background:#fff;color:#12202B;font:700 .82rem var(--font);padding:8px 14px;border-radius:999px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .35s var(--ease)}
+  .card-link:hover .card-img::after,.card-link:focus-visible .card-img::after{opacity:1}
+  .card-link:hover .card-img::before,.card-link:focus-visible .card-img::before{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .top{view-transition-name:topbar}
+  ::view-transition-old(root){animation:vt-out .2s ease both}
+  ::view-transition-new(root){animation:vt-in .4s var(--ease) both}
+  @keyframes vt-out{to{opacity:0;transform:translateY(-8px)}}
+  @keyframes vt-in{from{opacity:0;transform:translateY(12px)}}
+  .marquee-track{animation:marquee 40s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+  .stack-card img{animation:drift 11s ease-in-out infinite alternate}
+  .stack-card.s2 img{animation-duration:13s}.stack-card.s3 img{animation-duration:15s}
+  @keyframes drift{from{transform:scale(1)}to{transform:scale(1.08)}}
+  @supports (animation-timeline:view()){
+    .card,.coll,.trio>div{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+    @keyframes reveal{from{opacity:0;transform:translateY(36px) scale(.97)}to{opacity:1;transform:none}}
+  }
+  @supports not (animation-timeline:view()){
+    .card{animation:rise .6s var(--ease) both}
+  }
+  @supports (animation-timeline:scroll()){
+    body::before{content:"";position:fixed;inset:0 0 auto 0;height:3px;z-index:60;background:linear-gradient(90deg,var(--magenta),var(--cyan),var(--yellow));transform-origin:0 50%;transform:scaleX(0);animation:progress linear both;animation-timeline:scroll(root)}
+    @keyframes progress{to{transform:scaleX(1)}}
+  }
+}

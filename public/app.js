@@ -60,7 +60,7 @@
   function paint(items, replace) {
     const g = grid(); if (!g) return;
     const apply = () => { if (replace) g.replaceChildren(); items.forEach(a => g.append(cardEl(a))); };
-    replace && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches ? document.startViewTransition(apply) : apply();
+    apply();
   }
   async function load(replace) {
     if (state.busy && !replace) return;
@@ -130,7 +130,9 @@
   document.addEventListener('click', e => {
     const a = e.target.closest('a.card-link');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    e.preventDefault(); openDetail(Number(a.dataset.id));
+    e.preventDefault();
+    const id = Number(a.dataset.id);
+    openDetail(id);
   });
 
   // ----- Recherche et filtres -----

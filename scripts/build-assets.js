@@ -13,14 +13,16 @@ const { text, rect, circle, PAL } = require('./assets/lib');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'public', 'demo');
 
-const GROUPS = ['mockups', 'social', 'print', 'graphics'].map(n => require('./assets/' + n).list);
+const DROP = /^(Flyer A5|Certificat de réussite|Bannière LinkedIn|Couverture Facebook|Icônes essentielles)/;
+const GROUPS = ['scenes', 'posters', 'mockups', 'documents', 'icons', 'social', 'print', 'graphics'].map(n => require('./assets/' + n).list.filter(it => it && (!['social', 'print', 'graphics'].includes(n) || !DROP.test(it[0]))));
 
 // Ordre d'affichage : on alterne les familles pour que l'accueil soit varié
 function ordered() {
+  // ordre d'affichage (tourniquet entre familles) ; le manifeste est inversé pour que les ids les plus hauts s'affichent en premier
   const items = [];
   const max = Math.max(...GROUPS.map(g => g.length));
   for (let i = 0; i < max; i++) for (const g of GROUPS) if (g[i]) items.push(g[i]);
-  return items;
+  return items.reverse();
 }
 
 function copyFonts() {

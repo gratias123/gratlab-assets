@@ -17,7 +17,17 @@ async function toRaw(svg) {
 async function writePsd(prod, comp, outPath) {
   const { writePsd } = require('ag-psd');
   const children = [];
-  for (const l of prod.layers) children.push({ name: l.name, top: 0, left: 0, imageData: await toRaw(svgDoc(prod.w, prod.h, l.svg, prod.defs || '')) });
+  for (const l of prod.layers) {
+    const raw = await toRaw(svgDoc(prod.w, prod.h, l.svg, prod.defs || ''));
+    // recadre le calque sur son contenu (PSD plus léger, calque plus facile à manipuler)
+    const { width: w, height: h, data } = raw;
+    let x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (data[(y * w + x) * 4 + 3] > 0) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 < 0) { children.push({ name: l.name, top: 0, left: 0, imageData: { width: 1, height: 1, data: new Uint8ClampedArray(4) } }); continue; }
+    const cw = x1 - x0 + 1, ch = y1 - y0 + 1, out = new Uint8ClampedArray(cw * ch * 4);
+    for (let y = 0; y < ch; y++) out.set(data.subarray(((y + y0) * w + x0) * 4, ((y + y0) * w + x0 + cw) * 4), y * cw * 4);
+    children.push({ name: l.name, top: y0, left: x0, imageData: { width: cw, height: ch, data: out } });
+  }
   const psd = { width: prod.w, height: prod.h, imageData: await toRaw(comp), children };
   fs.writeFileSync(outPath, Buffer.from(writePsd(psd, { generateThumbnail: false })));
 }
