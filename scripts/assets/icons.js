@@ -204,8 +204,19 @@ function sheet({ set, pal, style }) {
 }
 
 const I = (title, set, pal, style, tags, desc) => [title, 'Icônes & UI', sheet, { set, pal, style }, ['icônes', 'ui', 'pictogrammes', ...tags], desc, 'svg'];
+const SET_PAL = { commerce: 'rose', social: 'ocean', work: 'indigo', ui: 'ink', life: 'forest' };
+function single({ set, name }) {
+  const p = PAL[SET_PAL[set]], d = SETS[set].icons[name];
+  const svg = `<g transform="translate(40 40) scale(18)" fill="none" stroke="${p[0]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></g>`;
+  return { w: 512, h: 512, defs: '', layers: [{ name: 'Icône', svg }] };
+}
+const singles = [];
+for (const k of Object.keys(SETS)) for (const n of Object.keys(SETS[k].icons)) {
+  singles.push([`Icône ${n} — ${SETS[k].title}`, 'Icônes & UI', single, { set: k, name: n }, ['icône', n.toLowerCase(), 'fond transparent', 'png transparent', 'psd', ...SETS[k].title.toLowerCase().split(/[ &]+/).filter(w => w.length > 3)], `Icône « ${n} » à trait, sur fond transparent, prête à recolorer et à intégrer dans vos maquettes, sites et applications.`, 'psd']);
+}
 module.exports = {
   SETS,
+  singles,
   list: [
     I('Icônes Commerce — 30 pictos à trait', 'commerce', 'sand', 'trait', ['commerce', 'paiement', 'boutique'], '30 icônes de commerce et de paiement (panier, mobile money, livraison, facture…) à trait fin sur grille 24 px. Vectoriel.'),
     I('Icônes Réseaux — 30 pictos à trait', 'social', 'ocean', 'trait', ['réseaux sociaux', 'communication', 'message'], '30 icônes de communication et de réseaux sociaux (message, appel, partage, podcast…) à trait fin. Vectoriel.'),

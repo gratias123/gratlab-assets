@@ -53,7 +53,7 @@ function publicAsset(r) {
     downloads: r.downloads, likes: r.likes, createdAt: r.created_at,
     thumb: publicUrl(r.thumb_path),
     // Aperçu grand format : le fichier lui-même (sauf PSD, non affichable par un navigateur)
-    preview: !isPsd && r.file_path ? publicUrl(r.file_path) : publicUrl(r.thumb_path)
+    preview: !isPsd && r.file_path ? publicUrl(r.file_path) : publicUrl(r.thumb_path.replace('/demo/thumbs/', '/demo/previews/'))
   };
 }
 

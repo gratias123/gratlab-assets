@@ -43,6 +43,8 @@ async function renderProduct(prod, format, name, outDir) {
   else if (format === 'svg') fs.writeFileSync(filePath, comp);
   else fs.writeFileSync(filePath, png);
   await sharp(png).resize({ width: 640, withoutEnlargement: true }).webp({ quality: 80, effort: 4 }).toFile(path.join(outDir, 'thumbs', `${name}.webp`));
+  fs.mkdirSync(path.join(outDir, 'previews'), { recursive: true });
+  await sharp(png).resize({ width: 1400, withoutEnlargement: true }).webp({ quality: 88, effort: 4 }).toFile(path.join(outDir, 'previews', `${name}.webp`));
   const { dominant } = await sharp(png).resize(64).stats();
   const color = '#' + [dominant.r, dominant.g, dominant.b].map(v => v.toString(16).padStart(2, '0')).join('');
   return { file: `/demo/files/${name}.${format}`, thumb: `/demo/thumbs/${name}.webp`, size: fs.statSync(filePath).size, w: prod.w, h: prod.h, color, layers: prod.layers.map(l => l.name) };

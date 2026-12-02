@@ -166,7 +166,7 @@ select{font:600 .93rem var(--font);color:var(--ink);background:var(--card);borde
 .close:hover{border-color:var(--ink)}
 .d-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .d-media{display:grid;place-items:center;padding:28px;background:var(--tint,var(--paper));min-height:320px}
-.d-media img{max-height:calc(100dvh - 90px);width:auto;max-width:100%;border-radius:10px;box-shadow:var(--shadow)}
+.d-media img{max-height:calc(100dvh - 90px);width:auto;height:auto;max-width:100%;object-fit:contain;border-radius:10px;box-shadow:var(--shadow)}
 .d-info{padding:34px 34px 30px;display:flex;flex-direction:column;gap:14px}
 .d-cat{font-size:.9rem;color:var(--ink-2)}
 .d-info h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;letter-spacing:-.03em;padding-right:40px}

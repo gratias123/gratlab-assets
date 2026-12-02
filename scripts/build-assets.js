@@ -14,7 +14,7 @@ const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'public', 'demo');
 
 const DROP = /^(Flyer A5|Certificat de réussite|Bannière LinkedIn|Couverture Facebook|Icônes essentielles)/;
-const GROUPS = ['scenes', 'posters', 'mockups', 'documents', 'icons', 'social', 'print', 'graphics'].map(n => require('./assets/' + n).list.filter(it => it && (!['social', 'print', 'graphics'].includes(n) || !DROP.test(it[0]))));
+const GROUPS = ['scenes', 'posters', 'mockups', 'documents', 'icons', 'iconsingles', 'social', 'print', 'graphics'].map(n => (n === 'iconsingles' ? require('./assets/icons').singles : require('./assets/' + n).list).filter(it => it && (!['social', 'print', 'graphics'].includes(n) || !DROP.test(it[0]))));
 
 // Ordre d'affichage : on alterne les familles pour que l'accueil soit varié
 function ordered() {
@@ -61,7 +61,7 @@ async function ogImage(thumbs) {
     const format = fmt || (prod.layers.length > 1 && category !== 'Motifs & Textures' && category !== 'Arrière-plans' ? 'psd' : 'png');
     const name = slug(title);
     const r = await renderProduct(prod, format, name, OUT);
-    const layerNote = format === 'psd' ? ` Fichier PSD à ${r.layers.length} calques : ${r.layers.join(', ')}.` : '';
+    const layerNote = format === 'psd' ? ` Fichier PSD à ${r.layers.length} calque${r.layers.length > 1 ? 's' : ''} : ${r.layers.join(', ')}.` : '';
     manifest.push({
       title, category, tags, format, width: r.w, height: r.h, size: r.size, color: r.color,
       file_path: r.file, thumb_path: r.thumb,
