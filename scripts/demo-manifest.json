@@ -2604,25 +2604,6 @@
   "description": "Icône « Horloge » à trait, sur fond transparent, prête à recolorer et à intégrer dans vos maquettes, sites et applications. Fichier PSD à 1 calque : Icône. 512×512 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Couverture Facebook — Agence digitale",
-  "category": "Réseaux sociaux",
-  "tags": [
-   "numérique",
-   "facebook",
-   "couverture",
-   "agence",
-   "équipe"
-  ],
-  "format": "psd",
-  "width": 1640,
-  "height": 624,
-  "size": 576695,
-  "color": "#f8d898",
-  "file_path": "/demo/files/couverture-facebook-agence-digitale.psd",
-  "thumb_path": "/demo/thumbs/couverture-facebook-agence-digitale.webp",
-  "description": "Couverture de page d’agence digitale avec deux personnages et liste de services. Fichier PSD à 3 calques : Fond, Équipe, Texte (modifiable). 1640×624 px. Libre d’usage pour vos projets personnels et commerciaux."
- },
- {
   "title": "Icône Scanner QR — Commerce & paiement",
   "category": "Icônes & UI",
   "tags": [
@@ -2642,24 +2623,6 @@
   "file_path": "/demo/files/icone-scanner-qr-commerce-paiement.psd",
   "thumb_path": "/demo/thumbs/icone-scanner-qr-commerce-paiement.webp",
   "description": "Icône « Scanner QR » à trait, sur fond transparent, prête à recolorer et à intégrer dans vos maquettes, sites et applications. Fichier PSD à 1 calque : Icône. 512×512 px. Libre d’usage pour vos projets personnels et commerciaux."
- },
- {
-  "title": "Bannière LinkedIn — UI/UX et Brand design",
-  "category": "Réseaux sociaux",
-  "tags": [
-   "numérique",
-   "linkedin",
-   "bannière",
-   "designer"
-  ],
-  "format": "psd",
-  "width": 1584,
-  "height": 396,
-  "size": 477161,
-  "color": "#084868",
-  "file_path": "/demo/files/banniere-linkedin-ui-ux-et-brand-design.psd",
-  "thumb_path": "/demo/thumbs/banniere-linkedin-ui-ux-et-brand-design.webp",
-  "description": "Bannière LinkedIn de designer avec personnage à la tablette et lien de portfolio. Fichier PSD à 3 calques : Fond, Personnage, Texte (modifiable). 1584×396 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Avis — Commerce & paiement",
@@ -2699,25 +2662,6 @@
   "file_path": "/demo/files/illustration-village-lacustre-foret.psd",
   "thumb_path": "/demo/thumbs/illustration-village-lacustre-foret.webp",
   "description": "Maisons sur pilotis et pirogue dans une version verte, pour affiches et pages tourisme. Fichier PSD à 4 calques : Ciel, Eau, Maisons sur pilotis, Pirogue. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
- },
- {
-  "title": "Miniature YouTube — SEO pour débutants",
-  "category": "Réseaux sociaux",
-  "tags": [
-   "numérique",
-   "youtube",
-   "miniature",
-   "seo",
-   "tutoriel"
-  ],
-  "format": "psd",
-  "width": 1280,
-  "height": 720,
-  "size": 616815,
-  "color": "#181858",
-  "file_path": "/demo/files/miniature-youtube-seo-pour-debutants.psd",
-  "thumb_path": "/demo/thumbs/miniature-youtube-seo-pour-debutants.webp",
-  "description": "Miniature YouTube 1280×720 avec personnage, grand titre et bouton de lecture. Fichier PSD à 4 calques : Fond, Titre (modifiable), Personnage, Bouton lecture. 1280×720 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Panier plein — Commerce & paiement",
@@ -2797,24 +2741,6 @@
   "description": "Scène de marché en aplats lilas au crépuscule. Calques ciel, étals et sol. Fichier PSD à 3 calques : Ciel, Étals, Sol. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Post Palette du jour — Océan",
-  "category": "Réseaux sociaux",
-  "tags": [
-   "numérique",
-   "palette",
-   "couleurs",
-   "design"
-  ],
-  "format": "psd",
-  "width": 1080,
-  "height": 1080,
-  "size": 623141,
-  "color": "#e8f8f8",
-  "file_path": "/demo/files/post-palette-du-jour-ocean.psd",
-  "thumb_path": "/demo/thumbs/post-palette-du-jour-ocean.webp",
-  "description": "Version bleue du post de palette du jour. Fichier PSD à 3 calques : Fond, Couleurs, Titre (modifiable). 1080×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
- },
- {
   "title": "Icône Retour — Commerce & paiement",
   "category": "Icônes & UI",
   "tags": [
@@ -2892,22 +2818,43 @@
   "description": "Dégradé sable vertical pour fond d’écran ou écran d’accueil d’application. 1080×1920 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Post Palette du jour — Rose",
+  "title": "Affiche Soldes — Rose",
+  "category": "Print & papeterie",
+  "tags": [
+   "affiche",
+   "moderne",
+   "typographie",
+   "soldes",
+   "promotion",
+   "mode"
+  ],
+  "format": "psd",
+  "width": 1500,
+  "height": 2121,
+  "size": 1128442,
+  "color": "#f898c8",
+  "file_path": "/demo/files/affiche-soldes-rose.psd",
+  "thumb_path": "/demo/thumbs/affiche-soldes-rose.webp",
+  "description": "Version rose de l’affiche de soldes, pour mode et beauté. Fichier PSD à 3 calques : Fond, Titre (modifiable), Offre (modifiable). 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Couverture Facebook — Agence digitale",
   "category": "Réseaux sociaux",
   "tags": [
    "numérique",
-   "palette",
-   "couleurs",
-   "design"
+   "facebook",
+   "couverture",
+   "agence",
+   "équipe"
   ],
   "format": "psd",
-  "width": 1080,
-  "height": 1080,
-  "size": 620239,
-  "color": "#f8f8f8",
-  "file_path": "/demo/files/post-palette-du-jour-rose.psd",
-  "thumb_path": "/demo/thumbs/post-palette-du-jour-rose.webp",
-  "description": "Post carré de palette de couleurs avec codes hexadécimaux, pour comptes de design. Fichier PSD à 3 calques : Fond, Couleurs, Titre (modifiable). 1080×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "width": 1640,
+  "height": 624,
+  "size": 578585,
+  "color": "#f8d898",
+  "file_path": "/demo/files/couverture-facebook-agence-digitale.psd",
+  "thumb_path": "/demo/thumbs/couverture-facebook-agence-digitale.webp",
+  "description": "Couverture de page d’agence digitale avec deux personnages et liste de services. Fichier PSD à 3 calques : Fond, Équipe, Texte (modifiable). 1640×624 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Boîte — Commerce & paiement",
@@ -2987,22 +2934,42 @@
   "description": "Dégradé maillé indigo 1920×1080, pour héros de site tech et présentations. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Post Conseil SEO — Forêt",
+  "title": "Affiche Soldes — Sunset",
+  "category": "Print & papeterie",
+  "tags": [
+   "affiche",
+   "moderne",
+   "typographie",
+   "soldes",
+   "promotion",
+   "boutique"
+  ],
+  "format": "psd",
+  "width": 1500,
+  "height": 2121,
+  "size": 1135297,
+  "color": "#f8c858",
+  "file_path": "/demo/files/affiche-soldes-sunset.psd",
+  "thumb_path": "/demo/thumbs/affiche-soldes-sunset.webp",
+  "description": "Affiche de soldes à titre géant et grand pourcentage. Fichier PSD à 3 calques : Fond, Titre (modifiable), Offre (modifiable). 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Bannière LinkedIn — UI/UX et Brand design",
   "category": "Réseaux sociaux",
   "tags": [
    "numérique",
-   "seo",
-   "conseil",
-   "linkedin"
+   "linkedin",
+   "bannière",
+   "designer"
   ],
   "format": "psd",
-  "width": 1080,
-  "height": 1080,
-  "size": 1094696,
-  "color": "#184838",
-  "file_path": "/demo/files/post-conseil-seo-foret.psd",
-  "thumb_path": "/demo/thumbs/post-conseil-seo-foret.webp",
-  "description": "Version verte du post de conseil, pour séries éducatives sur LinkedIn et Instagram. Fichier PSD à 4 calques : Fond, Numéro, Titre (modifiable), Pied. 1080×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "width": 1584,
+  "height": 396,
+  "size": 481342,
+  "color": "#084868",
+  "file_path": "/demo/files/banniere-linkedin-ui-ux-et-brand-design.psd",
+  "thumb_path": "/demo/thumbs/banniere-linkedin-ui-ux-et-brand-design.webp",
+  "description": "Bannière LinkedIn de designer avec personnage à la tablette et lien de portfolio. Fichier PSD à 3 calques : Fond, Personnage, Texte (modifiable). 1584×396 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Billet — Commerce & paiement",
@@ -3082,22 +3049,42 @@
   "description": "Trame de points rose en quinconce, vectorielle, pour fonds et emballages. 1600×1600 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Post Conseil SEO — Indigo",
+  "title": "Affiche Aurore — Océan",
+  "category": "Print & papeterie",
+  "tags": [
+   "affiche",
+   "moderne",
+   "typographie",
+   "portes ouvertes",
+   "dégradé"
+  ],
+  "format": "psd",
+  "width": 1500,
+  "height": 2121,
+  "size": 3644742,
+  "color": "#082838",
+  "file_path": "/demo/files/affiche-aurore-ocean.psd",
+  "thumb_path": "/demo/thumbs/affiche-aurore-ocean.webp",
+  "description": "Version bleue de l’affiche à halos, pour studios, écoles et expositions. Fichier PSD à 4 calques : Fond, Titre (modifiable), Informations (modifiable), Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Miniature YouTube — Web pour débutants",
   "category": "Réseaux sociaux",
   "tags": [
    "numérique",
-   "seo",
-   "conseil",
-   "instagram"
+   "youtube",
+   "miniature",
+   "web",
+   "tutoriel"
   ],
   "format": "psd",
-  "width": 1080,
-  "height": 1080,
-  "size": 1289006,
-  "color": "#283898",
-  "file_path": "/demo/files/post-conseil-seo-indigo.psd",
-  "thumb_path": "/demo/thumbs/post-conseil-seo-indigo.webp",
-  "description": "Post Instagram carré numéroté pour partager un conseil de référencement. Fichier PSD à 4 calques : Fond, Numéro, Titre (modifiable), Pied. 1080×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "width": 1280,
+  "height": 720,
+  "size": 626357,
+  "color": "#98e8f8",
+  "file_path": "/demo/files/miniature-youtube-web-pour-debutants.psd",
+  "thumb_path": "/demo/thumbs/miniature-youtube-web-pour-debutants.webp",
+  "description": "Miniature YouTube 1280×720 avec personnage, grand titre et bouton de lecture. Fichier PSD à 4 calques : Fond, Titre (modifiable), Personnage, Bouton lecture. 1280×720 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Calculatrice — Commerce & paiement",
@@ -3177,23 +3164,42 @@
   "description": "Éventails géométriques inspirés du wax, en indigo et cyan. Vectoriel et répétable. 1600×1600 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Brand board — Forêt",
-  "category": "Logos & Branding",
+  "title": "Affiche Aurore — Lilas",
+  "category": "Print & papeterie",
   "tags": [
-   "branding",
-   "identité visuelle",
-   "charte graphique",
-   "palette",
-   "agriculture"
+   "affiche",
+   "moderne",
+   "typographie",
+   "portes ouvertes",
+   "dégradé",
+   "élégant"
   ],
   "format": "psd",
-  "width": 1920,
+  "width": 1500,
+  "height": 2121,
+  "size": 4270467,
+  "color": "#181838",
+  "file_path": "/demo/files/affiche-aurore-lilas.psd",
+  "thumb_path": "/demo/thumbs/affiche-aurore-lilas.webp",
+  "description": "Affiche à halos lumineux et titre en serif, pour portes ouvertes et lancements. Fichier PSD à 4 calques : Fond, Titre (modifiable), Informations (modifiable), Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Post Palette du jour — Océan",
+  "category": "Réseaux sociaux",
+  "tags": [
+   "numérique",
+   "palette",
+   "couleurs",
+   "design"
+  ],
+  "format": "psd",
+  "width": 1080,
   "height": 1080,
-  "size": 836530,
-  "color": "#f8f8f8",
-  "file_path": "/demo/files/brand-board-foret.psd",
-  "thumb_path": "/demo/thumbs/brand-board-foret.webp",
-  "description": "Version verte de la planche de marque, pour marques naturelles, agricoles et bien-être. Fichier PSD à 5 calques : Fond, Logo, Palette, Typographie, Applications. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "size": 623141,
+  "color": "#e8f8f8",
+  "file_path": "/demo/files/post-palette-du-jour-ocean.psd",
+  "thumb_path": "/demo/thumbs/post-palette-du-jour-ocean.webp",
+  "description": "Version bleue du post de palette du jour. Fichier PSD à 3 calques : Fond, Couleurs, Titre (modifiable). 1080×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Coffre — Commerce & paiement",
@@ -3273,23 +3279,41 @@
   "description": "Planche de 8 logotypes aux tons verts, pour marques nature, bien-être ou agriculture. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Brand board — Sable",
-  "category": "Logos & Branding",
+  "title": "Affiche Design Days — Sunset",
+  "category": "Print & papeterie",
   "tags": [
-   "branding",
-   "identité visuelle",
-   "charte graphique",
-   "palette",
-   "typographie"
+   "affiche",
+   "moderne",
+   "typographie",
+   "festival",
+   "concert"
   ],
   "format": "psd",
-  "width": 1920,
+  "width": 1500,
+  "height": 2121,
+  "size": 1005477,
+  "color": "#380818",
+  "file_path": "/demo/files/affiche-design-days-sunset.psd",
+  "thumb_path": "/demo/thumbs/affiche-design-days-sunset.webp",
+  "description": "Version chaude de l’affiche typographique, pour concerts et festivals. Fichier PSD à 4 calques : Fond, Titre (modifiable), Informations (modifiable), Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Post Palette du jour — Rose",
+  "category": "Réseaux sociaux",
+  "tags": [
+   "numérique",
+   "palette",
+   "couleurs",
+   "design"
+  ],
+  "format": "psd",
+  "width": 1080,
   "height": 1080,
-  "size": 821851,
-  "color": "#282818",
-  "file_path": "/demo/files/brand-board-sable.psd",
-  "thumb_path": "/demo/thumbs/brand-board-sable.webp",
-  "description": "Version sable de la planche de marque, pour marques artisanales, mode et restauration. Fichier PSD à 5 calques : Fond, Logo, Palette, Typographie, Applications. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "size": 620239,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/post-palette-du-jour-rose.psd",
+  "thumb_path": "/demo/thumbs/post-palette-du-jour-rose.webp",
+  "description": "Post carré de palette de couleurs avec codes hexadécimaux, pour comptes de design. Fichier PSD à 3 calques : Fond, Couleurs, Titre (modifiable). 1080×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Banque — Commerce & paiement",
@@ -3369,23 +3393,43 @@
   "description": "Seconde planche de 8 logotypes aux tons chauds, vectoriels, à adapter à votre marque. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Brand board — Indigo",
+  "title": "Affiche Design Days — Indigo",
+  "category": "Print & papeterie",
+  "tags": [
+   "affiche",
+   "moderne",
+   "typographie",
+   "festival",
+   "événement",
+   "suisse"
+  ],
+  "format": "psd",
+  "width": 1500,
+  "height": 2121,
+  "size": 1007526,
+  "color": "#181858",
+  "file_path": "/demo/files/affiche-design-days-indigo.psd",
+  "thumb_path": "/demo/thumbs/affiche-design-days-indigo.webp",
+  "description": "Affiche à très grand titre, cercle et grille d’informations, pour festivals et conférences. Fichier PSD à 4 calques : Fond, Titre (modifiable), Informations (modifiable), Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Brand board — Forêt",
   "category": "Logos & Branding",
   "tags": [
    "branding",
    "identité visuelle",
    "charte graphique",
    "palette",
-   "typographie"
+   "agriculture"
   ],
   "format": "psd",
   "width": 1920,
   "height": 1080,
-  "size": 806909,
+  "size": 836530,
   "color": "#f8f8f8",
-  "file_path": "/demo/files/brand-board-indigo.psd",
-  "thumb_path": "/demo/thumbs/brand-board-indigo.webp",
-  "description": "Planche de marque 1920×1080 : logo, palette, typographies et applications. À remplacer par vos éléments. Fichier PSD à 5 calques : Fond, Logo, Palette, Typographie, Applications. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "file_path": "/demo/files/brand-board-foret.psd",
+  "thumb_path": "/demo/thumbs/brand-board-foret.webp",
+  "description": "Version verte de la planche de marque, pour marques naturelles, agricoles et bien-être. Fichier PSD à 5 calques : Fond, Logo, Palette, Typographie, Applications. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Ventes — Commerce & paiement",
@@ -3465,23 +3509,43 @@
   "description": "Skyline nocturne sous une lune, pour couvertures et pages d’accueil sombres. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Affiche Graphiste — Rose",
+  "title": "Annonce Événement — Encre",
   "category": "Print & papeterie",
   "tags": [
-   "affiche",
-   "numérique",
-   "graphisme",
-   "direction artistique",
-   "créatif"
+   "annonce",
+   "flyer",
+   "publicité",
+   "événement",
+   "gala",
+   "conférence"
   ],
   "format": "psd",
-  "width": 1500,
-  "height": 2121,
-  "size": 1359581,
-  "color": "#f8f8f8",
-  "file_path": "/demo/files/affiche-graphiste-rose.psd",
-  "thumb_path": "/demo/thumbs/affiche-graphiste-rose.webp",
-  "description": "Version rose de l’affiche de graphiste, pour designers indépendants. Fichier PSD à 6 calques : Fond, Formes, Courbe de Bézier, Titre (modifiable), Palette, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "width": 1240,
+  "height": 1754,
+  "size": 2562612,
+  "color": "#081818",
+  "file_path": "/demo/files/annonce-evenement-encre.psd",
+  "thumb_path": "/demo/thumbs/annonce-evenement-encre.webp",
+  "description": "Version sombre et jaune de l’annonce d’événement, pour galas et conférences. Format A4 portrait, à imprimer ou à partager en PNG sur WhatsApp et Facebook. Fichier PSD à 5 calques : Fond, Date, Titre (modifiable), Détails (modifiable), Contact (modifiable). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Brand board — Sable",
+  "category": "Logos & Branding",
+  "tags": [
+   "branding",
+   "identité visuelle",
+   "charte graphique",
+   "palette",
+   "typographie"
+  ],
+  "format": "psd",
+  "width": 1920,
+  "height": 1080,
+  "size": 821851,
+  "color": "#282818",
+  "file_path": "/demo/files/brand-board-sable.psd",
+  "thumb_path": "/demo/thumbs/brand-board-sable.webp",
+  "description": "Version sable de la planche de marque, pour marques artisanales, mode et restauration. Fichier PSD à 5 calques : Fond, Logo, Palette, Typographie, Applications. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Portefeuille — Commerce & paiement",
@@ -3580,23 +3644,43 @@
   "description": "Maisons sur pilotis et pirogue sur l’eau, inspirées des villages lacustres du sud du Bénin. Fichier PSD à 4 calques : Ciel, Eau, Maisons sur pilotis, Pirogue. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Affiche Graphiste — Sunset",
+  "title": "Annonce Événement — Lilas",
   "category": "Print & papeterie",
   "tags": [
-   "affiche",
-   "numérique",
-   "graphisme",
-   "designer",
-   "logo"
+   "annonce",
+   "flyer",
+   "publicité",
+   "événement",
+   "soirée",
+   "conférence"
   ],
   "format": "psd",
-  "width": 1500,
-  "height": 2121,
-  "size": 1463736,
-  "color": "#f8f8e8",
-  "file_path": "/demo/files/affiche-graphiste-sunset.psd",
-  "thumb_path": "/demo/thumbs/affiche-graphiste-sunset.webp",
-  "description": "Affiche de graphiste avec courbe de Bézier, formes de base et palette, pour portfolios et studios. Fichier PSD à 6 calques : Fond, Formes, Courbe de Bézier, Titre (modifiable), Palette, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "width": 1240,
+  "height": 1754,
+  "size": 2389538,
+  "color": "#181838",
+  "file_path": "/demo/files/annonce-evenement-lilas.psd",
+  "thumb_path": "/demo/thumbs/annonce-evenement-lilas.webp",
+  "description": "Annonce d’événement avec grande date, titre, lieu et réservation. Format A4 portrait, à imprimer ou à partager en PNG sur WhatsApp et Facebook. Fichier PSD à 5 calques : Fond, Date, Titre (modifiable), Détails (modifiable), Contact (modifiable). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Brand board — Indigo",
+  "category": "Logos & Branding",
+  "tags": [
+   "branding",
+   "identité visuelle",
+   "charte graphique",
+   "palette",
+   "typographie"
+  ],
+  "format": "psd",
+  "width": 1920,
+  "height": 1080,
+  "size": 806909,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/brand-board-indigo.psd",
+  "thumb_path": "/demo/thumbs/brand-board-indigo.webp",
+  "description": "Planche de marque 1920×1080 : logo, palette, typographies et applications. À remplacer par vos éléments. Fichier PSD à 5 calques : Fond, Logo, Palette, Typographie, Applications. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Remise — Commerce & paiement",
@@ -3695,23 +3779,43 @@
   "description": "Scène de marché en aplats, au coucher du soleil. Calques ciel, étals et sol. Fichier PSD à 3 calques : Ciel, Étals, Sol. 1600×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Affiche Apprendre à coder — Indigo",
+  "title": "Annonce Ouverture — Sunset",
+  "category": "Print & papeterie",
+  "tags": [
+   "annonce",
+   "flyer",
+   "publicité",
+   "ouverture",
+   "inauguration",
+   "restaurant"
+  ],
+  "format": "psd",
+  "width": 1240,
+  "height": 1754,
+  "size": 2722868,
+  "color": "#380818",
+  "file_path": "/demo/files/annonce-ouverture-sunset.psd",
+  "thumb_path": "/demo/thumbs/annonce-ouverture-sunset.webp",
+  "description": "Version chaude de l’annonce d’ouverture, pour restaurants et commerces. Format A4 portrait, à imprimer ou à partager en PNG sur WhatsApp et Facebook. Fichier PSD à 5 calques : Fond, Visuel, Titre (modifiable), Détails (modifiable), Contact (modifiable). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Affiche Graphiste — Rose",
   "category": "Print & papeterie",
   "tags": [
    "affiche",
    "numérique",
-   "code",
-   "html",
-   "javascript"
+   "graphisme",
+   "direction artistique",
+   "créatif"
   ],
   "format": "psd",
   "width": 1500,
   "height": 2121,
-  "size": 2335304,
-  "color": "#080818",
-  "file_path": "/demo/files/affiche-apprendre-a-coder-indigo.psd",
-  "thumb_path": "/demo/thumbs/affiche-apprendre-a-coder-indigo.webp",
-  "description": "Version indigo de l’affiche de cours de programmation, pour écoles et bootcamps. Fichier PSD à 5 calques : Fond, Titre (modifiable), Éditeur de code, Badges, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "size": 1359581,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/affiche-graphiste-rose.psd",
+  "thumb_path": "/demo/thumbs/affiche-graphiste-rose.webp",
+  "description": "Version rose de l’affiche de graphiste, pour designers indépendants. Fichier PSD à 6 calques : Fond, Formes, Courbe de Bézier, Titre (modifiable), Palette, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Cadeau — Commerce & paiement",
@@ -3810,23 +3914,43 @@
   "description": "Dégradé vert carré, pour post, pochette ou couverture. 1600×1600 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Affiche Apprendre à coder — Encre",
+  "title": "Annonce Ouverture — Rose",
+  "category": "Print & papeterie",
+  "tags": [
+   "annonce",
+   "flyer",
+   "publicité",
+   "ouverture",
+   "inauguration",
+   "boutique"
+  ],
+  "format": "psd",
+  "width": 1240,
+  "height": 1754,
+  "size": 2735321,
+  "color": "#280828",
+  "file_path": "/demo/files/annonce-ouverture-rose.psd",
+  "thumb_path": "/demo/thumbs/annonce-ouverture-rose.webp",
+  "description": "Annonce de grande ouverture avec date, adresse et animations. Format A4 portrait, à imprimer ou à partager en PNG sur WhatsApp et Facebook. Fichier PSD à 5 calques : Fond, Visuel, Titre (modifiable), Détails (modifiable), Contact (modifiable). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Affiche Graphiste — Sunset",
   "category": "Print & papeterie",
   "tags": [
    "affiche",
    "numérique",
-   "code",
-   "programmation",
-   "développeur"
+   "graphisme",
+   "designer",
+   "logo"
   ],
   "format": "psd",
   "width": 1500,
   "height": 2121,
-  "size": 3089797,
-  "color": "#080818",
-  "file_path": "/demo/files/affiche-apprendre-a-coder-encre.psd",
-  "thumb_path": "/demo/thumbs/affiche-apprendre-a-coder-encre.webp",
-  "description": "Affiche de formation au code avec éditeur sombre, lignes colorées et badges de langages. Fichier PSD à 5 calques : Fond, Titre (modifiable), Éditeur de code, Badges, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "size": 1463736,
+  "color": "#f8f8e8",
+  "file_path": "/demo/files/affiche-graphiste-sunset.psd",
+  "thumb_path": "/demo/thumbs/affiche-graphiste-sunset.webp",
+  "description": "Affiche de graphiste avec courbe de Bézier, formes de base et palette, pour portfolios et studios. Fichier PSD à 6 calques : Fond, Formes, Courbe de Bézier, Titre (modifiable), Palette, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Caisse — Commerce & paiement",
@@ -3925,24 +4049,42 @@
   "description": "Dégradé chaud vertical 9:19 pour fond d’écran, story ou écran d’accueil d’application. 1080×1920 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Affiche UI/UX Design — Forêt",
+  "title": "Annonce Recrutement — Forêt",
+  "category": "Print & papeterie",
+  "tags": [
+   "annonce",
+   "flyer",
+   "publicité",
+   "recrutement",
+   "emploi"
+  ],
+  "format": "psd",
+  "width": 1240,
+  "height": 1754,
+  "size": 962211,
+  "color": "#082828",
+  "file_path": "/demo/files/annonce-recrutement-foret.psd",
+  "thumb_path": "/demo/thumbs/annonce-recrutement-foret.webp",
+  "description": "Version verte de l’annonce de recrutement, pour entreprises et ONG. Format A4 portrait, à imprimer ou à partager en PNG sur WhatsApp et Facebook. Fichier PSD à 4 calques : Fond, Titre (modifiable), Postes (modifiable), Contact (modifiable). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Affiche Apprendre à coder — Indigo",
   "category": "Print & papeterie",
   "tags": [
    "affiche",
    "numérique",
-   "ui",
-   "ux",
-   "maquette",
-   "prototype"
+   "code",
+   "html",
+   "javascript"
   ],
   "format": "psd",
   "width": 1500,
   "height": 2121,
-  "size": 2055093,
-  "color": "#f8f8f8",
-  "file_path": "/demo/files/affiche-ui-ux-design-foret.psd",
-  "thumb_path": "/demo/thumbs/affiche-ui-ux-design-foret.webp",
-  "description": "Version verte de l’affiche UI/UX, pour ateliers de Figma et de prototypage. Fichier PSD à 5 calques : Fond, Titre (modifiable), Écrans, Guides et curseur, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "size": 2335304,
+  "color": "#080818",
+  "file_path": "/demo/files/affiche-apprendre-a-coder-indigo.psd",
+  "thumb_path": "/demo/thumbs/affiche-apprendre-a-coder-indigo.webp",
+  "description": "Version indigo de l’affiche de cours de programmation, pour écoles et bootcamps. Fichier PSD à 5 calques : Fond, Titre (modifiable), Éditeur de code, Badges, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Code-barres — Commerce & paiement",
@@ -4059,24 +4201,43 @@
   "description": "Dégradé maillé bleu profond, en 16:9, prêt pour un arrière-plan d’écran ou de site. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Affiche UI/UX Design — Océan",
+  "title": "Annonce Recrutement — Océan",
+  "category": "Print & papeterie",
+  "tags": [
+   "annonce",
+   "flyer",
+   "publicité",
+   "recrutement",
+   "emploi",
+   "offre d’emploi"
+  ],
+  "format": "psd",
+  "width": 1240,
+  "height": 1754,
+  "size": 947379,
+  "color": "#082838",
+  "file_path": "/demo/files/annonce-recrutement-ocean.psd",
+  "thumb_path": "/demo/thumbs/annonce-recrutement-ocean.webp",
+  "description": "Annonce « Nous recrutons » avec trois postes et contact pour envoyer son CV. Format A4 portrait, à imprimer ou à partager en PNG sur WhatsApp et Facebook. Fichier PSD à 4 calques : Fond, Titre (modifiable), Postes (modifiable), Contact (modifiable). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Affiche Apprendre à coder — Encre",
   "category": "Print & papeterie",
   "tags": [
    "affiche",
    "numérique",
-   "ui",
-   "ux",
-   "figma",
-   "application"
+   "code",
+   "programmation",
+   "développeur"
   ],
   "format": "psd",
   "width": 1500,
   "height": 2121,
-  "size": 1846143,
-  "color": "#e8f8f8",
-  "file_path": "/demo/files/affiche-ui-ux-design-ocean.psd",
-  "thumb_path": "/demo/thumbs/affiche-ui-ux-design-ocean.webp",
-  "description": "Affiche de formation UI/UX avec deux écrans d’application, guides et curseur de design. Fichier PSD à 5 calques : Fond, Titre (modifiable), Écrans, Guides et curseur, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "size": 3089797,
+  "color": "#080818",
+  "file_path": "/demo/files/affiche-apprendre-a-coder-encre.psd",
+  "thumb_path": "/demo/thumbs/affiche-apprendre-a-coder-encre.webp",
+  "description": "Affiche de formation au code avec éditeur sombre, lignes colorées et badges de langages. Fichier PSD à 5 calques : Fond, Titre (modifiable), Éditeur de code, Badges, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Reçu — Commerce & paiement",
@@ -4211,23 +4372,43 @@
   "description": "Visuel carré d’invitation aux couleurs chaudes, avec grande date et lieu. Fichier PSD à 4 calques : Fond, Bloc couleur, Date, Titre (modifiable). 1080×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Affiche Community manager — Sunset",
+  "title": "Annonce Promotion — Indigo",
+  "category": "Print & papeterie",
+  "tags": [
+   "annonce",
+   "flyer",
+   "publicité",
+   "promotion",
+   "réduction"
+  ],
+  "format": "psd",
+  "width": 1240,
+  "height": 1754,
+  "size": 2222535,
+  "color": "#181858",
+  "file_path": "/demo/files/annonce-promotion-indigo.psd",
+  "thumb_path": "/demo/thumbs/annonce-promotion-indigo.webp",
+  "description": "Version indigo de l’annonce de promotion, pour boutiques et services. Format A4 portrait, à imprimer ou à partager en PNG sur WhatsApp et Facebook. Fichier PSD à 5 calques : Fond, Visuel, Titre (modifiable), Détails (modifiable), Contact (modifiable). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Affiche UI/UX Design — Forêt",
   "category": "Print & papeterie",
   "tags": [
    "affiche",
    "numérique",
-   "réseaux sociaux",
-   "tiktok",
-   "contenu"
+   "ui",
+   "ux",
+   "maquette",
+   "prototype"
   ],
   "format": "psd",
   "width": 1500,
   "height": 2121,
-  "size": 2802202,
-  "color": "#f8f8e8",
-  "file_path": "/demo/files/affiche-community-manager-sunset.psd",
-  "thumb_path": "/demo/thumbs/affiche-community-manager-sunset.webp",
-  "description": "Version chaude de l’affiche de community management, pour offres de gestion de réseaux sociaux. Fichier PSD à 7 calques : Fond, Titre (modifiable), Téléphone, Bulles de réactions, Personnage, Services, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "size": 2055093,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/affiche-ui-ux-design-foret.psd",
+  "thumb_path": "/demo/thumbs/affiche-ui-ux-design-foret.webp",
+  "description": "Version verte de l’affiche UI/UX, pour ateliers de Figma et de prototypage. Fichier PSD à 5 calques : Fond, Titre (modifiable), Écrans, Guides et curseur, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Colis — Commerce & paiement",
@@ -4382,23 +4563,44 @@
   "description": "Miniature 1280×720 rose avec emplacement portrait, titre lisible même en petit format. Fichier PSD à 4 calques : Fond, Portrait (à remplacer), Titre (modifiable), Bandeau. 1280×720 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Affiche Community manager — Rose",
+  "title": "Annonce Promotion — Sunset",
+  "category": "Print & papeterie",
+  "tags": [
+   "annonce",
+   "flyer",
+   "publicité",
+   "promotion",
+   "soldes",
+   "boutique"
+  ],
+  "format": "psd",
+  "width": 1240,
+  "height": 1754,
+  "size": 2226753,
+  "color": "#380818",
+  "file_path": "/demo/files/annonce-promotion-sunset.psd",
+  "thumb_path": "/demo/thumbs/annonce-promotion-sunset.webp",
+  "description": "Annonce de promotion avec grand pourcentage, offres et numéro de commande. Format A4 portrait, à imprimer ou à partager en PNG sur WhatsApp et Facebook. Fichier PSD à 5 calques : Fond, Visuel, Titre (modifiable), Détails (modifiable), Contact (modifiable). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Affiche UI/UX Design — Océan",
   "category": "Print & papeterie",
   "tags": [
    "affiche",
    "numérique",
-   "réseaux sociaux",
-   "community management",
-   "instagram"
+   "ui",
+   "ux",
+   "figma",
+   "application"
   ],
   "format": "psd",
   "width": 1500,
   "height": 2121,
-  "size": 2848241,
-  "color": "#f8f8f8",
-  "file_path": "/demo/files/affiche-community-manager-rose.psd",
-  "thumb_path": "/demo/thumbs/affiche-community-manager-rose.webp",
-  "description": "Affiche de community management avec téléphone, fil d’actualité, réactions et personnage. Fichier PSD à 7 calques : Fond, Titre (modifiable), Téléphone, Bulles de réactions, Personnage, Services, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "size": 1846143,
+  "color": "#e8f8f8",
+  "file_path": "/demo/files/affiche-ui-ux-design-ocean.psd",
+  "thumb_path": "/demo/thumbs/affiche-ui-ux-design-ocean.webp",
+  "description": "Affiche de formation UI/UX avec deux écrans d’application, guides et curseur de design. Fichier PSD à 5 calques : Fond, Titre (modifiable), Écrans, Guides et curseur, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Livraison — Commerce & paiement",
@@ -4553,23 +4755,43 @@
   "description": "Story verticale 9:16 bleue pour annoncer une offre, avec bouton d’action. Fichier PSD à 4 calques : Fond, Cercles, Offre (modifiable), Bouton. 1080×1920 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Affiche Intelligence artificielle — Indigo",
+  "title": "Carte de visite Rayures — Encre",
+  "category": "Print & papeterie",
+  "tags": [
+   "carte de visite",
+   "visite",
+   "papeterie",
+   "impression",
+   "élégant",
+   "sombre"
+  ],
+  "format": "psd",
+  "width": 1050,
+  "height": 1260,
+  "size": 922179,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/carte-de-visite-rayures-encre.psd",
+  "thumb_path": "/demo/thumbs/carte-de-visite-rayures-encre.webp",
+  "description": "Carte jaune et noir à bandes diagonales, pour bâtiment et services. Format 90×50 mm, recto et verso, à exporter en PDF pour l’imprimeur. Fichier PSD à 5 calques : Fond de page, Recto - fond, Recto - texte (modifiable), Verso - fond, Verso - texte (modifiable). 1050×1260 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Affiche Community manager — Sunset",
   "category": "Print & papeterie",
   "tags": [
    "affiche",
    "numérique",
-   "ia",
-   "chatgpt",
-   "automatisation"
+   "réseaux sociaux",
+   "tiktok",
+   "contenu"
   ],
   "format": "psd",
   "width": 1500,
   "height": 2121,
-  "size": 3964370,
-  "color": "#f8f8f8",
-  "file_path": "/demo/files/affiche-intelligence-artificielle-indigo.psd",
-  "thumb_path": "/demo/thumbs/affiche-intelligence-artificielle-indigo.webp",
-  "description": "Version indigo de l’affiche IA, pour ateliers et formations en intelligence artificielle. Fichier PSD à 5 calques : Fond, Réseau neuronal, Titre (modifiable), Modules, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "size": 2802202,
+  "color": "#f8f8e8",
+  "file_path": "/demo/files/affiche-community-manager-sunset.psd",
+  "thumb_path": "/demo/thumbs/affiche-community-manager-sunset.webp",
+  "description": "Version chaude de l’affiche de community management, pour offres de gestion de réseaux sociaux. Fichier PSD à 7 calques : Fond, Titre (modifiable), Téléphone, Bulles de réactions, Personnage, Services, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Facture — Commerce & paiement",
@@ -4724,23 +4946,43 @@
   "description": "Première slide de carrousel en vert, chiffre géant et appel à glisser, pour vos listes de conseils. Fichier PSD à 5 calques : Fond, Grille, Chiffre, Titre (modifiable), Bouton. 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Affiche Intelligence artificielle — Violet",
+  "title": "Carte de visite Rayures — Lilas",
+  "category": "Print & papeterie",
+  "tags": [
+   "carte de visite",
+   "visite",
+   "papeterie",
+   "impression",
+   "élégant",
+   "rayures"
+  ],
+  "format": "psd",
+  "width": 1050,
+  "height": 1260,
+  "size": 886776,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/carte-de-visite-rayures-lilas.psd",
+  "thumb_path": "/demo/thumbs/carte-de-visite-rayures-lilas.webp",
+  "description": "Carte à bandes diagonales et verso en dégradé. Format 90×50 mm, recto et verso, à exporter en PDF pour l’imprimeur. Fichier PSD à 5 calques : Fond de page, Recto - fond, Recto - texte (modifiable), Verso - fond, Verso - texte (modifiable). 1050×1260 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Affiche Community manager — Rose",
   "category": "Print & papeterie",
   "tags": [
    "affiche",
    "numérique",
-   "ia",
-   "intelligence artificielle",
-   "formation"
+   "réseaux sociaux",
+   "community management",
+   "instagram"
   ],
   "format": "psd",
   "width": 1500,
   "height": 2121,
-  "size": 4524963,
+  "size": 2848241,
   "color": "#f8f8f8",
-  "file_path": "/demo/files/affiche-intelligence-artificielle-violet.psd",
-  "thumb_path": "/demo/thumbs/affiche-intelligence-artificielle-violet.webp",
-  "description": "Affiche de formation en IA avec réseau de neurones lumineux et modules du programme. Fichier PSD à 5 calques : Fond, Réseau neuronal, Titre (modifiable), Modules, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "file_path": "/demo/files/affiche-community-manager-rose.psd",
+  "thumb_path": "/demo/thumbs/affiche-community-manager-rose.webp",
+  "description": "Affiche de community management avec téléphone, fil d’actualité, réactions et personnage. Fichier PSD à 7 calques : Fond, Titre (modifiable), Téléphone, Bulles de réactions, Personnage, Services, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Pièces — Commerce & paiement",
@@ -4913,23 +5155,43 @@
   "description": "Post 4:5 typographique aux tons sable, pour citations, conseils et messages de marque. Fichier PSD à 5 calques : Fond, Formes, Guillemet, Citation (modifiable), Signature. 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Affiche Identité visuelle — Lilas",
+  "title": "Carte de visite Split — Sunset",
+  "category": "Print & papeterie",
+  "tags": [
+   "carte de visite",
+   "visite",
+   "papeterie",
+   "impression",
+   "qr code",
+   "commerce"
+  ],
+  "format": "psd",
+  "width": 1050,
+  "height": 1260,
+  "size": 639451,
+  "color": "#380818",
+  "file_path": "/demo/files/carte-de-visite-split-sunset.psd",
+  "thumb_path": "/demo/thumbs/carte-de-visite-split-sunset.webp",
+  "description": "Version chaude de la carte à code QR, pour commerces et restaurants. Format 90×50 mm, recto et verso, à exporter en PDF pour l’imprimeur. Fichier PSD à 5 calques : Fond de page, Recto - fond, Recto - texte (modifiable), Verso - fond, Verso - texte (modifiable). 1050×1260 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Affiche Intelligence artificielle — Indigo",
   "category": "Print & papeterie",
   "tags": [
    "affiche",
    "numérique",
-   "branding",
-   "logo",
-   "design"
+   "ia",
+   "chatgpt",
+   "automatisation"
   ],
   "format": "psd",
   "width": 1500,
   "height": 2121,
-  "size": 1258054,
+  "size": 3964871,
   "color": "#f8f8f8",
-  "file_path": "/demo/files/affiche-identite-visuelle-lilas.psd",
-  "thumb_path": "/demo/thumbs/affiche-identite-visuelle-lilas.webp",
-  "description": "Version lilas de l’affiche d’identité visuelle, pour studios de branding. Fichier PSD à 6 calques : Fond, Spécimen typographique, Logo, Palette, Titre (modifiable), Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "file_path": "/demo/files/affiche-intelligence-artificielle-indigo.psd",
+  "thumb_path": "/demo/thumbs/affiche-intelligence-artificielle-indigo.webp",
+  "description": "Version indigo de l’affiche IA, pour ateliers et formations en intelligence artificielle. Fichier PSD à 5 calques : Fond, Réseau neuronal, Titre (modifiable), Modules, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Mobile Money — Commerce & paiement",
@@ -5102,23 +5364,43 @@
   "description": "Visuel carré d’invitation avec grande date et lieu. Fichier PSD à 4 calques : Fond, Bloc couleur, Date, Titre (modifiable). 1080×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Affiche Identité visuelle — Sable",
+  "title": "Carte de visite Split — Océan",
+  "category": "Print & papeterie",
+  "tags": [
+   "carte de visite",
+   "visite",
+   "papeterie",
+   "impression",
+   "qr code",
+   "professionnel"
+  ],
+  "format": "psd",
+  "width": 1050,
+  "height": 1260,
+  "size": 652735,
+  "color": "#082838",
+  "file_path": "/demo/files/carte-de-visite-split-ocean.psd",
+  "thumb_path": "/demo/thumbs/carte-de-visite-split-ocean.webp",
+  "description": "Carte avec bloc de couleur, initiales et code QR au verso. Format 90×50 mm, recto et verso, à exporter en PDF pour l’imprimeur. Fichier PSD à 5 calques : Fond de page, Recto - fond, Recto - texte (modifiable), Verso - fond, Verso - texte (modifiable). 1050×1260 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Affiche Intelligence artificielle — Violet",
   "category": "Print & papeterie",
   "tags": [
    "affiche",
    "numérique",
-   "branding",
-   "logo",
-   "charte graphique"
+   "ia",
+   "intelligence artificielle",
+   "formation"
   ],
   "format": "psd",
   "width": 1500,
   "height": 2121,
-  "size": 1293831,
+  "size": 4525371,
   "color": "#f8f8f8",
-  "file_path": "/demo/files/affiche-identite-visuelle-sable.psd",
-  "thumb_path": "/demo/thumbs/affiche-identite-visuelle-sable.webp",
-  "description": "Affiche de brand design : spécimen typographique, logo, palette de couleurs et charte. Fichier PSD à 6 calques : Fond, Spécimen typographique, Logo, Palette, Titre (modifiable), Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "file_path": "/demo/files/affiche-intelligence-artificielle-violet.psd",
+  "thumb_path": "/demo/thumbs/affiche-intelligence-artificielle-violet.webp",
+  "description": "Affiche de formation en IA avec réseau de neurones lumineux et modules du programme. Fichier PSD à 5 calques : Fond, Réseau neuronal, Titre (modifiable), Modules, Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Carte bancaire — Commerce & paiement",
@@ -5291,23 +5573,43 @@
   "description": "Miniature 1280×720 avec emplacement portrait et gros titre lisible en petit format. Fichier PSD à 4 calques : Fond, Portrait (à remplacer), Titre (modifiable), Bandeau. 1280×720 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Affiche SEO — Océan",
+  "title": "Carte de visite Bold — Forêt",
+  "category": "Print & papeterie",
+  "tags": [
+   "carte de visite",
+   "visite",
+   "papeterie",
+   "impression",
+   "nature",
+   "moderne"
+  ],
+  "format": "psd",
+  "width": 1050,
+  "height": 1260,
+  "size": 555647,
+  "color": "#189868",
+  "file_path": "/demo/files/carte-de-visite-bold-foret.psd",
+  "thumb_path": "/demo/thumbs/carte-de-visite-bold-foret.webp",
+  "description": "Carte à grands aplats verts, pour agriculture, bien-être et écologie. Format 90×50 mm, recto et verso, à exporter en PDF pour l’imprimeur. Fichier PSD à 5 calques : Fond de page, Recto - fond, Recto - texte (modifiable), Verso - fond, Verso - texte (modifiable). 1050×1260 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Affiche Identité visuelle — Lilas",
   "category": "Print & papeterie",
   "tags": [
    "affiche",
    "numérique",
-   "seo",
-   "google",
-   "marketing digital"
+   "branding",
+   "logo",
+   "design"
   ],
   "format": "psd",
   "width": 1500,
   "height": 2121,
-  "size": 1516435,
-  "color": "#e8f8f8",
-  "file_path": "/demo/files/affiche-seo-ocean.psd",
-  "thumb_path": "/demo/thumbs/affiche-seo-ocean.webp",
-  "description": "Version bleue de l’affiche SEO, pour consultants et agences de marketing digital. Fichier PSD à 6 calques : Fond, Titre (modifiable), Barre de recherche, Résultats, Courbe de croissance, Signature. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "size": 1258054,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/affiche-identite-visuelle-lilas.psd",
+  "thumb_path": "/demo/thumbs/affiche-identite-visuelle-lilas.webp",
+  "description": "Version lilas de l’affiche d’identité visuelle, pour studios de branding. Fichier PSD à 6 calques : Fond, Spécimen typographique, Logo, Palette, Titre (modifiable), Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Étiquette — Commerce & paiement",
@@ -5480,23 +5782,43 @@
   "description": "Story verticale 9:16 pour annoncer une remise, avec bouton d’action. Fichier PSD à 4 calques : Fond, Cercles, Offre (modifiable), Bouton. 1080×1920 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
-  "title": "Affiche SEO — Premier sur Google",
+  "title": "Carte de visite Bold — Rose",
+  "category": "Print & papeterie",
+  "tags": [
+   "carte de visite",
+   "visite",
+   "papeterie",
+   "impression",
+   "créatif",
+   "moderne"
+  ],
+  "format": "psd",
+  "width": 1050,
+  "height": 1260,
+  "size": 552126,
+  "color": "#e80878",
+  "file_path": "/demo/files/carte-de-visite-bold-rose.psd",
+  "thumb_path": "/demo/thumbs/carte-de-visite-bold-rose.webp",
+  "description": "Carte affirmée aux grands aplats, pour créatifs et agences. Format 90×50 mm, recto et verso, à exporter en PDF pour l’imprimeur. Fichier PSD à 5 calques : Fond de page, Recto - fond, Recto - texte (modifiable), Verso - fond, Verso - texte (modifiable). 1050×1260 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Affiche Identité visuelle — Sable",
   "category": "Print & papeterie",
   "tags": [
    "affiche",
    "numérique",
-   "seo",
-   "google",
-   "référencement"
+   "branding",
+   "logo",
+   "charte graphique"
   ],
   "format": "psd",
   "width": 1500,
   "height": 2121,
-  "size": 1764342,
+  "size": 1293831,
   "color": "#f8f8f8",
-  "file_path": "/demo/files/affiche-seo-premier-sur-google.psd",
-  "thumb_path": "/demo/thumbs/affiche-seo-premier-sur-google.webp",
-  "description": "Affiche de référencement naturel avec barre de recherche, résultat n°1 et courbe de croissance. Fichier PSD à 6 calques : Fond, Titre (modifiable), Barre de recherche, Résultats, Courbe de croissance, Signature. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "file_path": "/demo/files/affiche-identite-visuelle-sable.psd",
+  "thumb_path": "/demo/thumbs/affiche-identite-visuelle-sable.webp",
+  "description": "Affiche de brand design : spécimen typographique, logo, palette de couleurs et charte. Fichier PSD à 6 calques : Fond, Spécimen typographique, Logo, Palette, Titre (modifiable), Pied de page. 1500×2121 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Icône Boutique — Commerce & paiement",
@@ -5667,6 +5989,26 @@
   "file_path": "/demo/files/couverture-de-carrousel-5-conseils.psd",
   "thumb_path": "/demo/thumbs/couverture-de-carrousel-5-conseils.webp",
   "description": "Première slide d’un carrousel « liste de conseils », chiffre géant et appel à glisser. Fichier PSD à 5 calques : Fond, Grille, Chiffre, Titre (modifiable), Bouton. 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Carte de visite Minimal — Sable",
+  "category": "Print & papeterie",
+  "tags": [
+   "carte de visite",
+   "visite",
+   "papeterie",
+   "impression",
+   "minimal",
+   "artisan"
+  ],
+  "format": "psd",
+  "width": 1050,
+  "height": 1260,
+  "size": 578705,
+  "color": "#f8f8e8",
+  "file_path": "/demo/files/carte-de-visite-minimal-sable.psd",
+  "thumb_path": "/demo/thumbs/carte-de-visite-minimal-sable.webp",
+  "description": "Version sable de la carte minimale, pour artisans, mode et restauration. Format 90×50 mm, recto et verso, à exporter en PDF pour l’imprimeur. Fichier PSD à 5 calques : Fond de page, Recto - fond, Recto - texte (modifiable), Verso - fond, Verso - texte (modifiable). 1050×1260 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Affiche Agence web — Rose",
@@ -5856,6 +6198,26 @@
   "file_path": "/demo/files/post-instagram-citation.psd",
   "thumb_path": "/demo/thumbs/post-instagram-citation.webp",
   "description": "Post carré 4:5 typographique, avec citation et signature modifiables. Fichier PSD à 5 calques : Fond, Formes, Guillemet, Citation (modifiable), Signature. 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Carte de visite Minimal — Indigo",
+  "category": "Print & papeterie",
+  "tags": [
+   "carte de visite",
+   "visite",
+   "papeterie",
+   "impression",
+   "minimal",
+   "freelance"
+  ],
+  "format": "psd",
+  "width": 1050,
+  "height": 1260,
+  "size": 572769,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/carte-de-visite-minimal-indigo.psd",
+  "thumb_path": "/demo/thumbs/carte-de-visite-minimal-indigo.webp",
+  "description": "Carte sobre avec monogramme, pour consultants et indépendants. Format 90×50 mm, recto et verso, à exporter en PDF pour l’imprimeur. Fichier PSD à 5 calques : Fond de page, Recto - fond, Recto - texte (modifiable), Verso - fond, Verso - texte (modifiable). 1050×1260 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Affiche Agence web — Indigo",

@@ -9,6 +9,7 @@ const rateLimit = require("express-rate-limit");
 const { sb, bucket, publicUrl, baseUrl, hasServiceKey } = require("./lib/supabase");
 const { CATEGORIES, FORMATS, MAX_FILE_MB, slugify, CATEGORY_SLUGS } = require("./lib/constants");
 const { renderPage, sitemap, robots } = require("./lib/seo");
+const { BY_SLUG } = require("./lib/collections");
 const PORT = process.env.PORT || 3e3;
 const PAGE_SIZE = 24;
 const COLS = "id, title, description, category, tags, format, file_path, thumb_path, width, height, size, color, downloads, likes, created_at";
@@ -75,7 +76,7 @@ function safeEqual(a, b) {
 function requireAdmin(req, res, next) {
   const expected = process.env.ADMIN_TOKEN || "";
   const token = req.get("x-admin-token") || "";
-  if (!expected || !safeEqual(token, expected)) return res.status(401).json({ error: "Acc\xE8s refus\xE9" });
+  if (!expected || !safeEqual(token, expected)) return res.status(401).json({ error: "Accès refusé" });
   next();
 }
 app.use("/api", apiLimiter);
@@ -154,7 +155,7 @@ app.post("/api/assets/:id/like", writeLimiter, ah(async (req, res) => {
 }));
 app.post("/api/admin/upload-urls", writeLimiter, requireAdmin, ah(async (req, res) => {
   const format = String(req.body && req.body.format || "").toLowerCase().replace("jpeg", "jpg");
-  if (!FORMATS.has(format)) throw fail(400, "Format accept\xE9 : PNG, PSD, JPG, WEBP, SVG");
+  if (!FORMATS.has(format)) throw fail(400, "Format accepté : PNG, PSD, JPG, WEBP, SVG");
   const id = crypto.randomBytes(10).toString("hex");
   const filePath = `files/${id}.${format}`, thumbPath = `thumbs/${id}.webp`;
   const [f, t] = await Promise.all([bucket().createSignedUploadUrl(filePath), bucket().createSignedUploadUrl(thumbPath)]);
@@ -168,11 +169,11 @@ app.post("/api/admin/assets", writeLimiter, requireAdmin, ah(async (req, res) =>
   const tm = /^thumbs\/([a-f0-9]{20})\.webp$/.exec(String(b.thumbPath));
   if (!fm || !tm || fm[1] !== tm[1] || fm[2] !== b.format) throw fail(400, "Chemins de fichiers invalides");
   const title = String(b.title || "").trim();
-  if (!title || title.length > 120) throw fail(400, "Titre requis (120 caract\xE8res max)");
-  if (!CATEGORIES.includes(b.category)) throw fail(400, "Cat\xE9gorie invalide");
+  if (!title || title.length > 120) throw fail(400, "Titre requis (120 caractères max)");
+  if (!CATEGORIES.includes(b.category)) throw fail(400, "Catégorie invalide");
   const int = (v, min, max) => Math.min(max, Math.max(min, Math.round(Number(v) || 0)));
   const [e1, e2] = await Promise.all([bucket().exists(b.filePath), bucket().exists(b.thumbPath)]);
-  if (!e1.data || !e2.data) throw fail(400, "Fichier non re\xE7u : relance l\u2019envoi");
+  if (!e1.data || !e2.data) throw fail(400, "Fichier non reçu : relance l’envoi");
   const row = {
     title,
     description: String(b.description || "").trim().slice(0, 600),
@@ -218,6 +219,12 @@ app.get("/c/:slug", ah(async (req, res) => {
   const [meta, list] = await Promise.all([getMeta(), searchAssets({ category })]);
   html(res, 200, renderPage(TEMPLATE, { kind: "category", base: siteUrl(req), meta, list, category, slug: req.params.slug }));
 }));
+app.get("/collections/:slug", ah(async (req, res) => {
+  const collection = BY_SLUG[req.params.slug];
+  if (!collection) return res.redirect(301, "/");
+  const [meta, list] = await Promise.all([getMeta(), searchAssets({ q: collection.q })]);
+  html(res, 200, renderPage(TEMPLATE, { kind: "collection", base: siteUrl(req), meta, list, collection }));
+}));
 app.get("/a/:slug", ah(async (req, res) => {
   const id = parseInt(req.params.slug, 10);
   if (!Number.isSafeInteger(id) || id < 1) return res.redirect(301, "/");
@@ -242,6 +249,6 @@ app.use((err, req, res, next) => {
   res.status(status).json({ error: status < 500 || err.expose ? err.message : "Erreur serveur" });
 });
 if (require.main === module) {
-  app.listen(PORT, () => console.log(`GratLab Assets \u2192 http://localhost:${PORT}`));
+  app.listen(PORT, () => console.log(`GratLab Assets → http://localhost:${PORT}`));
 }
 module.exports = app;

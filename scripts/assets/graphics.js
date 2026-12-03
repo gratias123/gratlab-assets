@@ -13,7 +13,7 @@ function monograms({ pal }) {
     (x, y) => rect(x - 80, y - 12, 160, 24, p[1], 12) + rect(x - 12, y - 80, 24, 160, p[0], 12) + circle(x + 52, y - 52, 20, p[2]),
     (x, y) => `<path d="M${x - 80} ${y} q40 -110 80 0 t80 0" fill="none" stroke="${p[1]}" stroke-width="22" stroke-linecap="round"/><path d="M${x - 80} ${y + 46} q40 -110 80 0 t80 0" fill="none" stroke="${p[0]}" stroke-width="22" stroke-linecap="round"/>`
   ];
-  const names = ["Atelier", "K\xE8mi", "Sommet", "Duo", "Cadre", "Orbite", "Croix", "Vague"];
+  const names = ["Atelier", "Kèmi", "Sommet", "Duo", "Cadre", "Orbite", "Croix", "Vague"];
   let body = rect(0, 0, W, H, p[3]);
   marks.forEach((m, i) => {
     const cx = 220 + i % 4 * 387, cy = 300 + Math.floor(i / 4) * 480;
@@ -87,7 +87,7 @@ function mesh({ pal, seed, w = 1920, h = 1080 }) {
     w,
     h,
     defs: `<filter id="b" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="${Math.max(w, h) / 10}"/></filter>`,
-    layers: [{ name: "Fond", svg: rect(0, 0, w, h, p[0]) }, { name: "D\xE9grad\xE9", svg: `<g filter="url(#b)">${blobs}</g>` }]
+    layers: [{ name: "Fond", svg: rect(0, 0, w, h, p[0]) }, { name: "Dégradé", svg: `<g filter="url(#b)">${blobs}</g>` }]
   };
 }
 const ICONS = {
@@ -98,11 +98,11 @@ const ICONS = {
   "Favori": "M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11Z",
   "Cloche": "M6 17V11a6 6 0 1 1 12 0v6l2 2H4ZM10 21h4",
   "Message": "M4 5h16v11H9l-5 4Z",
-  "R\xE9glages": "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2",
+  "Réglages": "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2",
   "Appareil photo": "M4 8h4l2-3h4l2 3h4v11H4ZM12 11a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z",
   "Calendrier": "M4 6h16v14H4ZM4 10h16M8 3v4M16 3v4",
   "Graphique": "M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3",
-  "T\xE9l\xE9chargement": "M12 4v11m0 0-4-4m4 4 4-4M4 20h16",
+  "Téléchargement": "M12 4v11m0 0-4-4m4 4 4-4M4 20h16",
   "Envoi": "M3 11 21 3l-6 18-3-7Z",
   "Verrou": "M6 11h12v9H6ZM8 11V8a4 4 0 0 1 8 0v3",
   "Lien": "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
@@ -111,7 +111,7 @@ const ICONS = {
   "Portefeuille": "M4 7h15v12H4ZM4 7l12-3v3M16 13h.01",
   "Position": "M12 21s-7-6-7-11a7 7 0 1 1 14 0c0 5-7 11-7 11ZM12 8a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z",
   "Horloge": "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM12 8v4l3 2",
-  "\xC9toile": "m12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7Z",
+  "Étoile": "m12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7Z",
   "Paiement": "M3 6h18v12H3ZM3 10h18M7 15h3",
   "Aide": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01",
   "Partage": "M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8.6 10.5l6.8-3.9M8.6 13.5l6.8 3.9"
@@ -124,7 +124,7 @@ function icons({ pal }) {
     const cx = 140 + i % 6 * 264, cy = 170 + Math.floor(i / 6) * 260;
     body += rect(cx - 100, cy - 100, 200, 230, "#fff", 28) + `<g transform="translate(${cx - 48} ${cy - 76}) scale(4)" fill="none" stroke="${p[0]}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[n]}"/></g>` + text(n, { x: cx, y: cy + 100, fam: "sans", weight: 600, size: 22, fill: p[0], anchor: "middle" });
   });
-  return { w: W, h: H, defs: "", layers: [{ name: "Ic\xF4nes", svg: body }] };
+  return { w: W, h: H, defs: "", layers: [{ name: "Icônes", svg: body }] };
 }
 function market({ pal }) {
   const W = 1600, H = 1200, p = PAL[pal];
@@ -140,7 +140,7 @@ function market({ pal }) {
     defs: grad("s", p[0], p[1], 90),
     layers: [
       { name: "Ciel", svg: rect(0, 0, W, H, "url(#s)") + circle(1250, 230, 140, p[2]) + circle(1250, 230, 200, p[2], 'opacity=".25"') },
-      { name: "\xC9tals", svg: stalls },
+      { name: "Étals", svg: stalls },
       { name: "Sol", svg: rect(0, 930, W, 270, p[0]) + rect(0, 930, W, 8, p[2], 0, 'opacity=".6"') }
     ]
   };
@@ -185,39 +185,39 @@ function night({ pal }) {
 }
 module.exports = {
   list: [
-    ["Monogrammes \u2014 8 logos", "Logos & Branding", monograms, { pal: "indigo" }, ["logo", "monogramme", "marque", "identit\xE9"], "Planche de 8 logotypes simples et d\xE9clinables, vectoriels, \xE0 adapter au nom de votre marque.", "svg"],
-    ["Motif wax \u2014 \xC9ventails", "Motifs & Textures", waxFans, { pal: "sunset" }, ["motif", "wax", "textile", "r\xE9p\xE9table"], "Motif g\xE9om\xE9trique d\u2019\xE9ventails inspir\xE9 des tissus wax. Vectoriel et r\xE9p\xE9table sans couture.", "svg"],
-    ["Motif Losanges", "Motifs & Textures", diamonds, { pal: "forest" }, ["motif", "losange", "g\xE9om\xE9trique", "r\xE9p\xE9table"], "Losanges embo\xEEt\xE9s, motif vectoriel r\xE9p\xE9table pour fonds, emballages et textiles.", "svg"],
-    ["Motif Vagues", "Motifs & Textures", waves, { pal: "ocean" }, ["motif", "vagues", "eau", "r\xE9p\xE9table"], "Vagues r\xE9guli\xE8res en deux tons, r\xE9p\xE9tables. Id\xE9ales pour banni\xE8res et packaging.", "svg"],
-    ["Motif Points", "Motifs & Textures", dots, { pal: "lilac" }, ["motif", "points", "pop", "r\xE9p\xE9table"], "Trame de points en quinconce, vectorielle, pour fonds et mises en page.", "svg"],
-    ["Texture Papier grain\xE9", "Motifs & Textures", texture, { kind: "paper", pal: "sand" }, ["texture", "papier", "grain", "print"], "Papier l\xE9g\xE8rement grain\xE9, pour donner de la mati\xE8re \xE0 vos affiches et mockups.", "png"],
-    ["Texture B\xE9ton brut", "Motifs & Textures", texture, { kind: "concrete", pal: "ink" }, ["texture", "b\xE9ton", "mur", "urbain"], "Surface de b\xE9ton gris, calme et neutre, pour fonds de pr\xE9sentations et mockups.", "png"],
-    ["Texture Encre nocturne", "Motifs & Textures", texture, { kind: "ink", pal: "indigo" }, ["texture", "encre", "marbre", "sombre"], "Veines d\u2019encre bleu nuit, pour couvertures et arri\xE8re-plans profonds.", "png"],
-    ["Demi-teinte \u2014 Rose", "Motifs & Textures", halftone, { pal: "rose" }, ["demi-teinte", "trame", "pop art", "affiche"], "Trame de points d\xE9grad\xE9e au centre, \xE0 superposer sur une photo ou un aplat.", "png"],
-    ["D\xE9grad\xE9 maill\xE9 \u2014 Aurore", "Arri\xE8re-plans", mesh, { pal: "rose", seed: 11 }, ["d\xE9grad\xE9", "maill\xE9", "aurore", "fond"], "D\xE9grad\xE9 maill\xE9 1920\xD71080 aux transitions douces, pour h\xE9ros de site et pr\xE9sentations.", "png"],
-    ["D\xE9grad\xE9 maill\xE9 \u2014 Oc\xE9an", "Arri\xE8re-plans", mesh, { pal: "ocean", seed: 23 }, ["d\xE9grad\xE9", "oc\xE9an", "bleu", "fond"], "D\xE9grad\xE9 maill\xE9 bleu profond, en 16:9, pr\xEAt pour un arri\xE8re-plan d\u2019\xE9cran ou de site.", "png"],
-    ["D\xE9grad\xE9 maill\xE9 \u2014 Braise (mobile)", "Arri\xE8re-plans", mesh, { pal: "sunset", seed: 31, w: 1080, h: 1920 }, ["d\xE9grad\xE9", "chaud", "mobile", "story"], "D\xE9grad\xE9 chaud vertical 9:19 pour fond d\u2019\xE9cran, story ou \xE9cran d\u2019accueil d\u2019application.", "png"],
-    ["D\xE9grad\xE9 maill\xE9 \u2014 For\xEAt", "Arri\xE8re-plans", mesh, { pal: "forest", seed: 47, w: 1600, h: 1600 }, ["d\xE9grad\xE9", "vert", "carr\xE9", "fond"], "D\xE9grad\xE9 vert carr\xE9, pour post, pochette ou couverture.", "png"],
-    ["Ic\xF4nes essentielles \u2014 24 pictos", "Ic\xF4nes & UI", icons, { pal: "sand" }, ["ic\xF4nes", "ui", "trait", "pictogrammes"], "24 pictogrammes \xE0 trait sur grille 24 px, pour interfaces web et mobile. Vectoriel.", "svg"],
-    ["Illustration \u2014 March\xE9 du soir", "Illustrations", market, { pal: "sunset" }, ["illustration", "march\xE9", "soir", "afrique"], "Sc\xE8ne de march\xE9 en aplats, au coucher du soleil. Calques ciel, \xE9tals et sol.", "psd"],
-    ["Illustration \u2014 Village lacustre", "Illustrations", pirogue, { pal: "ocean" }, ["illustration", "pirogue", "lac", "village"], "Maisons sur pilotis et pirogue sur l\u2019eau, inspir\xE9es des villages lacustres du sud du B\xE9nin.", "psd"],
-    ["Illustration \u2014 Ville de nuit", "Illustrations", night, { pal: "indigo" }, ["illustration", "ville", "nuit", "skyline"], "Skyline nocturne sous une lune, pour couvertures et pages d\u2019accueil sombres.", "png"],
-    ["Monogrammes \u2014 Sunset", "Logos & Branding", monograms, { pal: "sunset" }, ["logo", "monogramme", "marque", "chaud"], "Seconde planche de 8 logotypes aux tons chauds, vectoriels, \xE0 adapter \xE0 votre marque.", "svg"],
+    ["Monogrammes — 8 logos", "Logos & Branding", monograms, { pal: "indigo" }, ["logo", "monogramme", "marque", "identité"], "Planche de 8 logotypes simples et déclinables, vectoriels, à adapter au nom de votre marque.", "svg"],
+    ["Motif wax — Éventails", "Motifs & Textures", waxFans, { pal: "sunset" }, ["motif", "wax", "textile", "répétable"], "Motif géométrique d’éventails inspiré des tissus wax. Vectoriel et répétable sans couture.", "svg"],
+    ["Motif Losanges", "Motifs & Textures", diamonds, { pal: "forest" }, ["motif", "losange", "géométrique", "répétable"], "Losanges emboîtés, motif vectoriel répétable pour fonds, emballages et textiles.", "svg"],
+    ["Motif Vagues", "Motifs & Textures", waves, { pal: "ocean" }, ["motif", "vagues", "eau", "répétable"], "Vagues régulières en deux tons, répétables. Idéales pour bannières et packaging.", "svg"],
+    ["Motif Points", "Motifs & Textures", dots, { pal: "lilac" }, ["motif", "points", "pop", "répétable"], "Trame de points en quinconce, vectorielle, pour fonds et mises en page.", "svg"],
+    ["Texture Papier grainé", "Motifs & Textures", texture, { kind: "paper", pal: "sand" }, ["texture", "papier", "grain", "print"], "Papier légèrement grainé, pour donner de la matière à vos affiches et mockups.", "png"],
+    ["Texture Béton brut", "Motifs & Textures", texture, { kind: "concrete", pal: "ink" }, ["texture", "béton", "mur", "urbain"], "Surface de béton gris, calme et neutre, pour fonds de présentations et mockups.", "png"],
+    ["Texture Encre nocturne", "Motifs & Textures", texture, { kind: "ink", pal: "indigo" }, ["texture", "encre", "marbre", "sombre"], "Veines d’encre bleu nuit, pour couvertures et arrière-plans profonds.", "png"],
+    ["Demi-teinte — Rose", "Motifs & Textures", halftone, { pal: "rose" }, ["demi-teinte", "trame", "pop art", "affiche"], "Trame de points dégradée au centre, à superposer sur une photo ou un aplat.", "png"],
+    ["Dégradé maillé — Aurore", "Arrière-plans", mesh, { pal: "rose", seed: 11 }, ["dégradé", "maillé", "aurore", "fond"], "Dégradé maillé 1920×1080 aux transitions douces, pour héros de site et présentations.", "png"],
+    ["Dégradé maillé — Océan", "Arrière-plans", mesh, { pal: "ocean", seed: 23 }, ["dégradé", "océan", "bleu", "fond"], "Dégradé maillé bleu profond, en 16:9, prêt pour un arrière-plan d’écran ou de site.", "png"],
+    ["Dégradé maillé — Braise (mobile)", "Arrière-plans", mesh, { pal: "sunset", seed: 31, w: 1080, h: 1920 }, ["dégradé", "chaud", "mobile", "story"], "Dégradé chaud vertical 9:19 pour fond d’écran, story ou écran d’accueil d’application.", "png"],
+    ["Dégradé maillé — Forêt", "Arrière-plans", mesh, { pal: "forest", seed: 47, w: 1600, h: 1600 }, ["dégradé", "vert", "carré", "fond"], "Dégradé vert carré, pour post, pochette ou couverture.", "png"],
+    ["Icônes essentielles — 24 pictos", "Icônes & UI", icons, { pal: "sand" }, ["icônes", "ui", "trait", "pictogrammes"], "24 pictogrammes à trait sur grille 24 px, pour interfaces web et mobile. Vectoriel.", "svg"],
+    ["Illustration — Marché du soir", "Illustrations", market, { pal: "sunset" }, ["illustration", "marché", "soir", "afrique"], "Scène de marché en aplats, au coucher du soleil. Calques ciel, étals et sol.", "psd"],
+    ["Illustration — Village lacustre", "Illustrations", pirogue, { pal: "ocean" }, ["illustration", "pirogue", "lac", "village"], "Maisons sur pilotis et pirogue sur l’eau, inspirées des villages lacustres du sud du Bénin.", "psd"],
+    ["Illustration — Ville de nuit", "Illustrations", night, { pal: "indigo" }, ["illustration", "ville", "nuit", "skyline"], "Skyline nocturne sous une lune, pour couvertures et pages d’accueil sombres.", "png"],
+    ["Monogrammes — Sunset", "Logos & Branding", monograms, { pal: "sunset" }, ["logo", "monogramme", "marque", "chaud"], "Seconde planche de 8 logotypes aux tons chauds, vectoriels, à adapter à votre marque.", "svg"],
     ,
-    ["Monogrammes \u2014 For\xEAt", "Logos & Branding", monograms, { pal: "forest" }, ["logo", "monogramme", "nature", "marque"], "Planche de 8 logotypes aux tons verts, pour marques nature, bien-\xEAtre ou agriculture.", "svg"],
+    ["Monogrammes — Forêt", "Logos & Branding", monograms, { pal: "forest" }, ["logo", "monogramme", "nature", "marque"], "Planche de 8 logotypes aux tons verts, pour marques nature, bien-être ou agriculture.", "svg"],
     ,
-    ["Motif wax \u2014 Indigo", "Motifs & Textures", waxFans, { pal: "indigo" }, ["motif", "wax", "textile", "indigo"], "\xC9ventails g\xE9om\xE9triques inspir\xE9s du wax, en indigo et cyan. Vectoriel et r\xE9p\xE9table.", "svg"],
+    ["Motif wax — Indigo", "Motifs & Textures", waxFans, { pal: "indigo" }, ["motif", "wax", "textile", "indigo"], "Éventails géométriques inspirés du wax, en indigo et cyan. Vectoriel et répétable.", "svg"],
     ,
-    ["Motif Points \u2014 Rose", "Motifs & Textures", dots, { pal: "rose" }, ["motif", "points", "rose", "r\xE9p\xE9table"], "Trame de points rose en quinconce, vectorielle, pour fonds et emballages.", "svg"],
+    ["Motif Points — Rose", "Motifs & Textures", dots, { pal: "rose" }, ["motif", "points", "rose", "répétable"], "Trame de points rose en quinconce, vectorielle, pour fonds et emballages.", "svg"],
     ,
-    ["D\xE9grad\xE9 maill\xE9 \u2014 Indigo", "Arri\xE8re-plans", mesh, { pal: "indigo", seed: 59 }, ["d\xE9grad\xE9", "indigo", "tech", "fond"], "D\xE9grad\xE9 maill\xE9 indigo 1920\xD71080, pour h\xE9ros de site tech et pr\xE9sentations.", "png"],
+    ["Dégradé maillé — Indigo", "Arrière-plans", mesh, { pal: "indigo", seed: 59 }, ["dégradé", "indigo", "tech", "fond"], "Dégradé maillé indigo 1920×1080, pour héros de site tech et présentations.", "png"],
     ,
-    ["D\xE9grad\xE9 maill\xE9 \u2014 Sable (mobile)", "Arri\xE8re-plans", mesh, { pal: "sand", seed: 67, w: 1080, h: 1920 }, ["d\xE9grad\xE9", "sable", "mobile", "fond d\u2019\xE9cran"], "D\xE9grad\xE9 sable vertical pour fond d\u2019\xE9cran ou \xE9cran d\u2019accueil d\u2019application.", "png"],
+    ["Dégradé maillé — Sable (mobile)", "Arrière-plans", mesh, { pal: "sand", seed: 67, w: 1080, h: 1920 }, ["dégradé", "sable", "mobile", "fond d’écran"], "Dégradé sable vertical pour fond d’écran ou écran d’accueil d’application.", "png"],
     ,
-    ["Ic\xF4nes essentielles \u2014 Encre", "Ic\xF4nes & UI", icons, { pal: "ink" }, ["ic\xF4nes", "ui", "trait", "jaune"], "24 pictogrammes \xE0 trait sur grille 24 px, version encre et jaune. Vectoriel.", "svg"],
+    ["Icônes essentielles — Encre", "Icônes & UI", icons, { pal: "ink" }, ["icônes", "ui", "trait", "jaune"], "24 pictogrammes à trait sur grille 24 px, version encre et jaune. Vectoriel.", "svg"],
     ,
-    ["Illustration \u2014 March\xE9 lilas", "Illustrations", market, { pal: "lilac" }, ["illustration", "march\xE9", "soir", "violet"], "Sc\xE8ne de march\xE9 en aplats lilas au cr\xE9puscule. Calques ciel, \xE9tals et sol.", "psd"],
+    ["Illustration — Marché lilas", "Illustrations", market, { pal: "lilac" }, ["illustration", "marché", "soir", "violet"], "Scène de marché en aplats lilas au crépuscule. Calques ciel, étals et sol.", "psd"],
     ,
-    ["Illustration \u2014 Village lacustre for\xEAt", "Illustrations", pirogue, { pal: "forest" }, ["illustration", "pirogue", "lac", "vert"], "Maisons sur pilotis et pirogue dans une version verte, pour affiches et pages tourisme.", "psd"]
+    ["Illustration — Village lacustre forêt", "Illustrations", pirogue, { pal: "forest" }, ["illustration", "pirogue", "lac", "vert"], "Maisons sur pilotis et pirogue dans une version verte, pour affiches et pages tourisme.", "psd"]
   ]
 };

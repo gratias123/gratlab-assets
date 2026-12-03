@@ -26,7 +26,7 @@ function wallet(w, h, p) {
   s += U("Solde disponible", { x: 44, y: 176, weight: 500, size: 14, fill: "#ffffffb0" });
   s += U("245 800", { x: 44, y: 232, weight: 800, size: 46, fill: "#fff" });
   s += U("F CFA", { x: 44 + measure("245 800", { fam: "sans", weight: 800, size: 46 }) + 10, y: 232, weight: 600, size: 20, fill: "#ffffffc0" });
-  s += U("\u2022\u2022\u2022\u2022 4821", { x: 44, y: 296, weight: 500, size: 14, fill: "#ffffffb0" });
+  s += U("•••• 4821", { x: 44, y: 296, weight: 500, size: 14, fill: "#ffffffb0" });
   s += rect(w - 112, 272, 68, 34, "#ffffff26", 17) + U("+4,2 %", { x: w - 78, y: 294, weight: 700, size: 14, fill: "#fff", anchor: "middle" });
   const acts = ["Envoyer", "Recevoir", "Payer", "Plus"];
   acts.forEach((a, i) => {
@@ -34,8 +34,8 @@ function wallet(w, h, p) {
     s += circle(cx, 372, 28, "#fff") + rect(cx - 9, 363, 18, 18, i === 0 ? vivid : "none", 6, i === 0 ? "" : `stroke="${deep}" stroke-width="2.5"`);
     s += U(a, { x: cx, y: 424, weight: 600, size: 13, fill: "#374151", anchor: "middle" });
   });
-  s += U("Activit\xE9 r\xE9cente", { x: 24, y: 478, weight: 700, size: 18, fill: "#111" }) + U("Tout voir", { x: w - 24, y: 478, weight: 600, size: 14, fill: vivid, anchor: "end" });
-  const tx = [["March\xE9 Dantokpa", "Aujourd\u2019hui \xB7 Paiement", "\u2212 12 500", "#111", soft], ["Salaire novembre", "Hier \xB7 Virement", "+ 180 000", "#12805C", "#BBF7D0"], ["Recharge Moov", "Mardi \xB7 Cr\xE9dit", "\u2212 2 000", "#111", "#FED7AA"], ["Facture SBEE", "Lundi \xB7 \xC9lectricit\xE9", "\u2212 18 400", "#111", "#BFDBFE"]];
+  s += U("Activité récente", { x: 24, y: 478, weight: 700, size: 18, fill: "#111" }) + U("Tout voir", { x: w - 24, y: 478, weight: 600, size: 14, fill: vivid, anchor: "end" });
+  const tx = [["Marché Dantokpa", "Aujourd’hui · Paiement", "− 12 500", "#111", soft], ["Salaire novembre", "Hier · Virement", "+ 180 000", "#12805C", "#BBF7D0"], ["Recharge Moov", "Mardi · Crédit", "− 2 000", "#111", "#FED7AA"], ["Facture SBEE", "Lundi · Électricité", "− 18 400", "#111", "#BFDBFE"]];
   tx.forEach((t, i) => {
     const y = 504 + i * 68;
     s += rect(20, y, w - 40, 58, "#fff", 18) + rect(34, y + 12, 34, 34, t[4], 12);
@@ -47,20 +47,20 @@ function wallet(w, h, p) {
 function delivery(w, h, p) {
   const [deep, vivid, soft, light] = p;
   let s = rect(0, 0, w, h, "#fff") + statusBar(w, false);
-  s += U("Livrer \xE0", { x: 24, y: 80, weight: 500, size: 13, fill: "#6B7280" }) + U("Ganhi, Cotonou", { x: 24, y: 104, weight: 700, size: 19, fill: "#111" });
-  s += rect(24, 126, w - 48, 48, "#F3F4F6", 24) + circle(50, 150, 8, "none", 'stroke="#9CA3AF" stroke-width="2"') + U("Un plat, un restaurant\u2026", { x: 70, y: 156, weight: 400, size: 15, fill: "#9CA3AF" });
+  s += U("Livrer à", { x: 24, y: 80, weight: 500, size: 13, fill: "#6B7280" }) + U("Ganhi, Cotonou", { x: 24, y: 104, weight: 700, size: 19, fill: "#111" });
+  s += rect(24, 126, w - 48, 48, "#F3F4F6", 24) + circle(50, 150, 8, "none", 'stroke="#9CA3AF" stroke-width="2"') + U("Un plat, un restaurant…", { x: 70, y: 156, weight: 400, size: 15, fill: "#9CA3AF" });
   ["Tout", "Local", "Grillades", "Pizza", "Dessert"].forEach((c, i) => {
     const x0 = 24 + [0, 66, 142, 252, 330][i] * 0.88 * 1;
     const wd = measure(c, { fam: "sans", weight: 600, size: 14 }) + 28;
     s += rect(x0, 192, wd, 36, i === 0 ? deep : "#F3F4F6", 18) + U(c, { x: x0 + wd / 2, y: 215, weight: 600, size: 14, fill: i === 0 ? "#fff" : "#374151", anchor: "middle" });
   });
-  const cards = [[vivid, "Chez Mama Ayaba", "Cuisine b\xE9ninoise", "4,8", "20\u201330 min"], [soft, "Le Brais\xE9 du Port", "Grillades \xB7 Poisson", "4,6", "25\u201335 min"], [deep, "Pizza Atakpa", "Pizza \xB7 Italien", "4,5", "30\u201340 min"]];
+  const cards = [[vivid, "Chez Mama Ayaba", "Cuisine béninoise", "4,8", "20–30 min"], [soft, "Le Braisé du Port", "Grillades · Poisson", "4,6", "25–35 min"], [deep, "Pizza Atakpa", "Pizza · Italien", "4,5", "30–40 min"]];
   cards.forEach((c, i) => {
     const y = 252 + i * 200;
     s += rect(24, y, w - 48, 128, c[0], 22) + circle(w - 90, y + 40, 60, "#fff", 'opacity=".22"') + circle(90, y + 100, 44, "#000", 'opacity=".12"');
     s += rect(36, y + 12, 74, 28, "#fff", 14) + U(c[4], { x: 73, y: y + 31, weight: 700, size: 12.5, fill: "#111", anchor: "middle" });
     s += U(c[1], { x: 24, y: y + 156, weight: 700, size: 17, fill: "#111" }) + U(c[2], { x: 24, y: y + 177, weight: 400, size: 13.5, fill: "#6B7280" });
-    s += rect(w - 82, y + 138, 58, 30, "#F3F4F6", 15) + U("\u2605 " + c[3], { x: w - 53, y: y + 158, weight: 700, size: 13, fill: "#111", anchor: "middle" });
+    s += rect(w - 82, y + 138, 58, 30, "#F3F4F6", 15) + U("★ " + c[3], { x: w - 53, y: y + 158, weight: 700, size: 13, fill: "#111", anchor: "middle" });
   });
   return s + tabBar(w, h, vivid, 1);
 }
@@ -68,16 +68,16 @@ function learning(w, h, p) {
   const [deep, vivid, soft, light] = p;
   let s = rect(0, 0, w, h, deep) + statusBar(w, true);
   s += U("Mes cours", { x: 24, y: 92, weight: 800, size: 30, fill: "#fff" });
-  s += U("3 en cours \xB7 12 termin\xE9s", { x: 24, y: 118, weight: 400, size: 14.5, fill: "#ffffffa8" });
+  s += U("3 en cours · 12 terminés", { x: 24, y: 118, weight: 400, size: 14.5, fill: "#ffffffa8" });
   s += rect(20, 144, w - 40, 176, light, 28);
   s += `<circle cx="${w - 92}" cy="232" r="46" fill="none" stroke="${soft}" stroke-width="12" opacity=".5"/><circle cx="${w - 92}" cy="232" r="46" fill="none" stroke="${vivid}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${2 * Math.PI * 46 * 0.68} 999" transform="rotate(-90 ${w - 92} 232)"/>`;
   s += U("68 %", { x: w - 92, y: 239, weight: 800, size: 19, fill: deep, anchor: "middle" });
-  s += U("Reprendre", { x: 44, y: 184, weight: 600, size: 13, fill: vivid }) + U("D\xE9veloppement web", { x: 44, y: 214, weight: 800, size: 22, fill: deep }) + U("avec HTML, CSS & JavaScript", { x: 44, y: 238, weight: 400, size: 14, fill: "#4B5563" });
+  s += U("Reprendre", { x: 44, y: 184, weight: 600, size: 13, fill: vivid }) + U("Développement web", { x: 44, y: 214, weight: 800, size: 22, fill: deep }) + U("avec HTML, CSS & JavaScript", { x: 44, y: 238, weight: 400, size: 14, fill: "#4B5563" });
   s += rect(44, 262, 138, 40, vivid, 20) + U("Continuer", { x: 113, y: 288, weight: 700, size: 15, fill: "#fff", anchor: "middle" });
-  ["Les balises essentielles", "Mise en page avec Flexbox", "Premi\xE8res interactions JS", "Publier son site"].forEach((l, i) => {
+  ["Les balises essentielles", "Mise en page avec Flexbox", "Premières interactions JS", "Publier son site"].forEach((l, i) => {
     const y = 350 + i * 74;
     s += rect(20, y, w - 40, 62, "#ffffff14", 20) + circle(52, y + 31, 16, i < 2 ? vivid : "#ffffff26");
-    s += U(l, { x: 82, y: y + 29, weight: 600, size: 15.5, fill: "#fff" }) + U(i < 2 ? "Termin\xE9" : `${8 + i * 3} min`, { x: 82, y: y + 48, weight: 400, size: 12.5, fill: "#ffffff99" });
+    s += U(l, { x: 82, y: y + 29, weight: 600, size: 15.5, fill: "#fff" }) + U(i < 2 ? "Terminé" : `${8 + i * 3} min`, { x: 82, y: y + 48, weight: 400, size: 12.5, fill: "#ffffff99" });
   });
   return s + tabBar(w, h, vivid, 2, "#0000003d", "#ffffff80");
 }
@@ -86,19 +86,19 @@ function dashboard(w, h, p) {
   const s0 = w / 1280;
   let s = rect(0, 0, w, h, "#F3F4F7");
   s += rect(0, 0, 232, h, deep) + rect(24, 28, 28, 28, vivid, 9) + U("Kora", { x: 64, y: 50, weight: 800, size: 22, fill: "#fff" });
-  ["Aper\xE7u", "Ventes", "Clients", "Stock", "Rapports", "R\xE9glages"].forEach((n, i) => {
+  ["Aperçu", "Ventes", "Clients", "Stock", "Rapports", "Réglages"].forEach((n, i) => {
     const y = 100 + i * 50;
     if (i === 0) s += rect(14, y - 12, 204, 40, "#ffffff1c", 12);
     s += rect(28, y - 2, 16, 16, i === 0 ? soft : "none", 5, i === 0 ? "" : 'stroke="#ffffff80" stroke-width="2"') + U(n, { x: 58, y: y + 12, weight: i === 0 ? 700 : 500, size: 15, fill: i === 0 ? "#fff" : "#ffffffa8" });
   });
-  s += U("Aper\xE7u des ventes", { x: 268, y: 66, weight: 800, size: 28, fill: "#111827" }) + U("Du 1er au 28 novembre", { x: 268, y: 92, weight: 400, size: 14.5, fill: "#6B7280" });
+  s += U("Aperçu des ventes", { x: 268, y: 66, weight: 800, size: 28, fill: "#111827" }) + U("Du 1er au 28 novembre", { x: 268, y: 92, weight: 400, size: 14.5, fill: "#6B7280" });
   s += rect(w - 190, 40, 150, 44, vivid, 22) + U("Exporter", { x: w - 115, y: 68, weight: 700, size: 15, fill: "#fff", anchor: "middle" });
-  const kpi = [["Chiffre d\u2019affaires", "4 820 000 F", "+12,4 %"], ["Commandes", "1 284", "+8,1 %"], ["Panier moyen", "3 750 F", "\u22121,2 %"], ["Nouveaux clients", "312", "+22 %"]];
+  const kpi = [["Chiffre d’affaires", "4 820 000 F", "+12,4 %"], ["Commandes", "1 284", "+8,1 %"], ["Panier moyen", "3 750 F", "−1,2 %"], ["Nouveaux clients", "312", "+22 %"]];
   const kw = (w - 268 - 40 - 3 * 20) / 4;
   kpi.forEach((k, i) => {
     const x = 268 + i * (kw + 20);
     s += rect(x, 120, kw, 112, "#fff", 20) + U(k[0], { x: x + 22, y: 154, weight: 500, size: 13.5, fill: "#6B7280" }) + U(k[1], { x: x + 22, y: 194, weight: 800, size: 28, fill: "#111827" });
-    s += U(k[2], { x: x + 22, y: 218, weight: 700, size: 13, fill: k[2].startsWith("\u2212") ? "#DC2626" : "#12805C" });
+    s += U(k[2], { x: x + 22, y: 218, weight: 700, size: 13, fill: k[2].startsWith("−") ? "#DC2626" : "#12805C" });
   });
   const cw = w - 268 - 40;
   s += rect(268, 252, cw * 0.64, 300, "#fff", 20) + U("Ventes par jour", { x: 292, y: 286, weight: 700, size: 17, fill: "#111827" });
@@ -109,7 +109,7 @@ function dashboard(w, h, p) {
   for (let i = 0; i < 4; i++) s += rect(gx, gy - 40 - i * 48, gw, 1, "#E5E7EB");
   const tx = 268 + cw * 0.64 + 20, tw = cw * 0.36 - 20;
   s += rect(tx, 252, tw, 300, "#fff", 20) + U("Meilleurs produits", { x: tx + 22, y: 286, weight: 700, size: 17, fill: "#111827" });
-  [["Pagne wax 6 yards", 82], ["Sac en raphia", 64], ["Huile de karit\xE9", 51], ["Sandales cuir", 38]].forEach((r, i) => {
+  [["Pagne wax 6 yards", 82], ["Sac en raphia", 64], ["Huile de karité", 51], ["Sandales cuir", 38]].forEach((r, i) => {
     const y = 318 + i * 56;
     s += U(r[0], { x: tx + 22, y: y + 14, weight: 500, size: 14, fill: "#374151" }) + rect(tx + 22, y + 24, tw - 44, 8, "#EEF0F3", 4) + rect(tx + 22, y + 24, (tw - 44) * (r[1] / 100), 8, i === 0 ? vivid : soft, 4);
   });

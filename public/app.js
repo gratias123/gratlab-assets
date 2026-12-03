@@ -61,7 +61,7 @@
     if (btn) btn.setAttribute("aria-pressed", on);
     api(`/api/assets/${a.id}/like`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ undo: !on }) }).catch(() => {
     });
-    toast(on ? "Ajout\xE9 aux favoris" : "Retir\xE9 des favoris");
+    toast(on ? "Ajouté aux favoris" : "Retiré des favoris");
     if (state.fav && !on) refresh();
   }
   const state = { q: "", format: "", sort: "recent", fav: false, page: 1, total: boot.total || 0, hasMore: !!boot.hasMore, busy: false, seq: 0 };
@@ -75,7 +75,7 @@
       el(
         "span",
         { class: "card-img", style: `aspect-ratio:${a.width || 4}/${a.height || 5}` },
-        el("img", { src: a.thumb, alt: `${a.title} \u2014 ${a.format.toUpperCase()}`, width: a.width || 640, height: a.height || 800, loading: "lazy", decoding: "async" })
+        el("img", { src: a.thumb, alt: `${a.title} — ${a.format.toUpperCase()}`, width: a.width || 640, height: a.height || 800, loading: "lazy", decoding: "async" })
       ),
       el("span", { class: "card-meta" }, el("span", { class: "card-title", text: a.title }), el("span", { class: `fmt fmt-${a.format}`, text: a.format.toUpperCase() }))
     )
@@ -142,7 +142,7 @@
     $("dDesc").textContent = a.description;
     $("dMedia").style.setProperty("--tint", a.color || "#e4e8e2");
     $("dMedia").replaceChildren(el("img", { src: a.preview, alt: a.title, width: a.width, height: a.height }));
-    $("dMeta").replaceChildren(...[["Format", a.format.toUpperCase()], ["Dimensions", `${a.width}\xD7${a.height} px`], ["Poids", fmtSize(a.size)], ["T\xE9l\xE9chargements", a.downloads]].map(([k, v]) => el("div", {}, el("dt", { text: k }), el("dd", { text: v }))));
+    $("dMeta").replaceChildren(...[["Format", a.format.toUpperCase()], ["Dimensions", `${a.width}×${a.height} px`], ["Poids", fmtSize(a.size)], ["Téléchargements", a.downloads]].map(([k, v]) => el("div", {}, el("dt", { text: k }), el("dd", { text: v }))));
     $("dTags").replaceChildren(...a.tags.map((t) => el("span", { text: t })));
     const old = $("dExtra");
     old && old.remove();
@@ -152,30 +152,30 @@
       { id: "dExtra" },
       layers ? [el("h3", { class: "sub", text: "Calques" }), el("ul", { class: "layers" }, ...layers.split(", ").map((l) => el("li", { text: l })))] : null,
       a.color ? el("button", { class: "swatch", type: "button", title: "Copier la couleur", onclick: () => {
-        navigator.clipboard && navigator.clipboard.writeText(a.color).then(() => toast("Couleur copi\xE9e : " + a.color));
+        navigator.clipboard && navigator.clipboard.writeText(a.color).then(() => toast("Couleur copiée : " + a.color));
       } }, el("i", { style: `background:${a.color}` }), "Couleur dominante " + a.color) : null
     );
     $("dMeta").after(extra);
     const dl = $("dDownload");
     dl.href = `/api/assets/${a.id}/download`;
-    $("dDlLabel").textContent = `T\xE9l\xE9charger en ${a.format.toUpperCase()}`;
-    dl.onclick = () => setTimeout(() => toast("T\xE9l\xE9chargement lanc\xE9"), 200);
+    $("dDlLabel").textContent = `Télécharger en ${a.format.toUpperCase()}`;
+    dl.onclick = () => setTimeout(() => toast("Téléchargement lancé"), 200);
     const like = $("dLike");
     like.setAttribute("aria-pressed", favs.has(a.id));
     like.onclick = () => toggleFav(a, like);
     $("dShare").onclick = () => {
       const u = location.origin + "/a/" + slugOf(a);
       navigator.share ? navigator.share({ title: a.title, url: u }).catch(() => {
-      }) : navigator.clipboard.writeText(u).then(() => toast("Lien copi\xE9"));
+      }) : navigator.clipboard.writeText(u).then(() => toast("Lien copié"));
     };
     const del = $("dDelete"), tok = sessionStorage.getItem("adminToken");
     del.hidden = !(boot.meta.uploadEnabled && tok);
     del.onclick = async () => {
-      if (!confirm("Supprimer d\xE9finitivement \xAB " + a.title + " \xBB ?")) return;
+      if (!confirm("Supprimer définitivement « " + a.title + " » ?")) return;
       try {
         await api("/api/assets/" + a.id, { method: "DELETE", headers: { "x-admin-token": tok } });
         closeDetail();
-        toast("Supprim\xE9");
+        toast("Supprimé");
         refresh();
       } catch (e) {
         toast(e.message);
@@ -188,7 +188,7 @@
       returnUrl = location.pathname + location.search;
       history.pushState({ detail: a.id }, "", "/a/" + slugOf(a));
     }
-    document.title = `${a.title} \u2014 GratLab Assets`;
+    document.title = `${a.title} — GratLab Assets`;
     if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
   }
@@ -313,7 +313,7 @@
     const n = px.length / 4, hex = (v) => Math.round(v / n).toString(16).padStart(2, "0");
     const blob = await toBlob(c, "image/webp", 0.78);
     URL.revokeObjectURL(url);
-    if (!blob) throw new Error("Impossible de cr\xE9er la miniature");
+    if (!blob) throw new Error("Impossible de créer la miniature");
     return { w, h, color: "#" + hex(r) + hex(g) + hex(b), thumb: blob };
   }
   async function psdSize(file) {
@@ -342,22 +342,22 @@
     try {
       const ext = (file.name.split(".").pop() || "").toLowerCase().replace("jpeg", "jpg");
       const isPsd = ext === "psd";
-      if (isPsd && !hasPrev) throw new Error("Un PSD n\xE9cessite une image d\u2019aper\xE7u (PNG/JPG)");
-      say("Pr\xE9paration de l\u2019aper\xE7u\u2026");
+      if (isPsd && !hasPrev) throw new Error("Un PSD nécessite une image d’aperçu (PNG/JPG)");
+      say("Préparation de l’aperçu…");
       const info = await prepare(isPsd ? prev : file);
       if (isPsd) {
         const d = await psdSize(file);
         info.w = d.w;
         info.h = d.h;
       }
-      say("Autorisation d\u2019envoi\u2026");
+      say("Autorisation d’envoi…");
       const auth = { "content-type": "application/json", "x-admin-token": token };
       const urls = await api("/api/admin/upload-urls", { method: "POST", headers: auth, body: JSON.stringify({ format: ext }) });
       if (file.size > urls.maxMb * 1048576) throw new Error(`Fichier trop lourd (max ${urls.maxMb} Mo)`);
-      say("Envoi du fichier\u2026");
-      await putSigned(urls.file.url, file, file.type, "\xC9chec de l\u2019envoi du fichier");
-      await putSigned(urls.thumb.url, info.thumb, "image/webp", "\xC9chec de l\u2019envoi de la miniature");
-      say("Enregistrement\u2026");
+      say("Envoi du fichier…");
+      await putSigned(urls.file.url, file, file.type, "Échec de l’envoi du fichier");
+      await putSigned(urls.thumb.url, info.thumb, "image/webp", "Échec de l’envoi de la miniature");
+      say("Enregistrement…");
       await api("/api/admin/assets", {
         method: "POST",
         headers: auth,
@@ -380,7 +380,7 @@
       $("uPreviewRow").hidden = true;
       say("");
       ud.close();
-      toast("Asset publi\xE9");
+      toast("Asset publié");
       refresh();
     } catch (err) {
       say(err.message, true);
@@ -411,7 +411,7 @@
       const like = el("button", { class: "btn icon", type: "button", "aria-label": "Ajouter aux favoris", "aria-pressed": favs.has(boot.assetId) });
       like.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.5 5.3 5.3 0 0 1 21.3 12C19 16.4 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
       like.onclick = () => toggleFav({ id: boot.assetId }, like);
-      const share = el("button", { class: "btn", type: "button", onclick: () => navigator.clipboard.writeText(location.href).then(() => toast("Lien copi\xE9")) }, "Copier le lien");
+      const share = el("button", { class: "btn", type: "button", onclick: () => navigator.clipboard.writeText(location.href).then(() => toast("Lien copié")) }, "Copier le lien");
       row.append(like, share);
     }
   })();

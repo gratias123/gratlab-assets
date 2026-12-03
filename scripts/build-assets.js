@@ -7,7 +7,7 @@ const { text, rect, circle, PAL } = require("./assets/lib");
 const ROOT = path.join(__dirname, "..");
 const OUT = path.join(ROOT, "public", "demo");
 const DROP = /^(Flyer A5|Certificat de réussite|Bannière LinkedIn|Couverture Facebook|Icônes essentielles)/;
-const GROUPS = ["scenes", "posters", "mockups", "documents", "icons", "iconsingles", "digital", "social", "print", "graphics"].map((n) => (n === "iconsingles" ? require("./assets/icons").singles : require("./assets/" + n).list).filter((it) => it && (!["social", "print", "graphics"].includes(n) || !DROP.test(it[0]))));
+const GROUPS = ["scenes", "posters", "mockups", "documents", "icons", "iconsingles", "digital", "business", "social", "print", "graphics"].map((n) => (n === "iconsingles" ? require("./assets/icons").singles : require("./assets/" + n).list).filter((it) => it && (!["social", "print", "graphics"].includes(n) || !DROP.test(it[0]))));
 function ordered() {
   const items = [];
   const max = Math.max(...GROUPS.map((g) => g.length));
@@ -25,7 +25,7 @@ function copyFonts() {
 async function ogImage(thumbs) {
   const W = 1200, H = 630;
   const p = PAL.indigo;
-  const base = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${rect(0, 0, W, H, "#E4E8E2")}${rect(64, 64, 56, 56, "#E4007C", 12, 'opacity=".95"')}${rect(78, 78, 56, 56, "#00A3D9", 12, 'opacity=".95"')}${rect(92, 92, 56, 56, "#FFD200", 12, 'opacity=".95"')}${text("GratLab Assets", { x: 64, y: 330, fam: "brico", weight: 800, size: 96, fill: "#12202B" })}${text("Mockups, mod\xE8les et visuels", { x: 66, y: 400, fam: "brico", weight: 500, size: 40, fill: "#12202B" })}${text("PSD \xE0 calques, PNG et SVG \xE0 t\xE9l\xE9charger", { x: 66, y: 452, fam: "brico", weight: 500, size: 40, fill: "#12202B" })}${text("gratlab-assets.vercel.app", { x: 66, y: 560, fam: "brico", weight: 700, size: 30, fill: "#E4007C" })}</svg>`);
+  const base = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${rect(0, 0, W, H, "#E4E8E2")}${rect(64, 64, 56, 56, "#E4007C", 12, 'opacity=".95"')}${rect(78, 78, 56, 56, "#00A3D9", 12, 'opacity=".95"')}${rect(92, 92, 56, 56, "#FFD200", 12, 'opacity=".95"')}${text("GratLab Assets", { x: 64, y: 330, fam: "brico", weight: 800, size: 96, fill: "#12202B" })}${text("Mockups, modèles et visuels", { x: 66, y: 400, fam: "brico", weight: 500, size: 40, fill: "#12202B" })}${text("PSD à calques, PNG et SVG à télécharger", { x: 66, y: 452, fam: "brico", weight: 500, size: 40, fill: "#12202B" })}${text("gratlab-assets.vercel.app", { x: 66, y: 560, fam: "brico", weight: 700, size: 30, fill: "#E4007C" })}</svg>`);
   const layers = [];
   const pos = [[760, 46, 190, 250], [930, 150, 220, 300], [760, 330, 200, 250]];
   for (let i = 0; i < 3 && i < thumbs.length; i++) {
@@ -44,10 +44,10 @@ async function ogImage(thumbs) {
   const thumbsForOg = [];
   for (const [title, category, fn, args, tags, desc, fmt] of ordered()) {
     const prod = fn(args);
-    const format = fmt || (prod.layers.length > 1 && category !== "Motifs & Textures" && category !== "Arri\xE8re-plans" ? "psd" : "png");
+    const format = fmt || (prod.layers.length > 1 && category !== "Motifs & Textures" && category !== "Arrière-plans" ? "psd" : "png");
     const name = slug(title);
     const r = await renderProduct(prod, format, name, OUT);
-    const layerNote = format === "psd" ? ` Fichier PSD \xE0 ${r.layers.length} calque${r.layers.length > 1 ? "s" : ""} : ${r.layers.join(", ")}.` : "";
+    const layerNote = format === "psd" ? ` Fichier PSD à ${r.layers.length} calque${r.layers.length > 1 ? "s" : ""} : ${r.layers.join(", ")}.` : "";
     manifest.push({
       title,
       category,
@@ -59,14 +59,14 @@ async function ogImage(thumbs) {
       color: r.color,
       file_path: r.file,
       thumb_path: r.thumb,
-      description: `${desc}${layerNote} ${r.w}\xD7${r.h} px. Libre d\u2019usage pour vos projets personnels et commerciaux.`
+      description: `${desc}${layerNote} ${r.w}×${r.h} px. Libre d’usage pour vos projets personnels et commerciaux.`
     });
     if (thumbsForOg.length < 3 && category === "Mockups") thumbsForOg.push(fs.readFileSync(path.join(OUT, "thumbs", `${name}.webp`)));
     console.log(`  ${format.toUpperCase().padEnd(3)} ${title}`);
   }
   await ogImage(thumbsForOg);
   fs.writeFileSync(path.join(__dirname, "demo-manifest.json"), JSON.stringify(manifest, null, 1));
-  console.log(`${manifest.length} produits g\xE9n\xE9r\xE9s dans public/demo`);
+  console.log(`${manifest.length} produits générés dans public/demo`);
 })().catch((e) => {
   console.error(e);
   process.exit(1);
