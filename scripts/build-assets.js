@@ -14,7 +14,7 @@ const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'public', 'demo');
 
 const DROP = /^(Flyer A5|Certificat de réussite|Bannière LinkedIn|Couverture Facebook|Icônes essentielles)/;
-const GROUPS = ['scenes', 'posters', 'mockups', 'documents', 'icons', 'iconsingles', 'social', 'print', 'graphics'].map(n => (n === 'iconsingles' ? require('./assets/icons').singles : require('./assets/' + n).list).filter(it => it && (!['social', 'print', 'graphics'].includes(n) || !DROP.test(it[0]))));
+const GROUPS = ['scenes', 'posters', 'mockups', 'documents', 'icons', 'iconsingles', 'digital', 'social', 'print', 'graphics'].map(n => (n === 'iconsingles' ? require('./assets/icons').singles : require('./assets/' + n).list).filter(it => it && (!['social', 'print', 'graphics'].includes(n) || !DROP.test(it[0]))));
 
 // Ordre d'affichage : on alterne les familles pour que l'accueil soit varié
 function ordered() {
