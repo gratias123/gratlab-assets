@@ -7,7 +7,7 @@ const { text, rect, circle, PAL } = require("./assets/lib");
 const ROOT = path.join(__dirname, "..");
 const OUT = path.join(ROOT, "public", "demo");
 const DROP = /^(Flyer A5|Certificat de réussite|Bannière LinkedIn|Couverture Facebook|Icônes essentielles)/;
-const GROUPS = ["scenes", "posters", "mockups", "documents", "icons", "iconsingles", "digital", "business", "social", "print", "graphics"].map((n) => (n === "iconsingles" ? require("./assets/icons").singles : require("./assets/" + n).list).filter((it) => it && (!["social", "print", "graphics"].includes(n) || !DROP.test(it[0]))));
+const GROUPS = ["scenes", "posters", "mockups", "documents", "icons", "iconsingles", "digital", "business", "identity", "social", "print", "graphics"].map((n) => (n === "iconsingles" ? require("./assets/icons").singles : require("./assets/" + n).list).filter((it) => it && (!["social", "print", "graphics"].includes(n) || !DROP.test(it[0]))));
 function ordered() {
   const items = [];
   const max = Math.max(...GROUPS.map((g) => g.length));

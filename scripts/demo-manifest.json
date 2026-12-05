@@ -4049,6 +4049,25 @@
   "description": "Dégradé chaud vertical 9:19 pour fond d’écran, story ou écran d’accueil d’application. 1080×1920 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
+  "title": "Fond Formes douces — Sunset",
+  "category": "Arrière-plans",
+  "tags": [
+   "fond",
+   "arrière-plan",
+   "paysage",
+   "formes",
+   "doux"
+  ],
+  "format": "png",
+  "width": 1920,
+  "height": 1080,
+  "size": 117323,
+  "color": "#f8c858",
+  "file_path": "/demo/files/fond-formes-douces-sunset.png",
+  "thumb_path": "/demo/thumbs/fond-formes-douces-sunset.webp",
+  "description": "Fond 1920×1080 à grandes formes rondes superposées, pour fonds de site et de présentation. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
   "title": "Annonce Recrutement — Forêt",
   "category": "Print & papeterie",
   "tags": [
@@ -4199,6 +4218,25 @@
   "file_path": "/demo/files/degrade-maille-ocean.png",
   "thumb_path": "/demo/thumbs/degrade-maille-ocean.webp",
   "description": "Dégradé maillé bleu profond, en 16:9, prêt pour un arrière-plan d’écran ou de site. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Fond Grille — Rose",
+  "category": "Arrière-plans",
+  "tags": [
+   "fond",
+   "arrière-plan",
+   "paysage",
+   "grille",
+   "rétro"
+  ],
+  "format": "png",
+  "width": 1920,
+  "height": 1080,
+  "size": 56189,
+  "color": "#280828",
+  "file_path": "/demo/files/fond-grille-rose.png",
+  "thumb_path": "/demo/thumbs/fond-grille-rose.webp",
+  "description": "Fond 1920×1080 à soleil et grille en perspective, pour univers numériques et musique. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Annonce Recrutement — Océan",
@@ -4370,6 +4408,25 @@
   "file_path": "/demo/files/annonce-d-evenement-sunset.psd",
   "thumb_path": "/demo/thumbs/annonce-d-evenement-sunset.webp",
   "description": "Visuel carré d’invitation aux couleurs chaudes, avec grande date et lieu. Fichier PSD à 4 calques : Fond, Bloc couleur, Date, Titre (modifiable). 1080×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Fond Montagnes — Indigo",
+  "category": "Arrière-plans",
+  "tags": [
+   "fond",
+   "arrière-plan",
+   "paysage",
+   "montagnes",
+   "nuit"
+  ],
+  "format": "png",
+  "width": 1920,
+  "height": 1080,
+  "size": 83698,
+  "color": "#4858e8",
+  "file_path": "/demo/files/fond-montagnes-indigo.png",
+  "thumb_path": "/demo/thumbs/fond-montagnes-indigo.webp",
+  "description": "Fond 1920×1080 en montagnes sous un ciel étoilé, pour présentations et pages d’accueil. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Annonce Promotion — Indigo",
@@ -4561,6 +4618,25 @@
   "file_path": "/demo/files/miniature-youtube-rose.psd",
   "thumb_path": "/demo/thumbs/miniature-youtube-rose.webp",
   "description": "Miniature 1280×720 rose avec emplacement portrait, titre lisible même en petit format. Fichier PSD à 4 calques : Fond, Portrait (à remplacer), Titre (modifiable), Bandeau. 1280×720 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Fond Collines — Forêt",
+  "category": "Arrière-plans",
+  "tags": [
+   "fond",
+   "arrière-plan",
+   "paysage",
+   "collines",
+   "campagne"
+  ],
+  "format": "png",
+  "width": 1920,
+  "height": 1080,
+  "size": 66086,
+  "color": "#082828",
+  "file_path": "/demo/files/fond-collines-foret.png",
+  "thumb_path": "/demo/thumbs/fond-collines-foret.webp",
+  "description": "Fond 1920×1080 en collines vertes et soleil, pour agriculture et nature. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Annonce Promotion — Sunset",
@@ -4755,6 +4831,25 @@
   "description": "Story verticale 9:16 bleue pour annoncer une offre, avec bouton d’action. Fichier PSD à 4 calques : Fond, Cercles, Offre (modifiable), Bouton. 1080×1920 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
+  "title": "Fond Vagues — Océan",
+  "category": "Arrière-plans",
+  "tags": [
+   "fond",
+   "arrière-plan",
+   "paysage",
+   "vagues",
+   "mer"
+  ],
+  "format": "png",
+  "width": 1920,
+  "height": 1080,
+  "size": 65831,
+  "color": "#083848",
+  "file_path": "/demo/files/fond-vagues-ocean.png",
+  "thumb_path": "/demo/thumbs/fond-vagues-ocean.webp",
+  "description": "Fond 1920×1080 en vagues superposées, pour sites de voyage, mer et bien-être. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
   "title": "Carte de visite Rayures — Encre",
   "category": "Print & papeterie",
   "tags": [
@@ -4944,6 +5039,25 @@
   "file_path": "/demo/files/couverture-de-carrousel-foret.psd",
   "thumb_path": "/demo/thumbs/couverture-de-carrousel-foret.webp",
   "description": "Première slide de carrousel en vert, chiffre géant et appel à glisser, pour vos listes de conseils. Fichier PSD à 5 calques : Fond, Grille, Chiffre, Titre (modifiable), Bouton. 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Fond Dunes — Sable",
+  "category": "Arrière-plans",
+  "tags": [
+   "fond",
+   "arrière-plan",
+   "paysage",
+   "dunes",
+   "désert"
+  ],
+  "format": "png",
+  "width": 1920,
+  "height": 1080,
+  "size": 74844,
+  "color": "#f8d8a8",
+  "file_path": "/demo/files/fond-dunes-sable.png",
+  "thumb_path": "/demo/thumbs/fond-dunes-sable.webp",
+  "description": "Fond 1920×1080 en dunes superposées et grand soleil. Quatre calques à déplacer ou recolorer. 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Carte de visite Rayures — Lilas",
@@ -5155,6 +5269,25 @@
   "description": "Post 4:5 typographique aux tons sable, pour citations, conseils et messages de marque. Fichier PSD à 5 calques : Fond, Formes, Guillemet, Citation (modifiable), Signature. 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
+  "title": "Logo Écusson — Lilas",
+  "category": "Logos & Branding",
+  "tags": [
+   "logo",
+   "modèle de logo",
+   "identité",
+   "écusson",
+   "club"
+  ],
+  "format": "psd",
+  "width": 1200,
+  "height": 1200,
+  "size": 366821,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/logo-ecusson-lilas.psd",
+  "thumb_path": "/demo/thumbs/logo-ecusson-lilas.webp",
+  "description": "Logo en écusson avec étoile, pour clubs, écoles et associations. Texte et symbole sur des calques séparés. Fichier PSD à 4 calques : Fond, Symbole, Nom (modifiable), Slogan (modifiable). 1200×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
   "title": "Carte de visite Split — Sunset",
   "category": "Print & papeterie",
   "tags": [
@@ -5362,6 +5495,25 @@
   "file_path": "/demo/files/annonce-d-evenement-portes-ouvertes.psd",
   "thumb_path": "/demo/thumbs/annonce-d-evenement-portes-ouvertes.webp",
   "description": "Visuel carré d’invitation avec grande date et lieu. Fichier PSD à 4 calques : Fond, Bloc couleur, Date, Titre (modifiable). 1080×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Logo Atelier — Encre",
+  "category": "Logos & Branding",
+  "tags": [
+   "logo",
+   "modèle de logo",
+   "identité",
+   "monogramme",
+   "atelier"
+  ],
+  "format": "psd",
+  "width": 1200,
+  "height": 1200,
+  "size": 377152,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/logo-atelier-encre.psd",
+  "thumb_path": "/demo/thumbs/logo-atelier-encre.webp",
+  "description": "Logo en monogramme dans un anneau, pour ateliers, studios et consultants. Texte et symbole sur des calques séparés. Fichier PSD à 4 calques : Fond, Symbole, Nom (modifiable), Slogan (modifiable). 1200×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Carte de visite Split — Océan",
@@ -5573,6 +5725,25 @@
   "description": "Miniature 1280×720 avec emplacement portrait et gros titre lisible en petit format. Fichier PSD à 4 calques : Fond, Portrait (à remplacer), Titre (modifiable), Bandeau. 1280×720 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
+  "title": "Logo Café — Sable",
+  "category": "Logos & Branding",
+  "tags": [
+   "logo",
+   "modèle de logo",
+   "identité",
+   "café",
+   "restaurant"
+  ],
+  "format": "psd",
+  "width": 1200,
+  "height": 1200,
+  "size": 339250,
+  "color": "#f8f8e8",
+  "file_path": "/demo/files/logo-cafe-sable.psd",
+  "thumb_path": "/demo/thumbs/logo-cafe-sable.webp",
+  "description": "Logo de tasse fumante, pour cafés, pâtisseries et restaurants. Texte et symbole sur des calques séparés. Fichier PSD à 4 calques : Fond, Symbole, Nom (modifiable), Slogan (modifiable). 1200×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
   "title": "Carte de visite Bold — Forêt",
   "category": "Print & papeterie",
   "tags": [
@@ -5780,6 +5951,25 @@
   "file_path": "/demo/files/story-promotion-flash.psd",
   "thumb_path": "/demo/thumbs/story-promotion-flash.webp",
   "description": "Story verticale 9:16 pour annoncer une remise, avec bouton d’action. Fichier PSD à 4 calques : Fond, Cercles, Offre (modifiable), Bouton. 1080×1920 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Logo Maison — Océan",
+  "category": "Logos & Branding",
+  "tags": [
+   "logo",
+   "modèle de logo",
+   "identité",
+   "bâtiment",
+   "immobilier"
+  ],
+  "format": "psd",
+  "width": 1200,
+  "height": 1200,
+  "size": 326915,
+  "color": "#e8f8f8",
+  "file_path": "/demo/files/logo-maison-ocean.psd",
+  "thumb_path": "/demo/thumbs/logo-maison-ocean.webp",
+  "description": "Logo de maison, pour construction, immobilier et artisans du bâtiment. Texte et symbole sur des calques séparés. Fichier PSD à 4 calques : Fond, Symbole, Nom (modifiable), Slogan (modifiable). 1200×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Carte de visite Bold — Rose",
@@ -5991,6 +6181,25 @@
   "description": "Première slide d’un carrousel « liste de conseils », chiffre géant et appel à glisser. Fichier PSD à 5 calques : Fond, Grille, Chiffre, Titre (modifiable), Bouton. 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
+  "title": "Logo Feuille — Forêt",
+  "category": "Logos & Branding",
+  "tags": [
+   "logo",
+   "modèle de logo",
+   "identité",
+   "nature",
+   "bien-être"
+  ],
+  "format": "psd",
+  "width": 1200,
+  "height": 1200,
+  "size": 323329,
+  "color": "#f8f8e8",
+  "file_path": "/demo/files/logo-feuille-foret.psd",
+  "thumb_path": "/demo/thumbs/logo-feuille-foret.webp",
+  "description": "Logo de feuille, pour produits naturels, agriculture et bien-être. Texte et symbole sur des calques séparés. Fichier PSD à 4 calques : Fond, Symbole, Nom (modifiable), Slogan (modifiable). 1200×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
   "title": "Carte de visite Minimal — Sable",
   "category": "Print & papeterie",
   "tags": [
@@ -6198,6 +6407,25 @@
   "file_path": "/demo/files/post-instagram-citation.psd",
   "thumb_path": "/demo/thumbs/post-instagram-citation.webp",
   "description": "Post carré 4:5 typographique, avec citation et signature modifiables. Fichier PSD à 5 calques : Fond, Formes, Guillemet, Citation (modifiable), Signature. 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Logo Soleil — Sunset",
+  "category": "Logos & Branding",
+  "tags": [
+   "logo",
+   "modèle de logo",
+   "identité",
+   "soleil",
+   "tourisme"
+  ],
+  "format": "psd",
+  "width": 1200,
+  "height": 1200,
+  "size": 338870,
+  "color": "#f8f8e8",
+  "file_path": "/demo/files/logo-soleil-sunset.psd",
+  "thumb_path": "/demo/thumbs/logo-soleil-sunset.webp",
+  "description": "Logo de soleil levant, pour voyages, énergie solaire et restauration. Texte et symbole sur des calques séparés. Fichier PSD à 4 calques : Fond, Symbole, Nom (modifiable), Slogan (modifiable). 1200×1200 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Carte de visite Minimal — Indigo",
