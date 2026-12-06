@@ -26,7 +26,7 @@ function text(str, { x = 0, y = 0, fam = "brico", weight = 700, size = 40, fill 
   const w = f.getAdvanceWidth(str, size, { letterSpacing: ls / size });
   const x0 = anchor === "middle" ? x - w / 2 : anchor === "end" ? x - w : x;
   const d = f.getPath(str, x0, y, size, { letterSpacing: ls / size }).toPathData(1);
-  return `<path d="${d}" fill="${fill}"${opacity !== 1 ? ` opacity="${opacity}"` : ""}/>`;
+  return `<path data-t="${String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}" d="${d}" fill="${fill}"${opacity !== 1 ? ` opacity="${opacity}"` : ""}/>`;
 }
 function paragraph(str, { x = 0, y = 0, maxW = 400, lh = 1.3, ...o } = {}) {
   const size = o.size || 40;
