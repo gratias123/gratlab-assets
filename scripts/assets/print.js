@@ -39,7 +39,7 @@ function resume({ pal }) {
   [["Développeur front-end", "Kora Pay · 2023 – aujourd’hui", "Refonte de l’application web : temps de chargement divisé par 3, 40 000 utilisateurs actifs."], ["Développeur web", "Studio Wassa · 2021 – 2023", "Sites vitrines et boutiques en ligne pour 25 clients, de la maquette à la mise en ligne."], ["Stagiaire développeur", "Agence Mawu · 2020", "Intégration de maquettes, correction de bugs, premiers tests automatisés."]].forEach((e, i) => {
     const y = 640 + i * 190;
     const d = paragraph(e[2], { x: 60, y: y + 78, maxW: 760, fam: "sans", size: 23, fill: "#4B5563", lh: 1.4 });
-    exp += circle(66, y - 10, 9, p[1]) + T(e[0], { x: 90, y, weight: 800, size: 30, fill: p[0] }) + T(e[1], { x: 90, y: y + 38, weight: 500, size: 23, fill: p[1] }) + d.svg.replace(/x="60"/g, "");
+    exp += circle(66, y - 10, 9, p[1]) + T(e[0], { x: 90, y, weight: 800, size: 30, fill: p[0] }) + T(e[1], { x: 90, y: y + 38, weight: 500, size: 23, fill: p[1] }) + d.svg;
   });
   const exp2 = exp;
   let sk = "";

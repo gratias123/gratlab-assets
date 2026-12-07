@@ -48,6 +48,8 @@ async function ogImage(thumbs) {
     const name = slug(title);
     const r = await renderProduct(prod, format, name, OUT);
     const layerNote = format === "psd" ? ` Fichier PSD à ${r.layers.length} calque${r.layers.length > 1 ? "s" : ""} : ${r.layers.join(", ")}.` : "";
+    const FN = { brico: "Bricolage Grotesque", serif: "DM Serif Display", bebas: "Bebas Neue", sans: "DM Sans", grot: "Space Grotesk", syne: "Syne" };
+    const fontNote = format === "psd" && r.fonts && r.fonts.length ? ` Textes modifiables avec l’outil texte : installez les polices gratuites ${r.fonts.map((k) => FN[k] || k).join(", ")} (Google Fonts).` : "";
     manifest.push({
       title,
       category,
@@ -59,7 +61,7 @@ async function ogImage(thumbs) {
       color: r.color,
       file_path: r.file,
       thumb_path: r.thumb,
-      description: `${desc}${layerNote} ${r.w}×${r.h} px. Libre d’usage pour vos projets personnels et commerciaux.`
+      description: `${desc}${layerNote}${fontNote} ${r.w}×${r.h} px. Libre d’usage pour vos projets personnels et commerciaux.`
     });
     if (thumbsForOg.length < 3 && category === "Mockups") thumbsForOg.push(fs.readFileSync(path.join(OUT, "thumbs", `${name}.webp`)));
     console.log(`  ${format.toUpperCase().padEnd(3)} ${title}`);
