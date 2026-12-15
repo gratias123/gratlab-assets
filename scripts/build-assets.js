@@ -6,13 +6,19 @@ const { renderProduct, slug } = require("./assets/render");
 const { text, rect, circle, PAL } = require("./assets/lib");
 const ROOT = path.join(__dirname, "..");
 const OUT = path.join(ROOT, "public", "demo");
-const DROP = /^(Flyer A5|Certificat de réussite|Bannière LinkedIn|Couverture Facebook|Icônes essentielles)/;
-const GROUPS = ["scenes", "posters", "mockups", "documents", "icons", "iconsingles", "digital", "business", "identity", "pro", "social", "print", "graphics"].map((n) => (n === "iconsingles" ? require("./assets/icons").singles : require("./assets/" + n).list).filter((it) => it && (!["social", "print", "graphics"].includes(n) || !DROP.test(it[0]))));
+const GROUPS = [
+  require("./assets/icons").singles,
+  require("./assets/mockups").list,
+  require("./assets/studio3").list,
+  require("./assets/studio2").list,
+  require("./assets/studio").list
+].map((g) => g.filter(Boolean));
 function ordered() {
-  const items = [];
-  const max = Math.max(...GROUPS.map((g) => g.length));
-  for (let i = 0; i < max; i++) for (const g of GROUPS) if (g[i]) items.push(g[i]);
-  return items.reverse();
+  const [singles, mockups, ...studios] = GROUPS;
+  const show = [];
+  const max = Math.max(...studios.map((g) => g.length));
+  for (let i = 0; i < max; i++) for (const g of [studios[2], studios[1], studios[0]]) if (g[i]) show.push(g[i]);
+  return [...singles, ...mockups, ...show.reverse()];
 }
 function copyFonts() {
   const src = path.join(ROOT, "node_modules", "@fontsource-variable", "bricolage-grotesque", "files");
