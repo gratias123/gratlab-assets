@@ -3417,7 +3417,7 @@
   "color": "#f8f8f8",
   "file_path": "/demo/files/facture-foret.psd",
   "thumb_path": "/demo/thumbs/facture-foret.webp",
-  "description": "Facture A4 aux tons forêt, prête pour un freelance ou une agence. Fichier PSD à 10 calques : Fond, Bandeau, En-tête (modifiable), Émetteur et client (modifiable), En-tête du tableau, Lignes (modifiable), Total, Paiement (modifiable), Notes (modifiable), Pied de page (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Sans, Syne, Bricolage Grotesque (Google Fonts). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "description": "Facture A4 aux tons forêt, prête pour un freelance ou une agence. Fichier PSD à 10 calques : Fond, Bandeau, En-tête (modifiable), Émetteur et client (modifiable), En-tête du tableau, Lignes (modifiable), Total, Paiement (modifiable), Notes (modifiable), Pied de page (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites Syne, DM Sans, Bricolage Grotesque (Google Fonts). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Facture — Nuit",
@@ -3435,7 +3435,7 @@
   "color": "#f8f8f8",
   "file_path": "/demo/files/facture-nuit.psd",
   "thumb_path": "/demo/thumbs/facture-nuit.webp",
-  "description": "Facture A4 : bandeau, émetteur et client, tableau de prestations, total et modalités de paiement. Fichier PSD à 10 calques : Fond, Bandeau, En-tête (modifiable), Émetteur et client (modifiable), En-tête du tableau, Lignes (modifiable), Total, Paiement (modifiable), Notes (modifiable), Pied de page (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Sans, Syne, Bricolage Grotesque (Google Fonts). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "description": "Facture A4 : bandeau, émetteur et client, tableau de prestations, total et modalités de paiement. Fichier PSD à 10 calques : Fond, Bandeau, En-tête (modifiable), Émetteur et client (modifiable), En-tête du tableau, Lignes (modifiable), Total, Paiement (modifiable), Notes (modifiable), Pied de page (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites Syne, DM Sans, Bricolage Grotesque (Google Fonts). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "CV — Forêt",
@@ -3453,7 +3453,7 @@
   "color": "#f8f8f8",
   "file_path": "/demo/files/cv-foret.psd",
   "thumb_path": "/demo/thumbs/cv-foret.webp",
-  "description": "CV A4 de développeur, colonne verte, compétences chiffrées et expériences. Fichier PSD à 10 calques : Fond, Colonne latérale, Portrait (à remplacer), Contact (modifiable), Compétences (modifiable), Langues (modifiable), Nom et titre (modifiable), Profil (modifiable), Expériences (modifiable), Formation (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites Bricolage Grotesque, Syne, DM Sans (Google Fonts). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "description": "CV A4 de développeur, colonne verte, compétences chiffrées et expériences. Fichier PSD à 10 calques : Fond, Colonne latérale, Portrait (à remplacer), Contact (modifiable), Compétences (modifiable), Langues (modifiable), Nom et titre (modifiable), Profil (modifiable), Expériences (modifiable), Formation (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites Bricolage Grotesque, DM Sans, Syne (Google Fonts). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Annonce Recrutement — Forêt",
@@ -3471,7 +3471,7 @@
   "color": "#184838",
   "file_path": "/demo/files/annonce-recrutement-foret.psd",
   "thumb_path": "/demo/thumbs/annonce-recrutement-foret.webp",
-  "description": "Annonce d’offre d’emploi aux tons forêt, avec avantages et bouton de candidature. Fichier PSD à 7 calques : Fond, Formes, Marque, Accroche (modifiable), Contrat (modifiable), Avantages (modifiable), Bouton (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Sans, DM Serif Display, Syne (Google Fonts). 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "description": "Annonce d’offre d’emploi aux tons forêt, avec avantages et bouton de candidature. Fichier PSD à 7 calques : Fond, Formes, Marque, Accroche (modifiable), Contrat (modifiable), Avantages (modifiable), Bouton (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Sans, Syne, DM Serif Display (Google Fonts). 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "CV — Nuit",
@@ -3539,11 +3539,11 @@
   "format": "psd",
   "width": 1240,
   "height": 1754,
-  "size": 12240397,
+  "size": 12240382,
   "color": "#184838",
   "file_path": "/demo/files/menu-de-restaurant-foret.psd",
   "thumb_path": "/demo/thumbs/menu-de-restaurant-foret.webp",
-  "description": "Menu de restaurant aux tons forêt, avec quatre rubriques et prix. Fichier PSD à 7 calques : Fond, Cadre, Décor, Enseigne (modifiable), Colonne gauche (modifiable), Colonne droite (modifiable), Pied de page (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Serif Display, DM Sans, Bricolage Grotesque (Google Fonts). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "description": "Menu de restaurant aux tons forêt, avec quatre rubriques et prix. Fichier PSD à 7 calques : Fond, Cadre, Décor, Enseigne (modifiable), Colonne gauche (modifiable), Colonne droite (modifiable), Pied de page (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Sans, DM Serif Display, Bricolage Grotesque (Google Fonts). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Post Chiffres clés — Forêt",
@@ -3562,6 +3562,24 @@
   "file_path": "/demo/files/post-chiffres-cles-foret.psd",
   "thumb_path": "/demo/thumbs/post-chiffres-cles-foret.webp",
   "description": "Post 1080×1350 de chiffres clés : trois indicateurs avec barres de progression. Fichier PSD à 5 calques : Fond, Marque, Titre (modifiable), Chiffres (modifiable), Source. Textes modifiables avec l’outil texte : installez les polices gratuites DM Sans, Syne, Bricolage Grotesque (Google Fonts). 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Papier à en-tête — Nuit",
+  "category": "Print & papeterie",
+  "tags": [
+   "papier à en-tête",
+   "lettre",
+   "courrier",
+   "entreprise"
+  ],
+  "format": "psd",
+  "width": 1240,
+  "height": 1754,
+  "size": 1116113,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/papier-a-en-tete-nuit.psd",
+  "thumb_path": "/demo/thumbs/papier-a-en-tete-nuit.webp",
+  "description": "Papier à en-tête A4 sobre avec bande nuit et pied de page, prêt à imprimer. Fichier PSD à 8 calques : Fond, Bande latérale, Logo, Coordonnées (modifiable), Destinataire (modifiable), Objet (modifiable), Lettre (modifiable), Pied de page. Textes modifiables avec l’outil texte : installez les polices gratuites Bricolage Grotesque, DM Sans, DM Serif Display (Google Fonts). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Planche de marque — Forêt",
@@ -3593,11 +3611,11 @@
   "format": "psd",
   "width": 1240,
   "height": 1754,
-  "size": 11887270,
+  "size": 11887200,
   "color": "#e8e8e8",
   "file_path": "/demo/files/menu-de-restaurant-papier.psd",
   "thumb_path": "/demo/thumbs/menu-de-restaurant-papier.webp",
-  "description": "Menu A4 sur deux colonnes : entrées, plats, desserts et boissons, avec prix et descriptions. Fichier PSD à 7 calques : Fond, Cadre, Décor, Enseigne (modifiable), Colonne gauche (modifiable), Colonne droite (modifiable), Pied de page (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Sans, DM Serif Display, Bricolage Grotesque (Google Fonts). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "description": "Menu A4 sur deux colonnes : entrées, plats, desserts et boissons, avec prix et descriptions. Fichier PSD à 7 calques : Fond, Cadre, Décor, Enseigne (modifiable), Colonne gauche (modifiable), Colonne droite (modifiable), Pied de page (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Serif Display, DM Sans, Bricolage Grotesque (Google Fonts). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Story Événement — Nuit",
@@ -3618,6 +3636,24 @@
   "description": "Story d’événement aux tons nuit et or, avec programme et bouton. Fichier PSD à 7 calques : Fond, Demi-teinte, Date, Titre (modifiable), Programme (modifiable), Lieu (modifiable), Bouton. Textes modifiables avec l’outil texte : installez les polices gratuites Bebas Neue, Syne, DM Sans (Google Fonts). 1080×1920 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
+  "title": "Papier à en-tête — Papier",
+  "category": "Print & papeterie",
+  "tags": [
+   "papier à en-tête",
+   "lettre",
+   "courrier",
+   "papeterie"
+  ],
+  "format": "psd",
+  "width": 1240,
+  "height": 1754,
+  "size": 1116000,
+  "color": "#f8f8f8",
+  "file_path": "/demo/files/papier-a-en-tete-papier.psd",
+  "thumb_path": "/demo/thumbs/papier-a-en-tete-papier.webp",
+  "description": "Papier à en-tête A4 : logo, coordonnées, destinataire, lettre type et signature. Fichier PSD à 8 calques : Fond, Bande latérale, Logo, Coordonnées (modifiable), Destinataire (modifiable), Objet (modifiable), Lettre (modifiable), Pied de page. Textes modifiables avec l’outil texte : installez les polices gratuites Bricolage Grotesque, DM Sans, DM Serif Display (Google Fonts). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
   "title": "Planche de marque — Nuit et or",
   "category": "Logos & Branding",
   "tags": [
@@ -3633,7 +3669,7 @@
   "color": "#081828",
   "file_path": "/demo/files/planche-de-marque-nuit-et-or.psd",
   "thumb_path": "/demo/thumbs/planche-de-marque-nuit-et-or.webp",
-  "description": "Planche de marque 1920×1080 : logo, palette, typographies et applications (carte, sac, réseaux sociaux). Fichier PSD à 8 calques : Fond, Logo principal, Palette, Typographies, Application carte, Application sac, Application réseaux, Titre de la planche (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites Bricolage Grotesque, DM Sans, Syne (Google Fonts). 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "description": "Planche de marque 1920×1080 : logo, palette, typographies et applications (carte, sac, réseaux sociaux). Fichier PSD à 8 calques : Fond, Logo principal, Palette, Typographies, Application carte, Application sac, Application réseaux, Titre de la planche (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Sans, Bricolage Grotesque, Syne (Google Fonts). 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Cartes de visite — Papier",
@@ -3672,6 +3708,24 @@
   "description": "Story 1080×1920 pour un événement : date géante, titre, programme et bouton de réservation. Fichier PSD à 7 calques : Fond, Demi-teinte, Date, Titre (modifiable), Programme (modifiable), Lieu (modifiable), Bouton. Textes modifiables avec l’outil texte : installez les polices gratuites Bebas Neue, Syne, DM Sans (Google Fonts). 1080×1920 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
+  "title": "Couverture de présentation — Forêt",
+  "category": "Digital & web",
+  "tags": [
+   "présentation",
+   "diapositive",
+   "rapport",
+   "bilan"
+  ],
+  "format": "psd",
+  "width": 1920,
+  "height": 1080,
+  "size": 1270852,
+  "color": "#184838",
+  "file_path": "/demo/files/couverture-de-presentation-foret.psd",
+  "thumb_path": "/demo/thumbs/couverture-de-presentation-foret.webp",
+  "description": "Diapositive de couverture 16:9 aux tons forêt, pour un bilan ou un rapport. Fichier PSD à 6 calques : Fond, Composition, Marque, Titre (modifiable), Sous-titre (modifiable), Pied de page (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Sans, Syne (Google Fonts). 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
   "title": "Couverture Facebook — Cobalt",
   "category": "Digital & web",
   "tags": [
@@ -3705,7 +3759,7 @@
   "color": "#c8c8d8",
   "file_path": "/demo/files/cartes-de-visite-nuit.psd",
   "thumb_path": "/demo/thumbs/cartes-de-visite-nuit.webp",
-  "description": "Carte de visite recto et verso présentée sur table, avec ombres et calques séparés. Fichier PSD à 7 calques : Fond de table, Carte verso, Verso décor, Verso coordonnées (modifiable), Carte recto, Recto décor, Recto marque (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites Bricolage Grotesque, DM Sans (Google Fonts). 1620×1260 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "description": "Carte de visite recto et verso présentée sur table, avec ombres et calques séparés. Fichier PSD à 7 calques : Fond de table, Carte verso, Verso décor, Verso coordonnées (modifiable), Carte recto, Recto décor, Recto marque (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Sans, Bricolage Grotesque (Google Fonts). 1620×1260 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Post Citation — Nuit",
@@ -3724,6 +3778,24 @@
   "file_path": "/demo/files/post-citation-nuit.psd",
   "thumb_path": "/demo/thumbs/post-citation-nuit.webp",
   "description": "Post carré sombre pour une citation, avec cadre fin et signature. Fichier PSD à 7 calques : Fond, Cadre, Guillemets, Citation (modifiable), Signature, Auteur (modifiable), Repère. Textes modifiables avec l’outil texte : installez les polices gratuites DM Serif Display, Bricolage Grotesque, DM Sans (Google Fonts). 1080×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Couverture de présentation — Nuit",
+  "category": "Digital & web",
+  "tags": [
+   "présentation",
+   "diapositive",
+   "pitch",
+   "proposition"
+  ],
+  "format": "psd",
+  "width": 1920,
+  "height": 1080,
+  "size": 1303512,
+  "color": "#181838",
+  "file_path": "/demo/files/couverture-de-presentation-nuit.psd",
+  "thumb_path": "/demo/thumbs/couverture-de-presentation-nuit.webp",
+  "description": "Diapositive de couverture 16:9 : titre fort, composition circulaire, auteur et date. Fichier PSD à 6 calques : Fond, Composition, Marque, Titre (modifiable), Sous-titre (modifiable), Pied de page (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Sans, Syne (Google Fonts). 1920×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Couverture Facebook — Prune",
@@ -3780,6 +3852,24 @@
   "description": "Post carré éditorial : grand guillemet, citation en serif, signature et auteur. Fichier PSD à 7 calques : Fond, Cadre, Guillemets, Citation (modifiable), Signature, Auteur (modifiable), Repère. Textes modifiables avec l’outil texte : installez les polices gratuites DM Serif Display, Bricolage Grotesque, DM Sans (Google Fonts). 1080×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
+  "title": "Post Témoignage — Papier",
+  "category": "Réseaux sociaux",
+  "tags": [
+   "témoignage",
+   "avis client",
+   "instagram",
+   "confiance"
+  ],
+  "format": "psd",
+  "width": 1080,
+  "height": 1080,
+  "size": 642507,
+  "color": "#f8e8e8",
+  "file_path": "/demo/files/post-temoignage-papier.psd",
+  "thumb_path": "/demo/thumbs/post-temoignage-papier.webp",
+  "description": "Post carré clair pour afficher un avis client, avec étoiles et signature. Fichier PSD à 6 calques : Fond, Formes, Guillemets, Étoiles, Témoignage (modifiable), Auteur (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Serif Display, Bricolage Grotesque, DM Sans (Google Fonts). 1080×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
   "title": "Bannière LinkedIn — Forêt",
   "category": "Digital & web",
   "tags": [
@@ -3831,7 +3921,25 @@
   "color": "#184838",
   "file_path": "/demo/files/post-promo-produit-foret.psd",
   "thumb_path": "/demo/thumbs/post-promo-produit-foret.webp",
-  "description": "Post de lancement produit aux tons forêt, avec flacon, prix et bouton. Fichier PSD à 8 calques : Fond, Soleil, Éclats, Produit, Accroche (modifiable), Prix, Bouton (modifiable), Contact (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Serif Display, DM Sans, Bricolage Grotesque (Google Fonts). 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "description": "Post de lancement produit aux tons forêt, avec flacon, prix et bouton. Fichier PSD à 8 calques : Fond, Soleil, Éclats, Produit, Accroche (modifiable), Prix, Bouton (modifiable), Contact (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Sans, DM Serif Display, Bricolage Grotesque (Google Fonts). 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Post Témoignage — Cobalt",
+  "category": "Réseaux sociaux",
+  "tags": [
+   "témoignage",
+   "avis client",
+   "preuve sociale",
+   "linkedin"
+  ],
+  "format": "psd",
+  "width": 1080,
+  "height": 1080,
+  "size": 647463,
+  "color": "#2848f8",
+  "file_path": "/demo/files/post-temoignage-cobalt.psd",
+  "thumb_path": "/demo/thumbs/post-temoignage-cobalt.webp",
+  "description": "Post carré d’avis client : cinq étoiles, citation, auteur et fonction. Fichier PSD à 6 calques : Fond, Formes, Guillemets, Étoiles, Témoignage (modifiable), Auteur (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Serif Display, Bricolage Grotesque, DM Sans (Google Fonts). 1080×1080 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Bannière LinkedIn — Nuit",
@@ -3863,7 +3971,7 @@
   "format": "psd",
   "width": 1240,
   "height": 1754,
-  "size": 10067339,
+  "size": 10222931,
   "color": "#e8e8e8",
   "file_path": "/demo/files/affiche-festival-papier.psd",
   "thumb_path": "/demo/thumbs/affiche-festival-papier.webp",
@@ -3885,7 +3993,25 @@
   "color": "#481848",
   "file_path": "/demo/files/post-promo-produit-prune.psd",
   "thumb_path": "/demo/thumbs/post-promo-produit-prune.webp",
-  "description": "Post 1080×1350 pour lancer un produit : flacon sur fond solaire, prix en pastille et bouton d’appel. Fichier PSD à 8 calques : Fond, Soleil, Éclats, Produit, Accroche (modifiable), Prix, Bouton (modifiable), Contact (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Serif Display, DM Sans, Bricolage Grotesque (Google Fonts). 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
+  "description": "Post 1080×1350 pour lancer un produit : flacon sur fond solaire, prix en pastille et bouton d’appel. Fichier PSD à 8 calques : Fond, Soleil, Éclats, Produit, Accroche (modifiable), Prix, Bouton (modifiable), Contact (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Sans, DM Serif Display, Bricolage Grotesque (Google Fonts). 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Invitation de mariage — Nuit et or",
+  "category": "Print & papeterie",
+  "tags": [
+   "invitation",
+   "mariage",
+   "soirée",
+   "élégant"
+  ],
+  "format": "psd",
+  "width": 1240,
+  "height": 1754,
+  "size": 1174723,
+  "color": "#081828",
+  "file_path": "/demo/files/invitation-de-mariage-nuit-et-or.psd",
+  "thumb_path": "/demo/thumbs/invitation-de-mariage-nuit-et-or.webp",
+  "description": "Invitation de mariage nuit et or : cadre fin, arche, prénoms et informations pratiques. Fichier PSD à 7 calques : Fond, Cadre, Arche, Mention (modifiable), Prénoms (modifiable), Date et lieu (modifiable), Réponse (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Sans, DM Serif Display (Google Fonts). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Miniature YouTube — Cobalt",
@@ -3917,7 +4043,7 @@
   "format": "psd",
   "width": 1240,
   "height": 1754,
-  "size": 10485181,
+  "size": 10637393,
   "color": "#582858",
   "file_path": "/demo/files/affiche-festival-prune.psd",
   "thumb_path": "/demo/thumbs/affiche-festival-prune.webp",
@@ -3940,6 +4066,24 @@
   "file_path": "/demo/files/couverture-de-carrousel-cobalt.psd",
   "thumb_path": "/demo/thumbs/couverture-de-carrousel-cobalt.webp",
   "description": "Couverture de carrousel au bleu cobalt, pour un guide ou une liste de conseils. Fichier PSD à 7 calques : Fond, Cercles décoratifs, Chiffre, Marque, Titre (modifiable), Sous-titre (modifiable), Appel à glisser. Textes modifiables avec l’outil texte : installez les polices gratuites Syne, DM Sans (Google Fonts). 1080×1350 px. Libre d’usage pour vos projets personnels et commerciaux."
+ },
+ {
+  "title": "Invitation de mariage — Papier",
+  "category": "Print & papeterie",
+  "tags": [
+   "invitation",
+   "mariage",
+   "faire-part",
+   "cérémonie"
+  ],
+  "format": "psd",
+  "width": 1240,
+  "height": 1754,
+  "size": 1149729,
+  "color": "#f8e8e8",
+  "file_path": "/demo/files/invitation-de-mariage-papier.psd",
+  "thumb_path": "/demo/thumbs/invitation-de-mariage-papier.webp",
+  "description": "Invitation de mariage A5 à imprimer : arche décorative, prénoms en serif, date, lieu et réponse. Fichier PSD à 7 calques : Fond, Cadre, Arche, Mention (modifiable), Prénoms (modifiable), Date et lieu (modifiable), Réponse (modifiable). Textes modifiables avec l’outil texte : installez les polices gratuites DM Sans, DM Serif Display (Google Fonts). 1240×1754 px. Libre d’usage pour vos projets personnels et commerciaux."
  },
  {
   "title": "Miniature YouTube — Nuit",
@@ -3971,7 +4115,7 @@
   "format": "psd",
   "width": 1240,
   "height": 1754,
-  "size": 10521151,
+  "size": 10652796,
   "color": "#282848",
   "file_path": "/demo/files/affiche-festival-nuit.psd",
   "thumb_path": "/demo/thumbs/affiche-festival-nuit.webp",

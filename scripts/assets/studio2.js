@@ -20,7 +20,7 @@ function affiche({ c, lines, date, place, acts, price }) {
     w: PW, h: PH, defs: GRAIN_DEF + grad("ag", p.bg, p.soft, 170),
     layers: [
       { name: "Fond", svg: rect(0, 0, PW, PH, light ? p.bg : "url(#ag)") + grain(PW, PH, light ? 0.14 : 0.22) },
-      { name: "Soleil demi-teinte", svg: halftone(840, 520, 520, 30, p.a, light ? 0.95 : 0.8) + circle(840, 520, 250, p.a) },
+      { name: "Soleil demi-teinte", svg: halftone(880, 340, 460, 30, p.a, light ? 0.95 : 0.8) + circle(880, 340, 210, p.a) },
       { name: "Bandeau", svg: rect(0, 0, PW, 96, light ? p.ink : p.a) },
       { name: "Bandeau texte (modifiable)", svg: DM("FESTIVAL INTERNATIONAL  ·  5e ÉDITION", { x: 100, y: 60, size: 30, weight: 700, fill: light ? p.bg : p.bg, ls: 6 }) + DM("COTONOU", { x: PW - 100, y: 60, size: 30, weight: 700, fill: p.bg, anchor: "end", ls: 6 }) },
       { name: "Titre (modifiable)", svg: lines.map((l, i) => BE(l, { x: 90, y: 880 + i * sz * 0.88, size: sz, fill: light && i === 1 ? p.a : p.ink })).join("") },
@@ -94,7 +94,7 @@ function menu({ c, name, tagline, sections }) {
       { name: "Enseigne (modifiable)", svg: SE(name, { x: PW / 2, y: 440, size: 150, fill: p.ink, anchor: "middle" }) + DM(tagline, { x: PW / 2, y: 520, size: 32, weight: 500, fill: p.mute, anchor: "middle", ls: 5 }) },
       { name: "Colonne gauche (modifiable)", svg: left.join("") },
       { name: "Colonne droite (modifiable)", svg: right.join("") },
-      { name: "Pied de page (modifiable)", svg: hl(100, 1622, PW - 200, p.ink, 2, 0.4) + DM("Ouvert tous les jours · 11h – 23h  ·  Cotonou, Haie Vive  ·  +229 01 00 00 00 00", { x: PW / 2, y: 1680, size: 28, weight: 500, fill: p.ink, anchor: "middle" }) }
+      { name: "Pied de page (modifiable)", svg: hl(100, 1600, PW - 200, p.ink, 2, 0.4) + DM("Ouvert tous les jours · 11h – 23h  ·  Cotonou, Haie Vive  ·  +229 01 00 00 00 00", { x: PW / 2, y: 1654, size: 28, weight: 500, fill: p.ink, anchor: "middle" }) }
     ]
   };
 }
