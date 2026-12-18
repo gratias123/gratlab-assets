@@ -9,7 +9,7 @@ const rateLimit = require("express-rate-limit");
 const { sb, bucket, publicUrl, baseUrl, hasServiceKey } = require("./lib/supabase");
 const { CATEGORIES, FORMATS, MAX_FILE_MB, slugify, CATEGORY_SLUGS } = require("./lib/constants");
 const { renderPage, sitemap, robots } = require("./lib/seo");
-const { BY_SLUG, COLLECTIONS } = require("./lib/collections");
+const { BY_SLUG, COLLECTIONS, belongs } = require("./lib/collections");
 const PORT = process.env.PORT || 3e3;
 const PAGE_SIZE = 24;
 const SORTS = ["recent", "popular", "downloads", "liked", "oldest"];
@@ -44,6 +44,17 @@ const writeLimiter = rateLimit({ windowMs: 6e4, limit: 30, standardHeaders: true
 const ah = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const fail = (status, message) => Object.assign(new Error(message), { status, expose: true });
 const cdn = (s, swr = 300) => `public, max-age=0, s-maxage=${s}, stale-while-revalidate=${swr}`;
+function layerInfo(desc) {
+  const n = /PSD à (\d+) calques?/.exec(desc || "");
+  const list = (/calques? : ([^.]+)\./.exec(desc || "") || [])[1];
+  if (!n || !list) return null;
+  const names = list.split(", ");
+  return {
+    count: Number(n[1]),
+    names: names.map((x) => x.replace(/ \((modifiable|à personnaliser)\)$/, "")),
+    editable: names.filter((x) => /\((modifiable|à personnaliser)\)$/.test(x)).map((x) => x.replace(/ \((modifiable|à personnaliser)\)$/, ""))
+  };
+}
 function publicAsset(r) {
   const isPsd = r.format === "psd";
   return {
@@ -61,6 +72,8 @@ function publicAsset(r) {
     downloads: r.downloads,
     likes: r.likes,
     createdAt: r.created_at,
+    transparent: (r.tags || []).includes("fond transparent"),
+    layers: layerInfo(r.description),
     thumb: publicUrl(r.thumb_path),
     preview: !isPsd && r.file_path ? publicUrl(r.file_path) : publicUrl(r.thumb_path.replace("/demo/thumbs/", "/demo/previews/"))
   };
@@ -78,7 +91,7 @@ const adminToken = (req) => String(req.get("x-admin-token") || "").slice(0, 200)
 function requireAdmin(req, res, next) {
   const expected = process.env.ADMIN_TOKEN || "";
   const token = adminToken(req);
-  if (!expected || !token || !safeEqual(token, expected)) return res.status(401).json({ error: "Accès refusé" });
+  if (expected.length < 16 || !token || !safeEqual(token, expected)) return res.status(401).json({ error: "Accès refusé" });
   req.adminToken = token;
   next();
 }
@@ -92,9 +105,27 @@ async function adminRpc(req, fn, args = {}) {
 }
 const noStore = (res) => res.set("Cache-Control", "no-store");
 app.use("/api", apiLimiter);
-async function getMeta() {
-  const { data, error } = await sb().from("ga_assets").select("id, category, format, downloads, thumb_path").order("id", { ascending: false });
+app.use("/api/admin", (req, res, next) => {
+  res.set("Cache-Control", "no-store");
+  next();
+});
+let ALL = { at: 0, rows: null };
+async function allAssets() {
+  if (ALL.rows && Date.now() - ALL.at < 60000) return ALL.rows;
+  const { data, error } = await sb().from("ga_assets").select(COLS).order("id", { ascending: false }).limit(5e3);
   if (error) throw error;
+  ALL = { at: Date.now(), rows: data };
+  return data;
+}
+async function collectionRows(c) {
+  return (await allAssets()).filter((r) => belongs(c, r));
+}
+async function collectionSummary(c, n) {
+  const rows = await collectionRows(c);
+  return { slug: c.slug, title: c.title, lead: c.lead, count: rows.length, cover: rows[0] ? publicAsset(rows[0]) : null, covers: rows.slice(0, n).map(publicAsset) };
+}
+async function getMeta() {
+  const data = await allAssets();
   const byCat = {}, byFmt = {}, covers = {};
   let downloads = 0;
   for (const r of data) {
@@ -135,8 +166,14 @@ app.get("/api/assets", ah(async (req, res) => {
     ids = String(req.query.ids).split(",").map(Number).filter(Number.isSafeInteger).slice(0, 300);
     if (!ids.length) ids = [0];
   }
+  if (req.query.collection) {
+    const c = BY_SLUG[String(req.query.collection)];
+    if (!c) throw fail(404, "Collection inconnue");
+    ids = (await collectionRows(c)).map((r) => r.id);
+    if (!ids.length) ids = [0];
+  }
   const out = await searchAssets({ q: req.query.q, category: req.query.category, format: req.query.format, sort: req.query.sort, ids, page });
-  res.set("Cache-Control", ids ? "no-store" : cdn(30));
+  res.set("Cache-Control", req.query.ids ? "no-store" : cdn(30));
   res.json(out);
 }));
 app.get("/api/assets/:id", ah(async (req, res) => {
@@ -148,14 +185,37 @@ app.get("/api/assets/:id", ah(async (req, res) => {
   res.set("Cache-Control", cdn(15));
   res.json({ ...publicAsset(row), similar: (similar || []).map(publicAsset) });
 }));
+const recentDl = new Map();
+const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|curl|wget|python-requests|headless/i;
+async function fileAvailable(row) {
+  if (row.file_path.startsWith("/")) {
+    const f = path.join(__dirname, "public", path.normalize(row.file_path));
+    return f.startsWith(path.join(__dirname, "public")) && fs.existsSync(f);
+  }
+  try {
+    const r = await fetch(publicUrl(row.file_path), { method: "HEAD" });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
 app.get("/api/assets/:id/download", dlLimiter, ah(async (req, res) => {
   const id = parseId(req.params.id);
   const { data: row, error } = await sb().from("ga_assets").select("title, format, file_path").eq("id", id).maybeSingle();
   if (error) throw error;
   if (!row) throw fail(404, "Introuvable");
-  await sb().rpc("ga_bump", { asset_id: id, col: "downloads", delta: 1 });
-  const nice = row.title.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "asset";
   res.set("Cache-Control", "no-store");
+  if (!(await fileAvailable(row))) {
+    return res.redirect(302, `/a/${id}-${slugify(row.title)}?dl=indisponible`);
+  }
+  const key = `${req.ip}:${id}`, now = Date.now();
+  const counted = req.method === "GET" && !BOT.test(req.get("user-agent") || "") && !(recentDl.get(key) > now - 6e5);
+  if (counted) {
+    recentDl.set(key, now);
+    if (recentDl.size > 5e3) for (const [k, t] of recentDl) if (t < now - 6e5) recentDl.delete(k);
+    await sb().rpc("ga_bump", { asset_id: id, col: "downloads", delta: 1 });
+  }
+  const nice = row.title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "asset";
   res.redirect(302, `${publicUrl(row.file_path)}?download=${encodeURIComponent(`${nice}.${row.format}`)}`);
 }));
 app.post("/api/assets/:id/like", writeLimiter, ah(async (req, res) => {
@@ -226,6 +286,7 @@ app.post("/api/admin/assets", writeLimiter, requireAdmin, ah(async (req, res) =>
     await bucket().remove([b.filePath, b.thumbPath]);
     throw error;
   }
+  ALL.at = 0;
   res.status(201).json({ id: data.id });
 }));
 const loginLimiter = rateLimit({ windowMs: 6e4, limit: 10, standardHeaders: true, legacyHeaders: false });
@@ -277,6 +338,7 @@ app.patch("/api/admin/assets/:id", writeLimiter, requireAdmin, ah(async (req, re
   if (!Object.keys(patch).length) throw fail(400, "Rien à modifier");
   const row = await adminRpc(req, "ga_admin_update", { p_id: id, p: patch });
   if (!row) throw fail(404, "Introuvable");
+  ALL.at = 0;
   noStore(res);
   res.json({ ok: true, item: { ...row, thumb: publicUrl(row.thumb_path), slug: `${row.id}-${slugify(row.title)}` } });
 }));
@@ -292,6 +354,7 @@ const deleteAsset = ah(async (req, res) => {
     } catch {
     }
   }
+  ALL.at = 0;
   noStore(res);
   res.json({ ok: true, filesRemoved });
 });
@@ -311,15 +374,14 @@ const filterParams = (q) => ({
 });
 app.get("/", ah(async (req, res) => {
   if (req.query.q || req.query.format || req.query.sort) return res.redirect(301, "/explorer?" + new URLSearchParams(req.query));
-  const [meta, list, popular, liked, ...covers] = await Promise.all([
+  const [meta, list, popular, liked, ...collections] = await Promise.all([
     getMeta(),
     searchAssets({ lim: 12 }),
     searchAssets({ sort: "popular", lim: 8 }),
     searchAssets({ sort: "liked", lim: 20 }),
-    ...COLLECTIONS.slice(0, 6).map((c) => searchAssets({ q: c.q, lim: 1 }))
+    ...COLLECTIONS.map((c) => collectionSummary(c, 1))
   ]);
-  const collections = COLLECTIONS.slice(0, 6).map((c, i) => ({ slug: c.slug, title: c.title, lead: c.lead, count: covers[i].total, cover: covers[i].items[0] || null })).filter((c) => c.count > 0);
-  html(res, 200, renderPage(TEMPLATE, { kind: "home", base: siteUrl(req), meta, list, popular: popular.items.filter((a) => a.downloads > 0), liked: liked.items, collections }));
+  html(res, 200, renderPage(TEMPLATE, { kind: "home", base: siteUrl(req), meta, list, popular: popular.items.filter((a) => a.downloads > 0), liked: liked.items, collections: collections.filter((c) => c.count > 0).slice(0, 6) }));
 }));
 app.get("/explorer", ah(async (req, res) => {
   const f = filterParams(req.query);
@@ -332,8 +394,8 @@ app.get("/categories", ah(async (req, res) => {
   html(res, 200, renderPage(TEMPLATE, { kind: "categories", base: siteUrl(req), meta, list: { items: [], total: 0 } }));
 }));
 app.get("/collections", ah(async (req, res) => {
-  const [meta, ...covers] = await Promise.all([getMeta(), ...COLLECTIONS.map((c) => searchAssets({ q: c.q, lim: 3 }))]);
-  const collections = COLLECTIONS.map((c, i) => ({ slug: c.slug, title: c.title, lead: c.lead, count: covers[i].total, covers: covers[i].items })).filter((c) => c.count > 0);
+  const [meta, ...all] = await Promise.all([getMeta(), ...COLLECTIONS.map((c) => collectionSummary(c, 3))]);
+  const collections = all.filter((c) => c.count > 0);
   html(res, 200, renderPage(TEMPLATE, { kind: "collections", base: siteUrl(req), meta, list: { items: [], total: 0 }, collections }));
 }));
 app.get("/favoris", ah(async (req, res) => {
@@ -352,7 +414,8 @@ app.get("/c/:slug", ah(async (req, res) => {
 app.get("/collections/:slug", ah(async (req, res) => {
   const collection = BY_SLUG[req.params.slug];
   if (!collection) return res.redirect(301, "/");
-  const [meta, list] = await Promise.all([getMeta(), searchAssets({ q: collection.q })]);
+  const ids = (await collectionRows(collection)).map((r) => r.id);
+  const [meta, list] = await Promise.all([getMeta(), searchAssets({ ids: ids.length ? ids : [0] })]);
   html(res, 200, renderPage(TEMPLATE, { kind: "collection", base: siteUrl(req), meta, list, collection }));
 }));
 app.get("/a/:slug", ah(async (req, res) => {
@@ -365,11 +428,10 @@ app.get("/a/:slug", ah(async (req, res) => {
   const asset = publicAsset(row);
   if (req.params.slug !== asset.slug) return res.redirect(301, `/a/${asset.slug}`);
   const { data: sim } = await sb().from("ga_assets").select(COLS).eq("category", row.category).neq("id", id).order("downloads", { ascending: false }).order("id", { ascending: false }).limit(8);
-  html(res, 200, renderPage(TEMPLATE, { kind: "asset", base: siteUrl(req), meta, list, asset, similar: (sim || []).map(publicAsset) }));
+  html(res, 200, renderPage(TEMPLATE, { kind: "asset", base: siteUrl(req), meta, list, asset, dlError: req.query.dl === "indisponible", similar: (sim || []).map(publicAsset) }));
 }));
 app.get("/sitemap.xml", ah(async (req, res) => {
-  const { data, error } = await sb().from("ga_assets").select(COLS).order("id", { ascending: false }).limit(5e3);
-  if (error) throw error;
+  const data = await allAssets();
   res.set("Content-Type", "application/xml; charset=utf-8").set("Cache-Control", cdn(3600, 86400)).send(sitemap(siteUrl(req), data.map(publicAsset)));
 }));
 app.get("/robots.txt", (req, res) => res.type("text/plain").set("Cache-Control", cdn(3600, 86400)).send(robots(siteUrl(req))));

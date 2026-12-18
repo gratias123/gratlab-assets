@@ -94,9 +94,9 @@
   const heart = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.5 5.3 5.3 0 0 1 21.3 12C19 16.4 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   const dlIco = '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const cardHtml = (a) => `<li class="card" data-id="${a.id}" style="--tint:${esc(a.color || "#e4e8e2")}">
-<a href="/a/${esc(a.slug)}" class="card-link" aria-label="${esc(a.title)}, ${esc(a.format.toUpperCase())}" tabindex="-1"><span class="card-img" style="aspect-ratio:${ratioOf(a)}"><img src="${esc(a.thumb)}" alt="${esc(a.title)}" width="${a.width || 640}" height="${a.height || 800}" loading="lazy" decoding="async"></span></a>
+<a href="/a/${esc(a.slug)}" class="card-link" aria-label="${esc(a.title)}, ${esc(a.format.toUpperCase())}" tabindex="-1"><span class="card-img${a.transparent ? " transp" : ""}" style="aspect-ratio:${ratioOf(a)}"><img src="${esc(a.thumb)}" alt="${esc(a.title)}" width="${a.width || 640}" height="${a.height || 800}" loading="lazy" decoding="async"></span></a>
 <button class="fav" type="button" data-fav="${a.id}" aria-pressed="false" aria-label="Ajouter « ${esc(a.title)} » aux favoris">${heart}</button>
-<div class="card-meta"><a class="card-title" href="/a/${esc(a.slug)}">${esc(a.title)}</a><p class="card-sub"><span>${esc(a.category)}</span><span class="fmt fmt-${esc(a.format)}">${esc(a.format.toUpperCase())}</span>${a.downloads > 0 ? `<span class="dlc" title="Téléchargements">${dlIco}${a.downloads}</span>` : ""}</p></div></li>`;
+<div class="card-meta"><a class="card-title" href="/a/${esc(a.slug)}">${esc(a.title)}</a><p class="card-sub"><span>${esc(a.category)}</span><span class="fmt fmt-${esc(a.format)}">${esc(a.format.toUpperCase())}</span><span class="free">Gratuit</span>${a.downloads > 0 ? `<span class="dlc" title="Téléchargements">${dlIco}${a.downloads}</span>` : ""}</p></div></li>`;
   const grid = () => $("grid");
   function paint(items, replace) {
     const g = grid();
@@ -119,10 +119,11 @@
     seq: 0,
     busy: false
   };
-  const isCatalogue = () => !!grid() && (boot.kind === "explore" || boot.kind === "category");
+  const isCatalogue = () => !!grid() && (boot.kind === "explore" || boot.kind === "category" || boot.kind === "collection");
   const hasFilters = () => Boolean(state.q || state.format || state.sort !== "recent" || (boot.kind === "explore" && state.category));
   const queryString = (page) => {
     const p = new URLSearchParams();
+    if (boot.kind === "collection") p.set("collection", boot.collection);
     if (state.category) p.set("category", state.category);
     if (state.q) p.set("q", state.q);
     if (state.format) p.set("format", state.format);
@@ -138,28 +139,36 @@
       history.replaceState({}, "", "/explorer" + (p.toString() ? "?" + p : ""));
     } else {
       p.delete("category");
+      p.delete("collection");
       history.replaceState({}, "", location.pathname + (p.toString() ? "?" + p : ""));
     }
   }
-  function showState(total) {
-    const empty = $("empty");
-    if (!empty) return;
-    if (total > 0) {
-      empty.hidden = true;
-      return;
+  const setHidden = (id, v) => {
+    const e = $(id);
+    if (e) e.hidden = v;
+  };
+  function view(name, total) {
+    setHidden("loadingRow", name !== "loading");
+    setHidden("error", name !== "error");
+    setHidden("empty", name !== "empty");
+    const mb = $("moreBtn");
+    if (mb) mb.hidden = !(name === "results" && state.hasMore);
+    const l = $("resultLine");
+    if (l) l.textContent = name === "results" || name === "loading" && state.total ? `${state.total} ressource${state.total > 1 ? "s" : ""}${state.q ? ` pour « ${state.q} »` : ""}` : "";
+    if (name === "empty") {
+      const t = $("emptyTitle"), x = $("emptyText"), r = $("resetBtn2");
+      if (hasFilters()) {
+        t.textContent = state.q ? `Aucun résultat pour « ${state.q} »` : "Aucun résultat avec ces filtres";
+        x.textContent = "Vérifiez l’orthographe, essayez un mot plus court ou retirez un filtre.";
+        r.hidden = false;
+      } else {
+        t.textContent = "Aucune ressource pour le moment";
+        x.textContent = "De nouveaux fichiers arrivent bientôt. Revenez un peu plus tard.";
+        r.hidden = true;
+      }
     }
-    const t = $("emptyTitle"), x = $("emptyText"), r = $("resetBtn2");
-    if (hasFilters()) {
-      t.textContent = state.q ? `Aucun résultat pour « ${state.q} »` : "Aucun résultat avec ces filtres";
-      x.textContent = "Vérifiez l’orthographe, essayez un mot plus court ou retirez un filtre.";
-      r.hidden = false;
-    } else {
-      t.textContent = "Aucune ressource pour le moment";
-      x.textContent = "De nouveaux fichiers arrivent bientôt. Revenez un peu plus tard.";
-      r.hidden = true;
-    }
-    empty.hidden = false;
   }
+  const showState = (total) => view(total > 0 ? "results" : "empty");
   function showLine(total) {
     const l = $("resultLine");
     if (!l) return;
@@ -188,7 +197,12 @@
     g.setAttribute("aria-busy", "true");
     g.classList.add("loading");
     const mb = $("moreBtn");
-    if (mb && !replace) {
+    if (replace) {
+      g.replaceChildren();
+      state.total = 0;
+      state.hasMore = false;
+      view("loading");
+    } else if (mb) {
       mb.disabled = true;
       mb.textContent = "Chargement…";
     }
@@ -202,12 +216,17 @@
       state.page = page;
       state.total = d.total;
       state.hasMore = d.hasMore;
-      paint(d.items, replace);
+      paint(d.items, false);
       showState(d.total);
-      showLine(d.total);
-      if (mb) mb.hidden = !d.hasMore;
     } catch (e) {
-      if (seq === state.seq) toast("Chargement impossible. Vérifiez votre connexion et réessayez.");
+      if (seq === state.seq) {
+        if (replace) view("error");
+        else {
+          state.hasMore = true;
+          setHidden("moreBtn", false);
+          toast("Chargement impossible. Réessayez.");
+        }
+      }
     } finally {
       if (seq === state.seq) {
         state.busy = false;
@@ -280,6 +299,7 @@
     refresh();
   });
   $("moreBtn") && boot.kind !== "favorites" && $("moreBtn").addEventListener("click", () => load(false));
+  $("retryBtn") && boot.kind !== "favorites" && $("retryBtn").addEventListener("click", () => load(true));
   const reset = () => {
     Object.assign(state, { q: "", format: "", sort: "recent", category: boot.kind === "category" ? boot.category : "" });
     if (qInput) qInput.value = "";
@@ -289,48 +309,80 @@
   $("resetBtn2") && $("resetBtn2").addEventListener("click", reset);
 
   /* ---------- Page Favoris ---------- */
-  const fv = { page: 0, hasMore: false, busy: false, total: 0 };
+  const fv = { page: 0, hasMore: false, busy: false, seq: 0 };
+  function favState(name) {
+    setHidden("favLoading", name !== "loading");
+    setHidden("favEmpty", name !== "empty");
+    setHidden("error", name !== "error");
+    setHidden("moreBtn", !(name === "list" && fv.hasMore));
+    const l = $("resultLine");
+    if (l) l.textContent = name === "list" ? `${favs.size} favori${favs.size > 1 ? "s" : ""}` : "";
+  }
   function favView() {
     if (boot.kind !== "favorites") return;
-    const n = grid().children.length;
-    const none = favs.size === 0;
-    $("favEmpty").hidden = !none;
-    $("favLoading").hidden = true;
-    $("resultLine").textContent = none ? "" : `${favs.size} favori${favs.size > 1 ? "s" : ""}`;
-    if (!none && n === 0 && !fv.busy) loadFavs(true);
+    if (!favs.size) {
+      fv.seq++;
+      fv.busy = false;
+      grid().replaceChildren();
+      return favState("empty");
+    }
+    if (!grid().children.length && !fv.busy) return loadFavs(true);
+    favState(fv.busy ? "loading" : "list");
   }
   async function loadFavs(replace) {
-    if (fv.busy) return;
     if (!favs.size) return favView();
+    const seq = ++fv.seq;
     fv.busy = true;
     const page = replace ? 1 : fv.page + 1;
+    if (replace) {
+      grid().replaceChildren();
+      favState("loading");
+    }
     try {
       const d = await api(`/api/assets?ids=${[...favs].join(",")}&page=${page}`);
+      if (seq !== fv.seq) return;
       fv.page = page;
       fv.hasMore = d.hasMore;
-      paint(d.items, replace);
-      $("moreBtn").hidden = !d.hasMore;
-      $("favLoading").hidden = true;
-      $("resultLine").textContent = `${favs.size} favori${favs.size > 1 ? "s" : ""}`;
-      $("favEmpty").hidden = d.total > 0;
+      const gone = new Set([...favs]);
+      paint(d.items, false);
+      if (replace && d.total < favs.size && !d.hasMore) {
+        d.items.forEach((a) => gone.delete(a.id));
+        gone.forEach((id) => favs.delete(id));
+        saveFavs();
+        updateFavCount();
+      }
+      d.total > 0 ? favState("list") : favState("empty");
     } catch {
-      $("favLoading").textContent = "Chargement impossible. Actualisez la page pour réessayer.";
+      if (seq === fv.seq) favState("error");
     } finally {
-      fv.busy = false;
+      if (seq === fv.seq) fv.busy = false;
     }
   }
   if (boot.kind === "favorites") {
     $("moreBtn").addEventListener("click", () => loadFavs(false));
+    $("retryBtn").addEventListener("click", () => loadFavs(true));
     favs.size ? loadFavs(true) : favView();
   }
 
   /* ---------- Fiche ressource ---------- */
   const lb = $("lightbox");
   const zb = $("zoomBtn");
+  const setBg = (name) => {
+    const sc = lb.querySelector(".lb-scroll");
+    sc.className = "lb-scroll bg-" + name;
+    lb.querySelectorAll("[data-bg]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.bg === name));
+  };
   if (lb && zb) {
+    lb.querySelector(".lb-bg").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-bg]");
+      if (b) setBg(b.dataset.bg);
+    });
     zb.addEventListener("click", () => {
       $("lbImg").src = zb.dataset.src;
       $("lbImg").alt = zb.querySelector("img").alt;
+      const bar = lb.querySelector(".lb-bg");
+      bar.hidden = !zb.dataset.transparent;
+      setBg(zb.dataset.transparent ? "checker" : "dark");
       lb.showModal();
     });
     $("lbClose").addEventListener("click", () => lb.close());
@@ -357,10 +409,6 @@
     } catch {
       toast(url);
     }
-  });
-  document.addEventListener("click", (e) => {
-    const d = e.target.closest("[data-dl]");
-    if (d) setTimeout(() => toast(`Téléchargement lancé : ${d.dataset.dl}`), 250);
   });
 
   /* ---------- Global ---------- */

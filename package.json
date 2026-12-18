@@ -10,7 +10,11 @@
   "scripts": {
     "build": "node scripts/build-assets.js",
     "start": "node server.js",
-    "dev": "node --env-file=.env --watch server.js"
+    "dev": "node --env-file=.env --watch server.js",
+    "test": "node --test tests/api.test.js",
+    "test:e2e": "node tests/e2e.js",
+    "audit": "node scripts/audit-assets.js",
+    "check": "node --check server.js && node --check lib/seo.js && node --check lib/collections.js && node --check public/app.js && node --check public/admin/admin.js"
   },
   "dependencies": {
     "@expo-google-fonts/bebas-neue": "^0.4.1",
