@@ -5,29 +5,17 @@
     try {
       return JSON.parse($("boot").textContent);
     } catch {
-      return { kind: "home", meta: { categories: [] } };
+      return { kind: "home" };
     }
   })();
-  const el = (tag, props = {}, ...kids) => {
-    const n = document.createElement(tag);
-    for (const [k, v] of Object.entries(props)) {
-      if (k === "class") n.className = v;
-      else if (k === "text") n.textContent = v;
-      else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
-      else if (v !== false && v != null) n.setAttribute(k, v === true ? "" : v);
-    }
-    kids.flat().forEach((c) => c != null && n.append(c));
-    return n;
-  };
-  const fmtSize = (b) => b > 1048576 ? (b / 1048576).toFixed(1).replace(".", ",") + " Mo" : Math.max(1, Math.round(b / 1024)) + " Ko";
-  const slugOf = (a) => a.slug || String(a.id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const toastEl = $("toast");
   let tt;
   const toast = (m) => {
     toastEl.textContent = m;
     toastEl.classList.add("show");
     clearTimeout(tt);
-    tt = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    tt = setTimeout(() => toastEl.classList.remove("show"), 2600);
   };
   async function api(url, opt) {
     const r = await fetch(url, opt);
@@ -35,11 +23,14 @@
     if (!r.ok) throw new Error(d.error || "Erreur " + r.status);
     return d;
   }
+
+  /* ---------- Favoris (localStorage "ga-favs") ---------- */
   const favs = (() => {
     try {
-      return new Set(JSON.parse(localStorage.getItem("ga-favs") || "[]"));
+      const v = JSON.parse(localStorage.getItem("ga-favs") || "[]");
+      return new Set(Array.isArray(v) ? v.map(Number).filter(Number.isSafeInteger) : []);
     } catch {
-      return /* @__PURE__ */ new Set();
+      return new Set();
     }
   })();
   const saveFavs = () => {
@@ -48,189 +39,238 @@
     } catch {
     }
   };
+  const paintFav = (b) => {
+    const on = favs.has(Number(b.dataset.fav));
+    b.setAttribute("aria-pressed", on);
+    if (b.dataset.label) {
+      const t = b.querySelector(".fav-txt");
+      if (t) t.textContent = on ? "Dans mes favoris" : "Ajouter aux favoris";
+    } else {
+      const title = (b.getAttribute("aria-label") || "").replace(/^(Ajouter|Retirer) /, "").replace(/ (aux|des) favoris$/, "");
+      b.setAttribute("aria-label", (on ? "Retirer " : "Ajouter ") + title + (on ? " des favoris" : " aux favoris"));
+    }
+  };
+  const hydrateFavs = (root = document) => root.querySelectorAll("[data-fav]").forEach(paintFav);
   const updateFavCount = () => {
     const c = $("favCount");
+    if (!c) return;
     c.textContent = favs.size;
     c.hidden = !favs.size;
   };
-  async function toggleFav(a, btn) {
-    const on = !favs.has(a.id);
-    on ? favs.add(a.id) : favs.delete(a.id);
+  function toggleFav(id) {
+    const on = !favs.has(id);
+    on ? favs.add(id) : favs.delete(id);
     saveFavs();
     updateFavCount();
-    if (btn) btn.setAttribute("aria-pressed", on);
-    api(`/api/assets/${a.id}/like`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ undo: !on }) }).catch(() => {
+    document.querySelectorAll(`[data-fav="${id}"]`).forEach(paintFav);
+    api(`/api/assets/${id}/like`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ undo: !on }) }).catch(() => {
     });
     toast(on ? "Ajouté aux favoris" : "Retiré des favoris");
-    if (state.fav && !on) refresh();
+    if (boot.kind === "favorites" && !on) {
+      const li = document.querySelector(`#grid .card[data-id="${id}"]`);
+      li && li.remove();
+      favView();
+    }
   }
-  const state = { q: "", format: "", sort: "recent", fav: false, page: 1, total: boot.total || 0, hasMore: !!boot.hasMore, busy: false, seq: 0 };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-fav]");
+    if (!b) return;
+    e.preventDefault();
+    toggleFav(Number(b.dataset.fav));
+  });
+  window.addEventListener("storage", (e) => {
+    if (e.key !== "ga-favs") return;
+    try {
+      favs.clear();
+      JSON.parse(e.newValue || "[]").forEach((v) => favs.add(Number(v)));
+    } catch {
+    }
+    hydrateFavs();
+    updateFavCount();
+  });
+
+  /* ---------- Cartes ---------- */
+  const ratioOf = (a) => Math.min(1.6, Math.max(0.75, a.width && a.height ? a.width / a.height : 0.8)).toFixed(3);
+  const heart = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.5 5.3 5.3 0 0 1 21.3 12C19 16.4 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+  const dlIco = '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const cardHtml = (a) => `<li class="card" data-id="${a.id}" style="--tint:${esc(a.color || "#e4e8e2")}">
+<a href="/a/${esc(a.slug)}" class="card-link" aria-label="${esc(a.title)}, ${esc(a.format.toUpperCase())}" tabindex="-1"><span class="card-img" style="aspect-ratio:${ratioOf(a)}"><img src="${esc(a.thumb)}" alt="${esc(a.title)}" width="${a.width || 640}" height="${a.height || 800}" loading="lazy" decoding="async"></span></a>
+<button class="fav" type="button" data-fav="${a.id}" aria-pressed="false" aria-label="Ajouter « ${esc(a.title)} » aux favoris">${heart}</button>
+<div class="card-meta"><a class="card-title" href="/a/${esc(a.slug)}">${esc(a.title)}</a><p class="card-sub"><span>${esc(a.category)}</span><span class="fmt fmt-${esc(a.format)}">${esc(a.format.toUpperCase())}</span>${a.downloads > 0 ? `<span class="dlc" title="Téléchargements">${dlIco}${a.downloads}</span>` : ""}</p></div></li>`;
   const grid = () => $("grid");
-  const cardEl = (a) => el(
-    "li",
-    { class: "card", "data-id": a.id, style: `--tint:${a.color || "#e4e8e2"}` },
-    el(
-      "a",
-      { href: "/a/" + slugOf(a), class: "card-link", "data-id": a.id },
-      el(
-        "span",
-        { class: "card-img", style: `aspect-ratio:${a.width || 4}/${a.height || 5}` },
-        el("img", { src: a.thumb, alt: `${a.title} — ${a.format.toUpperCase()}`, width: a.width || 640, height: a.height || 800, loading: "lazy", decoding: "async" })
-      ),
-      el("span", { class: "card-meta" }, el("span", { class: "card-title", text: a.title }), el("span", { class: `fmt fmt-${a.format}`, text: a.format.toUpperCase() }))
-    )
-  );
-  function query(page) {
-    const p = new URLSearchParams();
-    if (boot.category) p.set("category", boot.category);
-    if (state.q) p.set("q", state.q);
-    if (state.format) p.set("format", state.format);
-    if (state.sort !== "recent") p.set("sort", state.sort);
-    if (state.fav) p.set("ids", [...favs].join(",") || "0");
-    p.set("page", page);
-    return "/api/assets?" + p;
-  }
-  const filtered = () => Boolean(state.q || state.format || state.sort !== "recent" || state.fav);
   function paint(items, replace) {
     const g = grid();
     if (!g) return;
-    const apply = () => {
-      if (replace) g.replaceChildren();
-      items.forEach((a) => g.append(cardEl(a)));
-    };
-    apply();
+    if (replace) g.replaceChildren();
+    g.insertAdjacentHTML("beforeend", items.map(cardHtml).join(""));
+    hydrateFavs(g);
+  }
+
+  /* ---------- Catalogue (explorer, catégorie) ---------- */
+  const f0 = boot.filters || {};
+  const state = {
+    q: f0.q || "",
+    format: f0.format || "",
+    sort: f0.sort === "popular" ? "downloads" : f0.sort || "recent",
+    category: boot.kind === "category" ? boot.category : f0.category || "",
+    page: boot.page || 1,
+    total: boot.total || 0,
+    hasMore: !!boot.hasMore,
+    seq: 0,
+    busy: false
+  };
+  const isCatalogue = () => !!grid() && (boot.kind === "explore" || boot.kind === "category");
+  const hasFilters = () => Boolean(state.q || state.format || state.sort !== "recent" || (boot.kind === "explore" && state.category));
+  const queryString = (page) => {
+    const p = new URLSearchParams();
+    if (state.category) p.set("category", state.category);
+    if (state.q) p.set("q", state.q);
+    if (state.format) p.set("format", state.format);
+    if (state.sort !== "recent") p.set("sort", state.sort);
+    if (page > 1) p.set("page", page);
+    return p;
+  };
+  function syncUrl() {
+    const p = queryString(1);
+    if (boot.kind === "explore") {
+      const ch = [...document.querySelectorAll("#chips .chip")].find((c) => c.dataset.cat === state.category);
+      if (state.category && ch) p.set("category", new URL(ch.href).searchParams.get("category") || state.category);
+      history.replaceState({}, "", "/explorer" + (p.toString() ? "?" + p : ""));
+    } else {
+      p.delete("category");
+      history.replaceState({}, "", location.pathname + (p.toString() ? "?" + p : ""));
+    }
+  }
+  function showState(total) {
+    const empty = $("empty");
+    if (!empty) return;
+    if (total > 0) {
+      empty.hidden = true;
+      return;
+    }
+    const t = $("emptyTitle"), x = $("emptyText"), r = $("resetBtn2");
+    if (hasFilters()) {
+      t.textContent = state.q ? `Aucun résultat pour « ${state.q} »` : "Aucun résultat avec ces filtres";
+      x.textContent = "Vérifiez l’orthographe, essayez un mot plus court ou retirez un filtre.";
+      r.hidden = false;
+    } else {
+      t.textContent = "Aucune ressource pour le moment";
+      x.textContent = "De nouveaux fichiers arrivent bientôt. Revenez un peu plus tard.";
+      r.hidden = true;
+    }
+    empty.hidden = false;
+  }
+  function showLine(total) {
+    const l = $("resultLine");
+    if (!l) return;
+    l.textContent = total ? `${total} ressource${total > 1 ? "s" : ""}${state.q ? ` pour « ${state.q} »` : ""}` : "";
+  }
+  function syncControls() {
+    const rb = $("resetBtn");
+    if (rb) rb.hidden = !hasFilters();
+    const q = $("q");
+    if (q && q.value !== state.q) q.value = state.q;
+    $("qClear") && ($("qClear").hidden = !($("q") && $("q").value));
+    document.querySelectorAll("#chips .chip").forEach((c) => {
+      const on = (c.dataset.cat || "") === (state.category || "");
+      on ? c.setAttribute("aria-current", "true") : c.removeAttribute("aria-current");
+    });
+    $("format") && ($("format").value = state.format);
+    $("sort") && ($("sort").value = state.sort);
   }
   async function load(replace) {
+    if (!isCatalogue()) return;
     if (state.busy && !replace) return;
     const seq = ++state.seq;
     state.busy = true;
     const page = replace ? 1 : state.page + 1;
     const g = grid();
-    g && g.classList.add("swap");
+    g.setAttribute("aria-busy", "true");
+    g.classList.add("loading");
+    const mb = $("moreBtn");
+    if (mb && !replace) {
+      mb.disabled = true;
+      mb.textContent = "Chargement…";
+    }
     try {
-      const d = await api(query(page));
+      const d = await api("/api/assets?" + (() => {
+        const p = queryString(page);
+        p.set("page", page);
+        return p;
+      })());
       if (seq !== state.seq) return;
       state.page = page;
       state.total = d.total;
       state.hasMore = d.hasMore;
       paint(d.items, replace);
-      $("empty").hidden = d.total > 0;
-      $("resultLine").textContent = d.total && state.fav ? "Vos favoris" : "";
-      $("moreBtn").hidden = !d.hasMore;
+      showState(d.total);
+      showLine(d.total);
+      if (mb) mb.hidden = !d.hasMore;
     } catch (e) {
-      toast(e.message);
+      if (seq === state.seq) toast("Chargement impossible. Vérifiez votre connexion et réessayez.");
     } finally {
       if (seq === state.seq) {
         state.busy = false;
-        g && g.classList.remove("swap");
+        g.removeAttribute("aria-busy");
+        g.classList.remove("loading");
+        if (mb) {
+          mb.disabled = false;
+          mb.textContent = "Afficher plus";
+        }
       }
     }
   }
-  const refresh = () => load(true);
-  const dlg = $("detail");
-  let returnUrl = null;
-  const parseLayers = (d) => ((d || "").match(/calques? : ([^.]+)\./) || [])[1];
-  async function openDetail(id, push = true) {
-    let a;
-    try {
-      a = await api("/api/assets/" + id);
-    } catch (e) {
-      return toast(e.message);
-    }
-    $("dTitle").textContent = a.title;
-    $("dCat").textContent = a.category;
-    $("dDesc").textContent = a.description;
-    $("dMedia").style.setProperty("--tint", a.color || "#e4e8e2");
-    $("dMedia").replaceChildren(el("img", { src: a.preview, alt: a.title, width: a.width, height: a.height }));
-    $("dMeta").replaceChildren(...[["Format", a.format.toUpperCase()], ["Dimensions", `${a.width}×${a.height} px`], ["Poids", fmtSize(a.size)], ["Téléchargements", a.downloads]].map(([k, v]) => el("div", {}, el("dt", { text: k }), el("dd", { text: v }))));
-    $("dTags").replaceChildren(...a.tags.map((t) => el("span", { text: t })));
-    const old = $("dExtra");
-    old && old.remove();
-    const layers = parseLayers(a.description);
-    const extra = el(
-      "div",
-      { id: "dExtra" },
-      layers ? [el("h3", { class: "sub", text: "Calques" }), el("ul", { class: "layers" }, ...layers.split(", ").map((l) => el("li", { text: l })))] : null,
-      a.color ? el("button", { class: "swatch", type: "button", title: "Copier la couleur", onclick: () => {
-        navigator.clipboard && navigator.clipboard.writeText(a.color).then(() => toast("Couleur copiée : " + a.color));
-      } }, el("i", { style: `background:${a.color}` }), "Couleur dominante " + a.color) : null
-    );
-    $("dMeta").after(extra);
-    const dl = $("dDownload");
-    dl.href = `/api/assets/${a.id}/download`;
-    $("dDlLabel").textContent = `Télécharger en ${a.format.toUpperCase()}`;
-    dl.onclick = () => setTimeout(() => toast("Téléchargement lancé"), 200);
-    const like = $("dLike");
-    like.setAttribute("aria-pressed", favs.has(a.id));
-    like.onclick = () => toggleFav(a, like);
-    $("dShare").onclick = () => {
-      const u = location.origin + "/a/" + slugOf(a);
-      navigator.share ? navigator.share({ title: a.title, url: u }).catch(() => {
-      }) : navigator.clipboard.writeText(u).then(() => toast("Lien copié"));
-    };
-    const del = $("dDelete"), tok = sessionStorage.getItem("adminToken");
-    del.hidden = !(boot.meta.uploadEnabled && tok);
-    del.onclick = async () => {
-      if (!confirm("Supprimer définitivement « " + a.title + " » ?")) return;
-      try {
-        await api("/api/assets/" + a.id, { method: "DELETE", headers: { "x-admin-token": tok } });
-        closeDetail();
-        toast("Supprimé");
-        refresh();
-      } catch (e) {
-        toast(e.message);
-      }
-    };
-    const sim = $("dSimilar");
-    $("dSimilarWrap").hidden = !(a.similar && a.similar.length);
-    sim.replaceChildren(...(a.similar || []).slice(0, 4).map((s) => el("button", { type: "button", style: `--tint:${s.color}`, "aria-label": s.title, onclick: () => openDetail(s.id, false) }, el("img", { src: s.thumb, alt: s.title, loading: "lazy" }))));
-    if (push) {
-      returnUrl = location.pathname + location.search;
-      history.pushState({ detail: a.id }, "", "/a/" + slugOf(a));
-    }
-    document.title = `${a.title} — GratLab Assets`;
-    if (!dlg.open) dlg.showModal();
-    dlg.scrollTop = 0;
+  function refresh() {
+    syncControls();
+    syncUrl();
+    return load(true);
   }
-  function closeDetail() {
-    if (dlg.open) dlg.close();
-  }
-  dlg.addEventListener("close", () => {
-    if (returnUrl !== null && /^\/a\//.test(location.pathname)) history.replaceState({}, "", returnUrl);
-    returnUrl = null;
-    document.title = baseTitle;
-  });
-  $("dClose").addEventListener("click", closeDetail);
-  dlg.addEventListener("click", (e) => {
-    if (e.target === dlg) closeDetail();
-  });
-  const baseTitle = document.title;
-  window.addEventListener("popstate", () => {
-    if (dlg.open && !/^\/a\//.test(location.pathname)) {
-      returnUrl = null;
-      dlg.close();
-    }
-  });
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest("a.card-link");
-    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    e.preventDefault();
-    const id = Number(a.dataset.id);
-    openDetail(id);
-  });
+  const qInput = $("q");
   const sf = $("searchForm");
-  sf.addEventListener("submit", (e) => {
-    if (boot.kind === "home" && grid()) {
+  let qt;
+  if (qInput) {
+    qInput.addEventListener("input", () => {
+      $("qClear") && ($("qClear").hidden = !qInput.value);
+      if (!isCatalogue()) return;
+      clearTimeout(qt);
+      qt = setTimeout(() => {
+        const v = qInput.value.trim();
+        if (v === state.q) return;
+        state.q = v;
+        refresh();
+      }, 220);
+    });
+    $("qClear") && $("qClear").addEventListener("click", () => {
+      qInput.value = "";
+      qInput.focus();
+      $("qClear").hidden = true;
+      if (isCatalogue() && state.q) {
+        state.q = "";
+        refresh();
+      }
+    });
+  }
+  sf && sf.addEventListener("submit", (e) => {
+    if (isCatalogue()) {
       e.preventDefault();
-      state.q = $("q").value.trim();
-      state.fav = false;
-      $("favBtn").setAttribute("aria-pressed", false);
-      history.replaceState({}, "", state.q ? "/?q=" + encodeURIComponent(state.q) : "/");
+      clearTimeout(qt);
+      state.q = qInput.value.trim();
       refresh();
-      $("catalogue") && $("catalogue").scrollIntoView({ behavior: "smooth", block: "start" });
+      const c = $("catalogue");
+      c && c.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (!qInput.value.trim()) {
+      e.preventDefault();
+      location.href = "/explorer";
     }
   });
-  const catEl = document.getElementById("catalogue");
+  const chips = $("chips");
+  chips && boot.kind === "explore" && chips.addEventListener("click", (e) => {
+    const c = e.target.closest(".chip");
+    if (!c || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    state.category = c.dataset.cat || "";
+    refresh();
+  });
   $("format") && $("format").addEventListener("change", (e) => {
     state.format = e.target.value;
     refresh();
@@ -239,180 +279,102 @@
     state.sort = e.target.value;
     refresh();
   });
-  $("moreBtn") && $("moreBtn").addEventListener("click", () => load(false));
-  $("resetBtn") && $("resetBtn").addEventListener("click", () => {
-    Object.assign(state, { q: "", format: "", sort: "recent", fav: false });
-    $("q").value = "";
-    $("format").value = "";
-    $("sort").value = "";
-    $("sort").value = "recent";
-    $("favBtn").setAttribute("aria-pressed", false);
-    history.replaceState({}, "", location.pathname);
+  $("moreBtn") && boot.kind !== "favorites" && $("moreBtn").addEventListener("click", () => load(false));
+  const reset = () => {
+    Object.assign(state, { q: "", format: "", sort: "recent", category: boot.kind === "category" ? boot.category : "" });
+    if (qInput) qInput.value = "";
     refresh();
-  });
-  $("favBtn").addEventListener("click", () => {
-    if (!grid()) {
-      location.href = "/";
-      return;
-    }
-    state.fav = !state.fav;
-    $("favBtn").setAttribute("aria-pressed", state.fav);
-    refresh();
-    catEl && catEl.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) {
-      e.preventDefault();
-      $("q").focus();
-    }
-  });
-  window.addEventListener("scroll", () => $("top").classList.toggle("scrolled", scrollY > 8), { passive: true });
-  const ud = $("uploadDlg");
-  $("uploadBtn").addEventListener("click", () => {
-    $("uToken").value = sessionStorage.getItem("adminToken") || "";
-    $("uMsg").textContent = "";
-    ud.showModal();
-  });
-  $("uClose").addEventListener("click", () => ud.close());
-  ud.addEventListener("click", (e) => {
-    if (e.target === ud) ud.close();
-  });
-  $("uFile").addEventListener("change", (e) => {
-    const f = e.target.files[0];
-    $("uPreviewRow").hidden = !(f && /\.psd$/i.test(f.name));
-  });
-  const loadImg = (file) => new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file), img = new Image();
-    img.onload = () => resolve({ img, url });
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      reject(new Error("Image illisible : " + file.name));
-    };
-    img.src = url;
-  });
-  const toBlob = (canvas, type, q) => new Promise((r) => canvas.toBlob(r, type, q));
-  async function prepare(imageFile) {
-    const { img, url } = await loadImg(imageFile);
-    const w = img.naturalWidth || 800, h = img.naturalHeight || 800;
-    const tw = Math.min(640, w), th = Math.max(1, Math.round(h * tw / w));
-    const c = document.createElement("canvas");
-    c.width = tw;
-    c.height = th;
-    c.getContext("2d").drawImage(img, 0, 0, tw, th);
-    const s = document.createElement("canvas");
-    s.width = s.height = 8;
-    const sx = s.getContext("2d", { willReadFrequently: true });
-    sx.drawImage(img, 0, 0, 8, 8);
-    const px = sx.getImageData(0, 0, 8, 8).data;
-    let r = 0, g = 0, b = 0;
-    for (let i = 0; i < px.length; i += 4) {
-      r += px[i];
-      g += px[i + 1];
-      b += px[i + 2];
-    }
-    const n = px.length / 4, hex = (v) => Math.round(v / n).toString(16).padStart(2, "0");
-    const blob = await toBlob(c, "image/webp", 0.78);
-    URL.revokeObjectURL(url);
-    if (!blob) throw new Error("Impossible de créer la miniature");
-    return { w, h, color: "#" + hex(r) + hex(g) + hex(b), thumb: blob };
+  };
+  $("resetBtn") && $("resetBtn").addEventListener("click", reset);
+  $("resetBtn2") && $("resetBtn2").addEventListener("click", reset);
+
+  /* ---------- Page Favoris ---------- */
+  const fv = { page: 0, hasMore: false, busy: false, total: 0 };
+  function favView() {
+    if (boot.kind !== "favorites") return;
+    const n = grid().children.length;
+    const none = favs.size === 0;
+    $("favEmpty").hidden = !none;
+    $("favLoading").hidden = true;
+    $("resultLine").textContent = none ? "" : `${favs.size} favori${favs.size > 1 ? "s" : ""}`;
+    if (!none && n === 0 && !fv.busy) loadFavs(true);
   }
-  async function psdSize(file) {
-    const v = new DataView(await file.slice(0, 26).arrayBuffer());
-    if (v.getUint32(0) !== 943870035) throw new Error("Fichier PSD invalide");
-    return { h: v.getUint32(14), w: v.getUint32(18) };
-  }
-  async function putSigned(url, blob, type, onFail) {
-    const body = new FormData();
-    body.append("cacheControl", "31536000");
-    body.append("", blob);
-    const r = await fetch(url, { method: "PUT", body, headers: { "x-upsert": "false" } });
-    if (!r.ok) throw new Error(onFail + " (" + r.status + ")");
-  }
-  $("uForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const msg = $("uMsg"), btn = $("uSubmit");
-    const fd = new FormData(e.target);
-    const token = fd.get("token"), file = fd.get("file"), prev = fd.get("preview");
-    const hasPrev = prev && prev.size;
-    const say = (t, err) => {
-      msg.className = "u-msg" + (err ? " err" : "");
-      msg.textContent = t;
-    };
-    btn.disabled = true;
+  async function loadFavs(replace) {
+    if (fv.busy) return;
+    if (!favs.size) return favView();
+    fv.busy = true;
+    const page = replace ? 1 : fv.page + 1;
     try {
-      const ext = (file.name.split(".").pop() || "").toLowerCase().replace("jpeg", "jpg");
-      const isPsd = ext === "psd";
-      if (isPsd && !hasPrev) throw new Error("Un PSD nécessite une image d’aperçu (PNG/JPG)");
-      say("Préparation de l’aperçu…");
-      const info = await prepare(isPsd ? prev : file);
-      if (isPsd) {
-        const d = await psdSize(file);
-        info.w = d.w;
-        info.h = d.h;
-      }
-      say("Autorisation d’envoi…");
-      const auth = { "content-type": "application/json", "x-admin-token": token };
-      const urls = await api("/api/admin/upload-urls", { method: "POST", headers: auth, body: JSON.stringify({ format: ext }) });
-      if (file.size > urls.maxMb * 1048576) throw new Error(`Fichier trop lourd (max ${urls.maxMb} Mo)`);
-      say("Envoi du fichier…");
-      await putSigned(urls.file.url, file, file.type, "Échec de l’envoi du fichier");
-      await putSigned(urls.thumb.url, info.thumb, "image/webp", "Échec de l’envoi de la miniature");
-      say("Enregistrement…");
-      await api("/api/admin/assets", {
-        method: "POST",
-        headers: auth,
-        body: JSON.stringify({
-          title: fd.get("title"),
-          description: fd.get("description"),
-          category: fd.get("category"),
-          tags: String(fd.get("tags") || "").split(","),
-          format: urls.format,
-          filePath: urls.file.path,
-          thumbPath: urls.thumb.path,
-          width: info.w,
-          height: info.h,
-          size: file.size,
-          color: info.color
-        })
-      });
-      sessionStorage.setItem("adminToken", token);
-      e.target.reset();
-      $("uPreviewRow").hidden = true;
-      say("");
-      ud.close();
-      toast("Asset publié");
-      refresh();
-    } catch (err) {
-      say(err.message, true);
+      const d = await api(`/api/assets?ids=${[...favs].join(",")}&page=${page}`);
+      fv.page = page;
+      fv.hasMore = d.hasMore;
+      paint(d.items, replace);
+      $("moreBtn").hidden = !d.hasMore;
+      $("favLoading").hidden = true;
+      $("resultLine").textContent = `${favs.size} favori${favs.size > 1 ? "s" : ""}`;
+      $("favEmpty").hidden = d.total > 0;
+    } catch {
+      $("favLoading").textContent = "Chargement impossible. Actualisez la page pour réessayer.";
     } finally {
-      btn.disabled = false;
+      fv.busy = false;
+    }
+  }
+  if (boot.kind === "favorites") {
+    $("moreBtn").addEventListener("click", () => loadFavs(false));
+    favs.size ? loadFavs(true) : favView();
+  }
+
+  /* ---------- Fiche ressource ---------- */
+  const lb = $("lightbox");
+  const zb = $("zoomBtn");
+  if (lb && zb) {
+    zb.addEventListener("click", () => {
+      $("lbImg").src = zb.dataset.src;
+      $("lbImg").alt = zb.querySelector("img").alt;
+      lb.showModal();
+    });
+    $("lbClose").addEventListener("click", () => lb.close());
+    lb.addEventListener("click", (e) => {
+      if (e.target === lb || e.target.classList.contains("lb-scroll")) lb.close();
+    });
+    $("lbImg").addEventListener("click", (e) => e.currentTarget.classList.toggle("full"));
+    lb.addEventListener("close", () => $("lbImg").classList.remove("full"));
+  }
+  const sh = $("shareBtn");
+  sh && sh.addEventListener("click", async () => {
+    const url = location.origin + "/a/" + (boot.assetSlug || boot.assetId);
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: boot.assetTitle || document.title, url });
+        return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      toast("Lien copié");
+    } catch {
+      toast(url);
     }
   });
-  (function init() {
-    updateFavCount();
-    $("uploadBtn").hidden = !boot.meta.uploadEnabled;
-    const sel = $("uCat");
-    sel && sel.replaceChildren(...boot.meta.categories.map((c) => el("option", { value: c.name, text: c.name })));
-    const p = new URLSearchParams(location.search);
-    if (grid() && boot.kind !== "asset" && boot.kind !== "missing") {
-      state.q = p.get("q") || "";
-      state.format = p.get("format") || "";
-      if (["popular", "liked"].includes(p.get("sort"))) state.sort = p.get("sort");
-      $("q").value = state.q;
-      $("format").value = state.format;
-      $("sort").value = state.sort;
-      if (state.q || state.format || state.sort !== "recent") {
-        refresh();
-        if (state.q && catEl) setTimeout(() => catEl.scrollIntoView({ block: "start" }), 60);
-      }
+  document.addEventListener("click", (e) => {
+    const d = e.target.closest("[data-dl]");
+    if (d) setTimeout(() => toast(`Téléchargement lancé : ${d.dataset.dl}`), 250);
+  });
+
+  /* ---------- Global ---------- */
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName) && qInput) {
+      e.preventDefault();
+      qInput.focus();
     }
-    const row = document.querySelector(".actions-row");
-    if (row && boot.assetId) {
-      const like = el("button", { class: "btn icon", type: "button", "aria-label": "Ajouter aux favoris", "aria-pressed": favs.has(boot.assetId) });
-      like.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.5 5.3 5.3 0 0 1 21.3 12C19 16.4 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
-      like.onclick = () => toggleFav({ id: boot.assetId }, like);
-      const share = el("button", { class: "btn", type: "button", onclick: () => navigator.clipboard.writeText(location.href).then(() => toast("Lien copié")) }, "Copier le lien");
-      row.append(like, share);
-    }
-  })();
+  });
+  const top = $("top");
+  const onScroll = () => top.classList.toggle("scrolled", scrollY > 8);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  hydrateFavs();
+  updateFavCount();
+  syncControls();
 })();
