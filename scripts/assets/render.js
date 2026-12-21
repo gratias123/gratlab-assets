@@ -137,4 +137,4 @@ async function renderProduct(prod, format, name, outDir) {
   const color = "#" + [dominant.r, dominant.g, dominant.b].map((v) => v.toString(16).padStart(2, "0")).join("");
   return { file: `/demo/files/${name}.${format}`, thumb: `/demo/thumbs/${name}.webp`, size: fs.statSync(filePath).size, w: prod.w, h: prod.h, color, layers: prod.layers.map((l) => l.name), fonts: [...(prod._fonts || [])] };
 }
-module.exports = { renderProduct, compositeSvg, slug };
+module.exports = { renderProduct, compositeSvg, slug, splitTop, stripMeta, toRaw };

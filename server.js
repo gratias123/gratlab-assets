@@ -10,6 +10,7 @@ const { sb, bucket, publicUrl, baseUrl, hasServiceKey } = require("./lib/supabas
 const { CATEGORIES, FORMATS, MAX_FILE_MB, slugify, CATEGORY_SLUGS } = require("./lib/constants");
 const { renderPage, sitemap, robots } = require("./lib/seo");
 const { BY_SLUG, COLLECTIONS, belongs } = require("./lib/collections");
+const studio = require("./lib/studio");
 const PORT = process.env.PORT || 3e3;
 const PAGE_SIZE = 24;
 const SORTS = ["recent", "popular", "downloads", "liked", "oldest"];
@@ -74,6 +75,7 @@ function publicAsset(r) {
     createdAt: r.created_at,
     transparent: (r.tags || []).includes("fond transparent"),
     layers: layerInfo(r.description),
+    studio: studio.has(r.file_path),
     thumb: publicUrl(r.thumb_path),
     preview: !isPsd && r.file_path ? publicUrl(r.file_path) : publicUrl(r.thumb_path.replace("/demo/thumbs/", "/demo/previews/"))
   };
@@ -360,6 +362,24 @@ const deleteAsset = ah(async (req, res) => {
 });
 app.delete("/api/admin/assets/:id", writeLimiter, requireAdmin, deleteAsset);
 app.delete("/api/assets/:id", writeLimiter, requireAdmin, deleteAsset);
+app.get("/api/studio/templates", ah(async (req, res) => {
+  const rows = await allAssets();
+  const items = [];
+  for (const r of rows) {
+    const d = studio.info(r.file_path);
+    if (!d) continue;
+    const a = publicAsset(r);
+    items.push({ id: a.id, title: a.title, category: a.category, thumb: a.thumb, w: d.w, h: d.h, texts: d.texts, images: d.images });
+  }
+  res.set("Cache-Control", cdn(300, 3600)).json({ items });
+}));
+app.get("/api/studio/template/:id", ah(async (req, res) => {
+  const id = parseInt(req.params.id, 10);
+  const r = Number.isSafeInteger(id) ? (await allAssets()).find((x) => x.id === id) : null;
+  if (!r || !studio.has(r.file_path)) return res.status(404).json({ error: "Modèle indisponible dans Studio" });
+  const a = publicAsset(r);
+  res.set("Cache-Control", cdn(300, 3600)).json({ id: a.id, slug: a.slug, title: a.title, url: `/studio/docs/${studio.nameOf(r.file_path)}.json` });
+}));
 app.use("/api", (req, res) => res.status(404).json({ error: "Route inconnue" }));
 const TEMPLATE = fs.readFileSync(path.join(__dirname, "views", "index.html"), "utf8");
 const siteUrl = (req) => process.env.SITE_URL || `${req.protocol}://${req.get("host")}`;
@@ -405,6 +425,11 @@ app.get("/favoris", ah(async (req, res) => {
 app.get("/admin", (req, res) => {
   res.set("X-Robots-Tag", "noindex, nofollow, noarchive").set("Cache-Control", "no-store").sendFile(path.join(__dirname, "public", "admin", "index.html"));
 });
+const studioShell = (req, res) => {
+  res.status(200).set("Content-Type", "text/html; charset=utf-8").set("Cache-Control", "no-cache").set("X-Robots-Tag", "noindex, nofollow").send(studio.shell());
+};
+app.get("/studio", (req, res) => res.redirect(302, "/studio/new"));
+app.get(/^\/studio\/(new|p-[a-z0-9]+|\d+)\/?$/i, studioShell);
 app.get("/c/:slug", ah(async (req, res) => {
   const category = CATEGORY_SLUGS[req.params.slug];
   if (!category) return res.redirect(301, "/");

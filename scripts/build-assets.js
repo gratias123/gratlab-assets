@@ -3,6 +3,8 @@ const fs = require("fs");
 const path = require("path");
 const sharp = require("sharp");
 const { renderProduct, slug } = require("./assets/render");
+const studio = require("./assets/studio-export");
+const studioShell = require("../lib/studio");
 const { text, rect, circle, PAL } = require("./assets/lib");
 const ROOT = path.join(__dirname, "..");
 const OUT = path.join(ROOT, "public", "demo");
@@ -49,6 +51,9 @@ async function ogImage(thumbs) {
   fs.mkdirSync(path.join(OUT, "files"), { recursive: true });
   fs.mkdirSync(path.join(OUT, "thumbs"), { recursive: true });
   copyFonts();
+  studio.copyStudioAssets(ROOT);
+  const studioIndex = {};
+  const only = process.env.STUDIO_ONLY ? process.env.STUDIO_ONLY.split(",") : null;
   const manifest = [];
   const thumbsForOg = [];
   for (const [title, category, fn, args, tags, desc, fmt] of ordered()) {
@@ -56,6 +61,7 @@ async function ogImage(thumbs) {
     const format = fmt || (prod.layers.length > 1 && category !== "Motifs & Textures" && category !== "Arrière-plans" ? "psd" : "png");
     const name = slug(title);
     const r = await renderProduct(prod, format, name, OUT);
+    if (!only || only.includes(name)) studioIndex[name] = await studio.emit({ prod, title, category, name, file: r.file, format, root: ROOT });
     const layerNote = format === "psd" ? ` Fichier PSD à ${r.layers.length} calque${r.layers.length > 1 ? "s" : ""} : ${r.layers.join(", ")}.` : "";
     const FN = { brico: "Bricolage Grotesque", serif: "DM Serif Display", bebas: "Bebas Neue", sans: "DM Sans", grot: "Space Grotesk", syne: "Syne" };
     const fontNote = format === "psd" && r.fonts && r.fonts.length ? ` Textes modifiables avec l’outil texte : installez les polices gratuites ${r.fonts.map((k) => FN[k] || k).join(", ")} (Google Fonts).` : "";
@@ -75,6 +81,8 @@ async function ogImage(thumbs) {
     if (thumbsForOg.length < 3 && category === "Mockups") thumbsForOg.push(fs.readFileSync(path.join(OUT, "thumbs", `${name}.webp`)));
     console.log(`  ${format.toUpperCase().padEnd(3)} ${title}`);
   }
+  fs.writeFileSync(path.join(ROOT, "lib", "studio-index.json"), JSON.stringify(studioIndex));
+  studioShell.writeShell(ROOT);
   await ogImage(thumbsForOg);
   fs.writeFileSync(path.join(__dirname, "demo-manifest.json"), JSON.stringify(manifest, null, 1));
   console.log(`${manifest.length} produits générés dans public/demo`);

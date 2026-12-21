@@ -45,7 +45,7 @@
   ],
   "functions": {
     "server.js": {
-      "includeFiles": "views/**"
+      "includeFiles": "{views/**,lib/studio-index.json,lib/studio-shell.html}"
     }
   }
 }

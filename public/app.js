@@ -96,7 +96,7 @@
   const cardHtml = (a) => `<li class="card" data-id="${a.id}" style="--tint:${esc(a.color || "#e4e8e2")}">
 <a href="/a/${esc(a.slug)}" class="card-link" aria-label="${esc(a.title)}, ${esc(a.format.toUpperCase())}" tabindex="-1"><span class="card-img${a.transparent ? " transp" : ""}" style="aspect-ratio:${ratioOf(a)}"><img src="${esc(a.thumb)}" alt="${esc(a.title)}" width="${a.width || 640}" height="${a.height || 800}" loading="lazy" decoding="async"></span></a>
 <button class="fav" type="button" data-fav="${a.id}" aria-pressed="false" aria-label="Ajouter « ${esc(a.title)} » aux favoris">${heart}</button>
-<div class="card-meta"><a class="card-title" href="/a/${esc(a.slug)}">${esc(a.title)}</a><p class="card-sub"><span>${esc(a.category)}</span><span class="fmt fmt-${esc(a.format)}">${esc(a.format.toUpperCase())}</span><span class="free">Gratuit</span>${a.downloads > 0 ? `<span class="dlc" title="Téléchargements">${dlIco}${a.downloads}</span>` : ""}</p></div></li>`;
+<div class="card-meta"><a class="card-title" href="/a/${esc(a.slug)}">${esc(a.title)}</a><p class="card-sub"><span>${esc(a.category)}</span><span class="fmt fmt-${esc(a.format)}">${esc(a.format.toUpperCase())}</span><span class="free">Gratuit</span>${a.downloads > 0 ? `<span class="dlc" title="Téléchargements">${dlIco}${a.downloads}</span>` : ""}</p>${a.studio ? `<a class="card-edit" href="/studio/${a.id}">Personnaliser</a>` : ""}</div></li>`;
   const grid = () => $("grid");
   function paint(items, replace) {
     const g = grid();

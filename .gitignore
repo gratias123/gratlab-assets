@@ -6,3 +6,10 @@ data/
 public/demo/
 public/fonts/
 public/og.png
+
+public/studio/docs/
+public/studio/img/
+public/studio/fonts/
+public/studio/vendor/
+lib/studio-index.json
+lib/studio-shell.html

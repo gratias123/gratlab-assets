@@ -1,0 +1,5032 @@
+{
+ "summary": {
+  "total": 228,
+  "valide": 228,
+  "corriger": 0,
+  "reconstruire": 0,
+  "studio": 228,
+  "avecTextes": 66
+ },
+ "rows": [
+  {
+   "id": null,
+   "name": "icone-panier-commerce-paiement",
+   "title": "Icône Panier — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-sac-commerce-paiement",
+   "title": "Icône Sac — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-boutique-commerce-paiement",
+   "title": "Icône Boutique — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-etiquette-commerce-paiement",
+   "title": "Icône Étiquette — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-carte-bancaire-commerce-paiement",
+   "title": "Icône Carte bancaire — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-mobile-money-commerce-paiement",
+   "title": "Icône Mobile Money — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-pieces-commerce-paiement",
+   "title": "Icône Pièces — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-facture-commerce-paiement",
+   "title": "Icône Facture — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-livraison-commerce-paiement",
+   "title": "Icône Livraison — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-colis-commerce-paiement",
+   "title": "Icône Colis — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-recu-commerce-paiement",
+   "title": "Icône Reçu — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-code-barres-commerce-paiement",
+   "title": "Icône Code-barres — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-caisse-commerce-paiement",
+   "title": "Icône Caisse — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-cadeau-commerce-paiement",
+   "title": "Icône Cadeau — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-remise-commerce-paiement",
+   "title": "Icône Remise — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-portefeuille-commerce-paiement",
+   "title": "Icône Portefeuille — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-ventes-commerce-paiement",
+   "title": "Icône Ventes — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-banque-commerce-paiement",
+   "title": "Icône Banque — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-coffre-commerce-paiement",
+   "title": "Icône Coffre — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-calculatrice-commerce-paiement",
+   "title": "Icône Calculatrice — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-billet-commerce-paiement",
+   "title": "Icône Billet — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-boite-commerce-paiement",
+   "title": "Icône Boîte — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-retour-commerce-paiement",
+   "title": "Icône Retour — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-panier-plein-commerce-paiement",
+   "title": "Icône Panier plein — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-avis-commerce-paiement",
+   "title": "Icône Avis — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-scanner-qr-commerce-paiement",
+   "title": "Icône Scanner QR — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-horloge-commerce-paiement",
+   "title": "Icône Horloge — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-localisation-commerce-paiement",
+   "title": "Icône Localisation — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-assistance-commerce-paiement",
+   "title": "Icône Assistance — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-garantie-commerce-paiement",
+   "title": "Icône Garantie — Commerce & paiement",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-message-communication-reseaux",
+   "title": "Icône Message — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-appel-communication-reseaux",
+   "title": "Icône Appel — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-video-communication-reseaux",
+   "title": "Icône Vidéo — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-e-mail-communication-reseaux",
+   "title": "Icône E-mail — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-partage-communication-reseaux",
+   "title": "Icône Partage — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-megaphone-communication-reseaux",
+   "title": "Icône Mégaphone — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-discussion-communication-reseaux",
+   "title": "Icône Discussion — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-arobase-communication-reseaux",
+   "title": "Icône Arobase — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-hashtag-communication-reseaux",
+   "title": "Icône Hashtag — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-j-aime-communication-reseaux",
+   "title": "Icône J’aime — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-abonnes-communication-reseaux",
+   "title": "Icône Abonnés — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-notification-communication-reseaux",
+   "title": "Icône Notification — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-micro-communication-reseaux",
+   "title": "Icône Micro — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-haut-parleur-communication-reseaux",
+   "title": "Icône Haut-parleur — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-envoyer-communication-reseaux",
+   "title": "Icône Envoyer — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-lien-communication-reseaux",
+   "title": "Icône Lien — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-globe-communication-reseaux",
+   "title": "Icône Globe — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-wi-fi-communication-reseaux",
+   "title": "Icône Wi-Fi — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-flux-communication-reseaux",
+   "title": "Icône Flux — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-calendrier-communication-reseaux",
+   "title": "Icône Calendrier — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-podcast-communication-reseaux",
+   "title": "Icône Podcast — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-lecture-communication-reseaux",
+   "title": "Icône Lecture — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-appareil-photo-communication-reseaux",
+   "title": "Icône Appareil photo — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-image-communication-reseaux",
+   "title": "Icône Image — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-galerie-communication-reseaux",
+   "title": "Icône Galerie — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-emoji-communication-reseaux",
+   "title": "Icône Émoji — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-commentaire-communication-reseaux",
+   "title": "Icône Commentaire — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-direct-communication-reseaux",
+   "title": "Icône Direct — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-annonce-communication-reseaux",
+   "title": "Icône Annonce — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-boite-de-reception-communication-reseaux",
+   "title": "Icône Boîte de réception — Communication & réseaux",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-livre-travail-education",
+   "title": "Icône Livre — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-diplome-travail-education",
+   "title": "Icône Diplôme — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-crayon-travail-education",
+   "title": "Icône Crayon — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-regle-travail-education",
+   "title": "Icône Règle — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-ordinateur-travail-education",
+   "title": "Icône Ordinateur — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-code-travail-education",
+   "title": "Icône Code — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-base-de-donnees-travail-education",
+   "title": "Icône Base de données — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-serveur-travail-education",
+   "title": "Icône Serveur — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-cloud-travail-education",
+   "title": "Icône Cloud — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-mallette-travail-education",
+   "title": "Icône Mallette — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-histogramme-travail-education",
+   "title": "Icône Histogramme — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-camembert-travail-education",
+   "title": "Icône Camembert — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-objectif-travail-education",
+   "title": "Icône Objectif — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-idee-travail-education",
+   "title": "Icône Idée — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-puzzle-travail-education",
+   "title": "Icône Puzzle — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-boussole-travail-education",
+   "title": "Icône Boussole — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-trophee-travail-education",
+   "title": "Icône Trophée — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-chrono-travail-education",
+   "title": "Icône Chrono — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-loupe-travail-education",
+   "title": "Icône Loupe — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-dossier-travail-education",
+   "title": "Icône Dossier — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-fichier-travail-education",
+   "title": "Icône Fichier — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-imprimante-travail-education",
+   "title": "Icône Imprimante — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-tableau-travail-education",
+   "title": "Icône Tableau — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-ecole-travail-education",
+   "title": "Icône École — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-equipe-travail-education",
+   "title": "Icône Équipe — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-certificat-travail-education",
+   "title": "Icône Certificat — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-liste-travail-education",
+   "title": "Icône Liste — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-fusee-travail-education",
+   "title": "Icône Fusée — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-cerveau-travail-education",
+   "title": "Icône Cerveau — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-bureau-travail-education",
+   "title": "Icône Bureau — Travail & éducation",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-accueil-interface-systeme",
+   "title": "Icône Accueil — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-menu-interface-systeme",
+   "title": "Icône Menu — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-fermer-interface-systeme",
+   "title": "Icône Fermer — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-valider-interface-systeme",
+   "title": "Icône Valider — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-ajouter-interface-systeme",
+   "title": "Icône Ajouter — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-retirer-interface-systeme",
+   "title": "Icône Retirer — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-fleche-haut-interface-systeme",
+   "title": "Icône Flèche haut — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-fleche-bas-interface-systeme",
+   "title": "Icône Flèche bas — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-fleche-gauche-interface-systeme",
+   "title": "Icône Flèche gauche — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-fleche-droite-interface-systeme",
+   "title": "Icône Flèche droite — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-recherche-interface-systeme",
+   "title": "Icône Recherche — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-reglages-interface-systeme",
+   "title": "Icône Réglages — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-utilisateur-interface-systeme",
+   "title": "Icône Utilisateur — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-verrou-interface-systeme",
+   "title": "Icône Verrou — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-cadenas-ouvert-interface-systeme",
+   "title": "Icône Cadenas ouvert — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-voir-interface-systeme",
+   "title": "Icône Voir — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-masquer-interface-systeme",
+   "title": "Icône Masquer — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-corbeille-interface-systeme",
+   "title": "Icône Corbeille — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-modifier-interface-systeme",
+   "title": "Icône Modifier — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-copier-interface-systeme",
+   "title": "Icône Copier — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-telecharger-interface-systeme",
+   "title": "Icône Télécharger — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-televerser-interface-systeme",
+   "title": "Icône Téléverser — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-filtre-interface-systeme",
+   "title": "Icône Filtre — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-tri-interface-systeme",
+   "title": "Icône Tri — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-actualiser-interface-systeme",
+   "title": "Icône Actualiser — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-info-interface-systeme",
+   "title": "Icône Info — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-alerte-interface-systeme",
+   "title": "Icône Alerte — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-aide-interface-systeme",
+   "title": "Icône Aide — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-favori-interface-systeme",
+   "title": "Icône Favori — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-signet-interface-systeme",
+   "title": "Icône Signet — Interface & système",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-sante-services-vie-quotidienne",
+   "title": "Icône Santé — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-pouls-services-vie-quotidienne",
+   "title": "Icône Pouls — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-maison-services-vie-quotidienne",
+   "title": "Icône Maison — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-voiture-services-vie-quotidienne",
+   "title": "Icône Voiture — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-moto-services-vie-quotidienne",
+   "title": "Icône Moto — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-bus-services-vie-quotidienne",
+   "title": "Icône Bus — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-valise-services-vie-quotidienne",
+   "title": "Icône Valise — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-electricite-services-vie-quotidienne",
+   "title": "Icône Électricité — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-eau-services-vie-quotidienne",
+   "title": "Icône Eau — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-feuille-services-vie-quotidienne",
+   "title": "Icône Feuille — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-soleil-services-vie-quotidienne",
+   "title": "Icône Soleil — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-pluie-services-vie-quotidienne",
+   "title": "Icône Pluie — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-restaurant-services-vie-quotidienne",
+   "title": "Icône Restaurant — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-cafe-services-vie-quotidienne",
+   "title": "Icône Café — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-courses-services-vie-quotidienne",
+   "title": "Icône Courses — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-musique-services-vie-quotidienne",
+   "title": "Icône Musique — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-football-services-vie-quotidienne",
+   "title": "Icône Football — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-telephone-services-vie-quotidienne",
+   "title": "Icône Téléphone — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-c-ur-sante-services-vie-quotidienne",
+   "title": "Icône Cœur santé — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-pharmacie-services-vie-quotidienne",
+   "title": "Icône Pharmacie — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-mariage-services-vie-quotidienne",
+   "title": "Icône Mariage — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-ballon-services-vie-quotidienne",
+   "title": "Icône Ballon — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-etoile-services-vie-quotidienne",
+   "title": "Icône Étoile — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-lune-services-vie-quotidienne",
+   "title": "Icône Lune — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-montagne-services-vie-quotidienne",
+   "title": "Icône Montagne — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-velo-services-vie-quotidienne",
+   "title": "Icône Vélo — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-casque-audio-services-vie-quotidienne",
+   "title": "Icône Casque audio — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-arbre-services-vie-quotidienne",
+   "title": "Icône Arbre — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-parapluie-services-vie-quotidienne",
+   "title": "Icône Parapluie — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "icone-panneau-solaire-services-vie-quotidienne",
+   "title": "Icône Panneau solaire — Services & vie quotidienne",
+   "category": "Icônes & UI",
+   "format": "psd",
+   "w": 512,
+   "h": 512,
+   "studio": "présent",
+   "texts": 0,
+   "images": 0,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 0 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "mockup-telephone-face",
+   "title": "Mockup Téléphone — Face",
+   "category": "Mockups",
+   "format": "psd",
+   "w": 1500,
+   "h": 1800,
+   "studio": "présent",
+   "texts": 0,
+   "images": 4,
+   "shapes": 3,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 4 images, 3 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "mockup-deux-telephones",
+   "title": "Mockup Deux téléphones",
+   "category": "Mockups",
+   "format": "psd",
+   "w": 1800,
+   "h": 1500,
+   "studio": "présent",
+   "texts": 0,
+   "images": 5,
+   "shapes": 2,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 5 images, 2 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "mockup-ordinateur-portable",
+   "title": "Mockup Ordinateur portable",
+   "category": "Mockups",
+   "format": "psd",
+   "w": 1800,
+   "h": 1300,
+   "studio": "présent",
+   "texts": 0,
+   "images": 3,
+   "shapes": 2,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 3 images, 2 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "mockup-fenetre-de-navigateur",
+   "title": "Mockup Fenêtre de navigateur",
+   "category": "Mockups",
+   "format": "psd",
+   "w": 1800,
+   "h": 1200,
+   "studio": "présent",
+   "texts": 0,
+   "images": 3,
+   "shapes": 2,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 3 images, 2 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "mockup-cartes-de-visite",
+   "title": "Mockup Cartes de visite",
+   "category": "Mockups",
+   "format": "psd",
+   "w": 1800,
+   "h": 1200,
+   "studio": "présent",
+   "texts": 0,
+   "images": 3,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 3 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "mockup-affiche-encadree",
+   "title": "Mockup Affiche encadrée",
+   "category": "Mockups",
+   "format": "psd",
+   "w": 1600,
+   "h": 2000,
+   "studio": "présent",
+   "texts": 0,
+   "images": 4,
+   "shapes": 2,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 4 images, 2 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "mockup-telephone-livraison",
+   "title": "Mockup Téléphone — Livraison",
+   "category": "Mockups",
+   "format": "psd",
+   "w": 1500,
+   "h": 1800,
+   "studio": "présent",
+   "texts": 0,
+   "images": 4,
+   "shapes": 3,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 4 images, 3 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "mockup-telephone-apprentissage",
+   "title": "Mockup Téléphone — Apprentissage",
+   "category": "Mockups",
+   "format": "psd",
+   "w": 1500,
+   "h": 1800,
+   "studio": "présent",
+   "texts": 0,
+   "images": 4,
+   "shapes": 3,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 4 images, 3 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "mockup-ordinateur-portable-rose",
+   "title": "Mockup Ordinateur portable — Rose",
+   "category": "Mockups",
+   "format": "psd",
+   "w": 1800,
+   "h": 1300,
+   "studio": "présent",
+   "texts": 0,
+   "images": 3,
+   "shapes": 2,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 3 images, 2 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "mockup-fenetre-de-navigateur-sable",
+   "title": "Mockup Fenêtre de navigateur — Sable",
+   "category": "Mockups",
+   "format": "psd",
+   "w": 1800,
+   "h": 1200,
+   "studio": "présent",
+   "texts": 0,
+   "images": 3,
+   "shapes": 2,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 3 images, 2 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "mockup-cartes-de-visite-indigo",
+   "title": "Mockup Cartes de visite — Indigo",
+   "category": "Mockups",
+   "format": "psd",
+   "w": 1800,
+   "h": 1200,
+   "studio": "présent",
+   "texts": 0,
+   "images": 3,
+   "shapes": 1,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 3 images, 1 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "mockup-affiche-encadree-ocean",
+   "title": "Mockup Affiche encadrée — Océan",
+   "category": "Mockups",
+   "format": "psd",
+   "w": 1600,
+   "h": 2000,
+   "studio": "présent",
+   "texts": 0,
+   "images": 4,
+   "shapes": 2,
+   "fonts": [],
+   "problems": [],
+   "notes": [
+    "0 textes, 4 images, 2 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "tracés et formes modifiables (couleur, épaisseur, taille)",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "certificat-papier",
+   "title": "Certificat — Papier",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1754,
+   "h": 1240,
+   "studio": "présent",
+   "texts": 8,
+   "images": 4,
+   "shapes": 7,
+   "fonts": [
+    "DM Sans",
+    "DM Serif Display"
+   ],
+   "problems": [],
+   "notes": [
+    "8 textes, 4 images, 7 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "certificat-nuit-et-or",
+   "title": "Certificat — Nuit et or",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1754,
+   "h": 1240,
+   "studio": "présent",
+   "texts": 8,
+   "images": 4,
+   "shapes": 7,
+   "fonts": [
+    "DM Sans",
+    "DM Serif Display"
+   ],
+   "problems": [],
+   "notes": [
+    "8 textes, 4 images, 7 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "facture-foret",
+   "title": "Facture — Forêt",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 42,
+   "images": 1,
+   "shapes": 10,
+   "fonts": [
+    "Syne",
+    "DM Sans",
+    "Bricolage Grotesque"
+   ],
+   "problems": [],
+   "notes": [
+    "42 textes, 1 images, 10 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "couvertures-de-stories-a-la-une-papier",
+   "title": "Couvertures de stories à la une — Papier",
+   "category": "Réseaux sociaux",
+   "format": "psd",
+   "w": 1500,
+   "h": 900,
+   "studio": "présent",
+   "texts": 6,
+   "images": 6,
+   "shapes": 15,
+   "fonts": [
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "6 textes, 6 images, 15 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "facture-nuit",
+   "title": "Facture — Nuit",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 42,
+   "images": 1,
+   "shapes": 10,
+   "fonts": [
+    "Syne",
+    "DM Sans",
+    "Bricolage Grotesque"
+   ],
+   "problems": [],
+   "notes": [
+    "42 textes, 1 images, 10 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "cv-premier-emploi-rose",
+   "title": "CV Premier emploi — Rose",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 29,
+   "images": 1,
+   "shapes": 22,
+   "fonts": [
+    "Bricolage Grotesque",
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "29 textes, 1 images, 22 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "couvertures-de-stories-a-la-une-cobalt",
+   "title": "Couvertures de stories à la une — Cobalt",
+   "category": "Réseaux sociaux",
+   "format": "psd",
+   "w": 1500,
+   "h": 900,
+   "studio": "présent",
+   "texts": 6,
+   "images": 6,
+   "shapes": 15,
+   "fonts": [
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "6 textes, 6 images, 15 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "cv-foret",
+   "title": "CV — Forêt",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 30,
+   "images": 1,
+   "shapes": 16,
+   "fonts": [
+    "Bricolage Grotesque",
+    "Syne",
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "30 textes, 1 images, 16 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "cv-bandeau-violet",
+   "title": "CV Bandeau — Violet",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 33,
+   "images": 0,
+   "shapes": 15,
+   "fonts": [
+    "Syne",
+    "DM Sans",
+    "Bricolage Grotesque"
+   ],
+   "problems": [],
+   "notes": [
+    "33 textes, 0 images, 15 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "etiquette-de-bouteille-nuit-et-or",
+   "title": "Étiquette de bouteille — Nuit et or",
+   "category": "Logos & Branding",
+   "format": "psd",
+   "w": 1800,
+   "h": 800,
+   "studio": "présent",
+   "texts": 6,
+   "images": 1,
+   "shapes": 41,
+   "fonts": [
+    "DM Sans",
+    "DM Serif Display",
+    "Bricolage Grotesque"
+   ],
+   "problems": [],
+   "notes": [
+    "6 textes, 1 images, 41 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "annonce-recrutement-foret",
+   "title": "Annonce Recrutement — Forêt",
+   "category": "Réseaux sociaux",
+   "format": "psd",
+   "w": 1080,
+   "h": 1350,
+   "studio": "présent",
+   "texts": 11,
+   "images": 1,
+   "shapes": 17,
+   "fonts": [
+    "DM Sans",
+    "DM Serif Display",
+    "Syne"
+   ],
+   "problems": [],
+   "notes": [
+    "11 textes, 1 images, 17 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "cv-nuit",
+   "title": "CV — Nuit",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 30,
+   "images": 1,
+   "shapes": 16,
+   "fonts": [
+    "Bricolage Grotesque",
+    "Syne",
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "30 textes, 1 images, 16 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "post-chiffres-cles-cobalt",
+   "title": "Post Chiffres clés — Cobalt",
+   "category": "Réseaux sociaux",
+   "format": "psd",
+   "w": 1080,
+   "h": 1350,
+   "studio": "présent",
+   "texts": 9,
+   "images": 1,
+   "shapes": 9,
+   "fonts": [
+    "DM Sans",
+    "Syne",
+    "Bricolage Grotesque"
+   ],
+   "problems": [],
+   "notes": [
+    "9 textes, 1 images, 9 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "cv-bandeau-cobalt",
+   "title": "CV Bandeau — Cobalt",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 33,
+   "images": 0,
+   "shapes": 15,
+   "fonts": [
+    "Syne",
+    "DM Sans",
+    "Bricolage Grotesque"
+   ],
+   "problems": [],
+   "notes": [
+    "33 textes, 0 images, 15 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "etiquette-de-bouteille-papier",
+   "title": "Étiquette de bouteille — Papier",
+   "category": "Logos & Branding",
+   "format": "psd",
+   "w": 1800,
+   "h": 800,
+   "studio": "présent",
+   "texts": 6,
+   "images": 1,
+   "shapes": 41,
+   "fonts": [
+    "DM Sans",
+    "DM Serif Display",
+    "Bricolage Grotesque"
+   ],
+   "problems": [],
+   "notes": [
+    "6 textes, 1 images, 41 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "annonce-recrutement-prune",
+   "title": "Annonce Recrutement — Prune",
+   "category": "Réseaux sociaux",
+   "format": "psd",
+   "w": 1080,
+   "h": 1350,
+   "studio": "présent",
+   "texts": 11,
+   "images": 1,
+   "shapes": 17,
+   "fonts": [
+    "DM Sans",
+    "DM Serif Display",
+    "Syne"
+   ],
+   "problems": [],
+   "notes": [
+    "11 textes, 1 images, 17 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "menu-de-restaurant-foret",
+   "title": "Menu de restaurant — Forêt",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 37,
+   "images": 1,
+   "shapes": 11,
+   "fonts": [
+    "DM Serif Display",
+    "DM Sans",
+    "Bricolage Grotesque"
+   ],
+   "problems": [],
+   "notes": [
+    "37 textes, 1 images, 11 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "post-chiffres-cles-foret",
+   "title": "Post Chiffres clés — Forêt",
+   "category": "Réseaux sociaux",
+   "format": "psd",
+   "w": 1080,
+   "h": 1350,
+   "studio": "présent",
+   "texts": 9,
+   "images": 1,
+   "shapes": 9,
+   "fonts": [
+    "DM Sans",
+    "Syne",
+    "Bricolage Grotesque"
+   ],
+   "problems": [],
+   "notes": [
+    "9 textes, 1 images, 9 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "cv-chronologie-ocean",
+   "title": "CV Chronologie — Océan",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 32,
+   "images": 1,
+   "shapes": 19,
+   "fonts": [
+    "Bricolage Grotesque",
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "32 textes, 1 images, 19 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "etiquette-ronde-kraft",
+   "title": "Étiquette ronde — Kraft",
+   "category": "Logos & Branding",
+   "format": "psd",
+   "w": 1200,
+   "h": 1200,
+   "studio": "présent",
+   "texts": 5,
+   "images": 1,
+   "shapes": 4,
+   "fonts": [
+    "DM Sans",
+    "DM Serif Display"
+   ],
+   "problems": [],
+   "notes": [
+    "5 textes, 1 images, 4 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "papier-a-en-tete-nuit",
+   "title": "Papier à en-tête — Nuit",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 12,
+   "images": 0,
+   "shapes": 6,
+   "fonts": [
+    "Bricolage Grotesque",
+    "DM Sans",
+    "DM Serif Display"
+   ],
+   "problems": [],
+   "notes": [
+    "12 textes, 0 images, 6 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "planche-de-marque-foret",
+   "title": "Planche de marque — Forêt",
+   "category": "Logos & Branding",
+   "format": "psd",
+   "w": 1920,
+   "h": 1080,
+   "studio": "présent",
+   "texts": 21,
+   "images": 10,
+   "shapes": 13,
+   "fonts": [
+    "Bricolage Grotesque",
+    "DM Sans",
+    "Syne"
+   ],
+   "problems": [],
+   "notes": [
+    "21 textes, 10 images, 13 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "menu-de-restaurant-papier",
+   "title": "Menu de restaurant — Papier",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 37,
+   "images": 1,
+   "shapes": 11,
+   "fonts": [
+    "DM Serif Display",
+    "DM Sans",
+    "Bricolage Grotesque"
+   ],
+   "problems": [],
+   "notes": [
+    "37 textes, 1 images, 11 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "story-evenement-nuit",
+   "title": "Story Événement — Nuit",
+   "category": "Réseaux sociaux",
+   "format": "psd",
+   "w": 1080,
+   "h": 1920,
+   "studio": "présent",
+   "texts": 12,
+   "images": 1,
+   "shapes": 754,
+   "fonts": [
+    "Bebas Neue",
+    "Syne",
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "12 textes, 1 images, 754 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "cv-chronologie-ocre",
+   "title": "CV Chronologie — Ocre",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 32,
+   "images": 1,
+   "shapes": 19,
+   "fonts": [
+    "Bricolage Grotesque",
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "32 textes, 1 images, 19 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "etiquette-ronde-prune",
+   "title": "Étiquette ronde — Prune",
+   "category": "Logos & Branding",
+   "format": "psd",
+   "w": 1200,
+   "h": 1200,
+   "studio": "présent",
+   "texts": 5,
+   "images": 1,
+   "shapes": 4,
+   "fonts": [
+    "DM Sans",
+    "DM Serif Display"
+   ],
+   "problems": [],
+   "notes": [
+    "5 textes, 1 images, 4 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "papier-a-en-tete-papier",
+   "title": "Papier à en-tête — Papier",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 12,
+   "images": 0,
+   "shapes": 6,
+   "fonts": [
+    "Bricolage Grotesque",
+    "DM Sans",
+    "DM Serif Display"
+   ],
+   "problems": [],
+   "notes": [
+    "12 textes, 0 images, 6 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "planche-de-marque-nuit-et-or",
+   "title": "Planche de marque — Nuit et or",
+   "category": "Logos & Branding",
+   "format": "psd",
+   "w": 1920,
+   "h": 1080,
+   "studio": "présent",
+   "texts": 21,
+   "images": 10,
+   "shapes": 13,
+   "fonts": [
+    "Bricolage Grotesque",
+    "DM Sans",
+    "Syne"
+   ],
+   "problems": [],
+   "notes": [
+    "21 textes, 10 images, 13 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "cartes-de-visite-papier",
+   "title": "Cartes de visite — Papier",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1620,
+   "h": 1260,
+   "studio": "présent",
+   "texts": 5,
+   "images": 2,
+   "shapes": 13,
+   "fonts": [
+    "Bricolage Grotesque",
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "5 textes, 2 images, 13 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "story-evenement-prune",
+   "title": "Story Événement — Prune",
+   "category": "Réseaux sociaux",
+   "format": "psd",
+   "w": 1080,
+   "h": 1920,
+   "studio": "présent",
+   "texts": 12,
+   "images": 1,
+   "shapes": 754,
+   "fonts": [
+    "Bebas Neue",
+    "Syne",
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "12 textes, 1 images, 754 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "affiche-ceremonie-de-remise-de-diplomes-foret",
+   "title": "Affiche Cérémonie de remise de diplômes — Forêt",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 10,
+   "images": 3,
+   "shapes": 13,
+   "fonts": [
+    "DM Sans",
+    "DM Serif Display"
+   ],
+   "problems": [],
+   "notes": [
+    "10 textes, 3 images, 13 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "etiquette-de-produit-foret",
+   "title": "Étiquette de produit — Forêt",
+   "category": "Logos & Branding",
+   "format": "psd",
+   "w": 1200,
+   "h": 1500,
+   "studio": "présent",
+   "texts": 5,
+   "images": 1,
+   "shapes": 7,
+   "fonts": [
+    "DM Sans",
+    "DM Serif Display"
+   ],
+   "problems": [],
+   "notes": [
+    "5 textes, 1 images, 7 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "couverture-de-presentation-foret",
+   "title": "Couverture de présentation — Forêt",
+   "category": "Digital & web",
+   "format": "psd",
+   "w": 1920,
+   "h": 1080,
+   "studio": "présent",
+   "texts": 6,
+   "images": 1,
+   "shapes": 14,
+   "fonts": [
+    "DM Sans",
+    "Syne"
+   ],
+   "problems": [],
+   "notes": [
+    "6 textes, 1 images, 14 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "couverture-facebook-cobalt",
+   "title": "Couverture Facebook — Cobalt",
+   "category": "Digital & web",
+   "format": "psd",
+   "w": 1640,
+   "h": 624,
+   "studio": "présent",
+   "texts": 4,
+   "images": 2,
+   "shapes": 6,
+   "fonts": [
+    "DM Sans",
+    "Syne"
+   ],
+   "problems": [],
+   "notes": [
+    "4 textes, 2 images, 6 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "cartes-de-visite-nuit",
+   "title": "Cartes de visite — Nuit",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1620,
+   "h": 1260,
+   "studio": "présent",
+   "texts": 5,
+   "images": 2,
+   "shapes": 13,
+   "fonts": [
+    "Bricolage Grotesque",
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "5 textes, 2 images, 13 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "post-citation-nuit",
+   "title": "Post Citation — Nuit",
+   "category": "Réseaux sociaux",
+   "format": "psd",
+   "w": 1080,
+   "h": 1080,
+   "studio": "présent",
+   "texts": 6,
+   "images": 1,
+   "shapes": 3,
+   "fonts": [
+    "DM Serif Display",
+    "Bricolage Grotesque",
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "6 textes, 1 images, 3 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "affiche-soiree-de-gala-nuit-et-or",
+   "title": "Affiche Soirée de gala — Nuit et or",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 10,
+   "images": 3,
+   "shapes": 13,
+   "fonts": [
+    "DM Sans",
+    "DM Serif Display"
+   ],
+   "problems": [],
+   "notes": [
+    "10 textes, 3 images, 13 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "etiquette-de-produit-kraft",
+   "title": "Étiquette de produit — Kraft",
+   "category": "Logos & Branding",
+   "format": "psd",
+   "w": 1200,
+   "h": 1500,
+   "studio": "présent",
+   "texts": 5,
+   "images": 1,
+   "shapes": 7,
+   "fonts": [
+    "DM Sans",
+    "DM Serif Display"
+   ],
+   "problems": [],
+   "notes": [
+    "5 textes, 1 images, 7 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "couverture-de-presentation-nuit",
+   "title": "Couverture de présentation — Nuit",
+   "category": "Digital & web",
+   "format": "psd",
+   "w": 1920,
+   "h": 1080,
+   "studio": "présent",
+   "texts": 6,
+   "images": 1,
+   "shapes": 14,
+   "fonts": [
+    "DM Sans",
+    "Syne"
+   ],
+   "problems": [],
+   "notes": [
+    "6 textes, 1 images, 14 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "couverture-facebook-prune",
+   "title": "Couverture Facebook — Prune",
+   "category": "Digital & web",
+   "format": "psd",
+   "w": 1640,
+   "h": 624,
+   "studio": "présent",
+   "texts": 4,
+   "images": 2,
+   "shapes": 6,
+   "fonts": [
+    "DM Sans",
+    "Syne"
+   ],
+   "problems": [],
+   "notes": [
+    "4 textes, 2 images, 6 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "flyer-soldes-cobalt",
+   "title": "Flyer Soldes — Cobalt",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 8,
+   "images": 2,
+   "shapes": 12,
+   "fonts": [
+    "DM Sans",
+    "Syne",
+    "Bebas Neue"
+   ],
+   "problems": [],
+   "notes": [
+    "8 textes, 2 images, 12 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "post-citation-papier",
+   "title": "Post Citation — Papier",
+   "category": "Réseaux sociaux",
+   "format": "psd",
+   "w": 1080,
+   "h": 1080,
+   "studio": "présent",
+   "texts": 6,
+   "images": 1,
+   "shapes": 3,
+   "fonts": [
+    "DM Serif Display",
+    "Bricolage Grotesque",
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "6 textes, 1 images, 3 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "affiche-bapteme-rose",
+   "title": "Affiche Baptême — Rose",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 9,
+   "images": 1,
+   "shapes": 11,
+   "fonts": [
+    "DM Sans",
+    "DM Serif Display"
+   ],
+   "problems": [],
+   "notes": [
+    "9 textes, 1 images, 11 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "carte-cadeau-prune",
+   "title": "Carte cadeau — Prune",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1700,
+   "h": 1000,
+   "studio": "présent",
+   "texts": 6,
+   "images": 2,
+   "shapes": 128,
+   "fonts": [
+    "Bricolage Grotesque",
+    "DM Sans",
+    "Syne"
+   ],
+   "problems": [],
+   "notes": [
+    "6 textes, 2 images, 128 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "post-temoignage-papier",
+   "title": "Post Témoignage — Papier",
+   "category": "Réseaux sociaux",
+   "format": "psd",
+   "w": 1080,
+   "h": 1080,
+   "studio": "présent",
+   "texts": 5,
+   "images": 1,
+   "shapes": 5,
+   "fonts": [
+    "DM Serif Display",
+    "Bricolage Grotesque",
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "5 textes, 1 images, 5 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "banniere-linkedin-foret",
+   "title": "Bannière LinkedIn — Forêt",
+   "category": "Digital & web",
+   "format": "psd",
+   "w": 1584,
+   "h": 396,
+   "studio": "présent",
+   "texts": 5,
+   "images": 2,
+   "shapes": 41,
+   "fonts": [
+    "Syne",
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "5 textes, 2 images, 41 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "flyer-soldes-papier",
+   "title": "Flyer Soldes — Papier",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 9,
+   "images": 2,
+   "shapes": 13,
+   "fonts": [
+    "DM Sans",
+    "Syne",
+    "Bebas Neue"
+   ],
+   "problems": [],
+   "notes": [
+    "9 textes, 2 images, 13 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "post-promo-produit-foret",
+   "title": "Post Promo produit — Forêt",
+   "category": "Réseaux sociaux",
+   "format": "psd",
+   "w": 1080,
+   "h": 1350,
+   "studio": "présent",
+   "texts": 6,
+   "images": 3,
+   "shapes": 29,
+   "fonts": [
+    "DM Sans",
+    "DM Serif Display",
+    "Bricolage Grotesque"
+   ],
+   "problems": [],
+   "notes": [
+    "6 textes, 3 images, 29 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "affiche-bapteme-ciel",
+   "title": "Affiche Baptême — Ciel",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 9,
+   "images": 1,
+   "shapes": 11,
+   "fonts": [
+    "DM Sans",
+    "DM Serif Display"
+   ],
+   "problems": [],
+   "notes": [
+    "9 textes, 1 images, 11 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "carte-cadeau-papier",
+   "title": "Carte cadeau — Papier",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1700,
+   "h": 1000,
+   "studio": "présent",
+   "texts": 6,
+   "images": 1,
+   "shapes": 129,
+   "fonts": [
+    "Bricolage Grotesque",
+    "DM Sans",
+    "Syne"
+   ],
+   "problems": [],
+   "notes": [
+    "6 textes, 1 images, 129 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "post-temoignage-cobalt",
+   "title": "Post Témoignage — Cobalt",
+   "category": "Réseaux sociaux",
+   "format": "psd",
+   "w": 1080,
+   "h": 1080,
+   "studio": "présent",
+   "texts": 5,
+   "images": 2,
+   "shapes": 4,
+   "fonts": [
+    "DM Serif Display",
+    "Bricolage Grotesque",
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "5 textes, 2 images, 4 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "banniere-linkedin-nuit",
+   "title": "Bannière LinkedIn — Nuit",
+   "category": "Digital & web",
+   "format": "psd",
+   "w": 1584,
+   "h": 396,
+   "studio": "présent",
+   "texts": 5,
+   "images": 2,
+   "shapes": 41,
+   "fonts": [
+    "Syne",
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "5 textes, 2 images, 41 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "affiche-festival-papier",
+   "title": "Affiche Festival — Papier",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 14,
+   "images": 1,
+   "shapes": 688,
+   "fonts": [
+    "DM Sans",
+    "Bebas Neue"
+   ],
+   "problems": [],
+   "notes": [
+    "14 textes, 1 images, 688 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "post-promo-produit-prune",
+   "title": "Post Promo produit — Prune",
+   "category": "Réseaux sociaux",
+   "format": "psd",
+   "w": 1080,
+   "h": 1350,
+   "studio": "présent",
+   "texts": 6,
+   "images": 3,
+   "shapes": 29,
+   "fonts": [
+    "DM Sans",
+    "DM Serif Display",
+    "Bricolage Grotesque"
+   ],
+   "problems": [],
+   "notes": [
+    "6 textes, 3 images, 29 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "affiche-anniversaire-cobalt",
+   "title": "Affiche Anniversaire — Cobalt",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 10,
+   "images": 17,
+   "shapes": 25,
+   "fonts": [
+    "DM Sans",
+    "Bebas Neue",
+    "DM Serif Display"
+   ],
+   "problems": [],
+   "notes": [
+    "10 textes, 17 images, 25 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "carte-de-v-ux-prune",
+   "title": "Carte de vœux — Prune",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1748,
+   "h": 1240,
+   "studio": "présent",
+   "texts": 4,
+   "images": 3,
+   "shapes": 8,
+   "fonts": [
+    "Bebas Neue",
+    "DM Serif Display",
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "4 textes, 3 images, 8 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "invitation-de-mariage-nuit-et-or",
+   "title": "Invitation de mariage — Nuit et or",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 9,
+   "images": 1,
+   "shapes": 7,
+   "fonts": [
+    "DM Sans",
+    "DM Serif Display"
+   ],
+   "problems": [],
+   "notes": [
+    "9 textes, 1 images, 7 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "miniature-youtube-cobalt",
+   "title": "Miniature YouTube — Cobalt",
+   "category": "Digital & web",
+   "format": "psd",
+   "w": 1280,
+   "h": 720,
+   "studio": "présent",
+   "texts": 6,
+   "images": 3,
+   "shapes": 758,
+   "fonts": [
+    "Bebas Neue",
+    "DM Sans",
+    "Bricolage Grotesque"
+   ],
+   "problems": [],
+   "notes": [
+    "6 textes, 3 images, 758 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "affiche-festival-prune",
+   "title": "Affiche Festival — Prune",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 14,
+   "images": 1,
+   "shapes": 687,
+   "fonts": [
+    "DM Sans",
+    "Bebas Neue"
+   ],
+   "problems": [],
+   "notes": [
+    "14 textes, 1 images, 687 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "couverture-de-carrousel-cobalt",
+   "title": "Couverture de carrousel — Cobalt",
+   "category": "Réseaux sociaux",
+   "format": "psd",
+   "w": 1080,
+   "h": 1350,
+   "studio": "présent",
+   "texts": 5,
+   "images": 2,
+   "shapes": 11,
+   "fonts": [
+    "Syne",
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "5 textes, 2 images, 11 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "affiche-anniversaire-prune",
+   "title": "Affiche Anniversaire — Prune",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 10,
+   "images": 17,
+   "shapes": 25,
+   "fonts": [
+    "DM Sans",
+    "Bebas Neue",
+    "DM Serif Display"
+   ],
+   "problems": [],
+   "notes": [
+    "10 textes, 17 images, 25 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "carte-de-v-ux-nuit-et-or",
+   "title": "Carte de vœux — Nuit et or",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1748,
+   "h": 1240,
+   "studio": "présent",
+   "texts": 4,
+   "images": 3,
+   "shapes": 8,
+   "fonts": [
+    "Bebas Neue",
+    "DM Serif Display",
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "4 textes, 3 images, 8 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "invitation-de-mariage-papier",
+   "title": "Invitation de mariage — Papier",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 9,
+   "images": 1,
+   "shapes": 7,
+   "fonts": [
+    "DM Sans",
+    "DM Serif Display"
+   ],
+   "problems": [],
+   "notes": [
+    "9 textes, 1 images, 7 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "miniature-youtube-nuit",
+   "title": "Miniature YouTube — Nuit",
+   "category": "Digital & web",
+   "format": "psd",
+   "w": 1280,
+   "h": 720,
+   "studio": "présent",
+   "texts": 6,
+   "images": 3,
+   "shapes": 758,
+   "fonts": [
+    "Bebas Neue",
+    "DM Sans",
+    "Bricolage Grotesque"
+   ],
+   "problems": [],
+   "notes": [
+    "6 textes, 3 images, 758 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "affiche-festival-nuit",
+   "title": "Affiche Festival — Nuit",
+   "category": "Print & papeterie",
+   "format": "psd",
+   "w": 1240,
+   "h": 1754,
+   "studio": "présent",
+   "texts": 14,
+   "images": 1,
+   "shapes": 687,
+   "fonts": [
+    "DM Sans",
+    "Bebas Neue"
+   ],
+   "problems": [],
+   "notes": [
+    "14 textes, 1 images, 687 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  },
+  {
+   "id": null,
+   "name": "couverture-de-carrousel-nuit",
+   "title": "Couverture de carrousel — Nuit",
+   "category": "Réseaux sociaux",
+   "format": "psd",
+   "w": 1080,
+   "h": 1350,
+   "studio": "présent",
+   "texts": 5,
+   "images": 2,
+   "shapes": 11,
+   "fonts": [
+    "Syne",
+    "DM Sans"
+   ],
+   "problems": [],
+   "notes": [
+    "5 textes, 2 images, 11 formes"
+   ],
+   "status": "VALIDÉ",
+   "editable": "textes, formes et images modifiables",
+   "review": "contrôle technique automatique sur les fichiers réels"
+  }
+ ]
+}

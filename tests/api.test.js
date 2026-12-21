@@ -205,3 +205,24 @@ test("SEO : titres uniques, canonicals, sitemap et robots", async () => {
   assert.ok(sm.body.includes("/collections/cv-modernes"));
   assert.match((await get("/robots.txt")).body, /Disallow: \/admin/);
 });
+test("studio : modèles, document, routes et protection", async () => {
+  const list = await get("/api/studio/templates");
+  assert.strictEqual(list.status, 200);
+  assert.ok(list.body.items.length >= 200);
+  const first = list.body.items[0];
+  const meta = await get(`/api/studio/template/${first.id}`);
+  assert.strictEqual(meta.status, 200);
+  const doc = await get(meta.body.url);
+  assert.strictEqual(doc.status, 200);
+  assert.strictEqual(doc.body.format, "gratlab");
+  assert.ok(Array.isArray(doc.body.pages) && doc.body.pages[0].objects.length > 0);
+  assert.strictEqual((await get("/api/studio/template/999999")).status, 404);
+  assert.strictEqual((await get("/api/studio/template/abc")).status, 404);
+  const shell = await get("/studio/new");
+  assert.strictEqual(shell.status, 200);
+  assert.ok(!shell.body.includes("__V__"));
+  assert.match(shell.body, /fabric\.min\.js/);
+  assert.strictEqual((await get("/studio/inconnu/x")).status, 404);
+  const fiche = await get(`/a/${first.id}`, { redirect: "manual" });
+  assert.ok([200, 301].includes(fiche.status));
+});
