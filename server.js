@@ -122,20 +122,30 @@ async function allAssets() {
 async function collectionRows(c) {
   return (await allAssets()).filter((r) => belongs(c, r));
 }
+const coverFit = (r) => {
+  const k = r.width / r.height;
+  return k >= 0.7 && k <= 1.5 && !/^icone/i.test(String(r.file_path).split("/").pop());
+};
+const pickCovers = (rows, n) => {
+  const good = rows.filter(coverFit);
+  const rest = rows.filter((r) => !coverFit(r));
+  return good.concat(rest).slice(0, n);
+};
 async function collectionSummary(c, n) {
   const rows = await collectionRows(c);
-  return { slug: c.slug, title: c.title, lead: c.lead, count: rows.length, cover: rows[0] ? publicAsset(rows[0]) : null, covers: rows.slice(0, n).map(publicAsset) };
+  return { slug: c.slug, title: c.title, lead: c.lead, count: rows.length, cover: rows[0] ? publicAsset(rows[0]) : null, covers: pickCovers(rows, n).map((r) => { const a = publicAsset(r); return a.transparent ? { ...a, color: "#ecece8" } : a; }) };
 }
 async function getMeta() {
   const data = await allAssets();
-  const byCat = {}, byFmt = {}, covers = {};
+  const byCat = {}, byFmt = {}, covers = {}, rowsByCat = {};
   let downloads = 0;
   for (const r of data) {
     byCat[r.category] = (byCat[r.category] || 0) + 1;
     byFmt[r.format] = (byFmt[r.format] || 0) + 1;
-    (covers[r.category] = covers[r.category] || []).length < 2 && covers[r.category].push(publicUrl(r.thumb_path));
+    (rowsByCat[r.category] = rowsByCat[r.category] || []).push(r);
     downloads += r.downloads;
   }
+  for (const k of Object.keys(rowsByCat)) { const p = pickCovers(rowsByCat[k], 2); const sel = p.length && p[0].width / p[0].height > 1.3 ? p.slice(0, 1) : p; covers[k] = sel.map((r) => ({ thumb: publicUrl(r.thumb_path), color: /^icone/i.test(String(r.file_path).split("/").pop()) ? "#ecece8" : r.color || "#e8e8e8" })); }
   return {
     categories: CATEGORIES.map((name) => ({ name, slug: slugify(name), count: byCat[name] || 0, covers: covers[name] || [] })),
     formats: Object.entries(byFmt).map(([name, count]) => ({ name, count })),
