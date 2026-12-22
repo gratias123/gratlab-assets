@@ -194,6 +194,62 @@ const truthy = (v, m) => { if (!v) throw new Error(m || "faux"); };
     truthy((await (await ctx.request.get(`${BASE}/robots.txt`)).text()).includes("Disallow: /studio"));
     eq((await ctx.request.get(`${BASE}/studio/new`)).headers()["x-robots-tag"], "noindex, nofollow");
   });
+  console.log("Studio — outils professionnels");
+  await t("ombre portée, miroir et style : rendu, sérialisation et rechargement", async () => {
+    await open(12);
+    const r = await page.evaluate(async () => {
+      const ed = GL.ed;
+      const a = await ed.addObject({ type: "rect", x: 100, y: 100, width: 200, height: 120, fill: "#E4007C", name: "A" });
+      const b = await ed.addObject({ type: "rect", x: 400, y: 100, width: 100, height: 100, fill: "#00A3D9", name: "B" });
+      ed.canvas.setActiveObject(a);
+      ed.setShadow(a, { blur: 30, x: 4, y: 12, color: "rgba(10,20,30,0.5)" });
+      ed.commit("Ombre");
+      const ser = GL.fromFabric(a);
+      ed.copyStyle();
+      ed.canvas.setActiveObject(b);
+      await ed.pasteStyle();
+      ed.canvas.setActiveObject(a);
+      ed.flip("x");
+      const back = await GL.toFabric(JSON.parse(JSON.stringify(GL.fromFabric(a))));
+      return { shadow: ser.shadow, bShadow: !!b.shadow, flip: a.flipX, back: back.shadow && back.shadow.blur, backFlip: back.flipX };
+    });
+    eq(r.shadow.blur, 30); eq(r.shadow.y, 12); truthy(r.bShadow, "style non collé"); truthy(r.flip, "miroir"); eq(r.back, 30); truthy(r.backFlip, "miroir non conservé");
+  });
+  await t("répartition horizontale de trois objets", async () => {
+    const r = await page.evaluate(async () => {
+      const ed = GL.ed;
+      ed.canvas.discardActiveObject();
+      const os = [];
+      for (const [x, w] of [[50, 100], [180, 100], [900, 100]]) os.push(await ed.addObject({ type: "rect", x, y: 600, width: w, height: 60, fill: "#222222", name: "D" }, { select: false }));
+      ed.canvas.setActiveObject(new fabric.ActiveSelection(os, { canvas: ed.canvas }));
+      ed.distribute("h");
+      ed.canvas.discardActiveObject();
+      const g1 = os[1].left - (os[0].left + os[0].getScaledWidth()), g2 = os[2].left - (os[1].left + os[1].getScaledWidth());
+      return [Math.round(g1), Math.round(g2)];
+    });
+    eq(r[0], r[1], "écarts");
+  });
+  await t("kit de marque : couleurs enregistrées et conservées", async () => {
+    await page.evaluate(() => { localStorage.removeItem("gratlab-brand"); });
+    await page.click('#rail button:has-text("Marque")');
+    await page.fill('#panel input[type=color]', "#12ab34");
+    await page.click('#panel button:has-text("Ajouter")');
+    const c = await page.evaluate(() => JSON.parse(localStorage.getItem("gratlab-brand")).colors);
+    truthy(c.includes("#12ab34"), "couleur absente");
+    await page.reload({ waitUntil: "load" });
+    await page.waitForFunction(() => window.GL && GL.ed.doc);
+    await page.click('#rail button:has-text("Marque")');
+    truthy(await page.locator('#panel .swb[title="#12ab34"]').count() === 1, "couleur non restaurée");
+  });
+  await t("recherche de modèles par mot-clé (étiquettes)", async () => {
+    await page.click('#rail button:has-text("Modèles")');
+    await page.fill('.psearch input', "restaurant");
+    await page.waitForTimeout(300);
+    truthy(await page.locator('.pgrid.tpl a').count() >= 2, "aucun résultat pour restaurant");
+  });
+  await t("nouvelles formes disponibles", async () => {
+    eq(await page.evaluate(() => GL.ELEMENTS.length >= 40), true);
+  });
   await t("aucune erreur JavaScript", async () => { eq(errs.length, 0, errs.join(" | ")); });
 
   await browser.close();

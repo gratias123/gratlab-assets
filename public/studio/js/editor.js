@@ -412,8 +412,7 @@
     const box = s.length > 1 ? { l: a.left + (a.group ? 0 : 0), t: a.top, w: a.getScaledWidth(), h: a.getScaledHeight() } : { l: 0, t: 0, w: ed.doc.width, h: ed.doc.height };
     const ref = s.length > 1 ? box : { l: 0, t: 0, w: ed.doc.width, h: ed.doc.height };
     const items = s.length > 1 ? s.map((o) => ({ o, r: o.getBoundingRect() })) : s.map((o) => ({ o, r: o.getBoundingRect() }));
-    const v = ed.canvas.viewportTransform;
-    const toDoc = (r) => ({ l: (r.left - v[4]) / ed.zoom, t: (r.top - v[5]) / ed.zoom, w: r.width / ed.zoom, h: r.height / ed.zoom });
+    const toDoc = (r) => ({ l: r.left, t: r.top, w: r.width, h: r.height });
     if (s.length > 1) ed.canvas.discardActiveObject();
     const bb = s.length > 1 ? (() => { const rs = items.map((i) => toDoc(i.r)); const l = Math.min(...rs.map((r) => r.l)), t = Math.min(...rs.map((r) => r.t)), r2 = Math.max(...rs.map((r) => r.l + r.w)), b2 = Math.max(...rs.map((r) => r.t + r.h)); return { l, t, w: r2 - l, h: b2 - t }; })() : ref;
     for (const { o, r } of items) {
@@ -429,6 +428,69 @@
     if (s.length > 1) ed.canvas.setActiveObject(new fabric.ActiveSelection(s, { canvas: ed.canvas }));
     ed.canvas.requestRenderAll();
     ed.commit("Alignement");
+  };
+  ed.flip = (axis) => {
+    const s = ed.sel().filter((o) => o.type !== "textbox" && !o.glLocked);
+    if (!s.length) return;
+    s.forEach((o) => { o.set(axis === "x" ? "flipX" : "flipY", !(axis === "x" ? o.flipX : o.flipY)); o.setCoords(); });
+    ed.canvas.requestRenderAll();
+    ed.commit("Miroir");
+  };
+  ed.distribute = (axis) => {
+    const s = ed.sel();
+    if (s.length < 3) return;
+    ed.canvas.discardActiveObject();
+    const items = s.map((o) => { const r = o.getBoundingRect(); return { o, p: axis === "h" ? r.left : r.top, d: axis === "h" ? r.width : r.height }; }).sort((a, b) => a.p - b.p);
+    const first = items[0], last = items[items.length - 1];
+    const gap = (last.p + last.d - first.p - items.reduce((t, i) => t + i.d, 0)) / (items.length - 1);
+    let cur = first.p + first.d + gap;
+    for (let i = 1; i < items.length - 1; i++) {
+      const it = items[i];
+      if (axis === "h") it.o.left += cur - it.p; else it.o.top += cur - it.p;
+      it.o.setCoords();
+      cur += it.d + gap;
+    }
+    ed.canvas.setActiveObject(new fabric.ActiveSelection(s, { canvas: ed.canvas }));
+    ed.canvas.requestRenderAll();
+    ed.commit("Répartition");
+  };
+  ed.shadowOf = (o) => (o.shadow ? { color: String(o.shadow.color), blur: o.shadow.blur, x: o.shadow.offsetX, y: o.shadow.offsetY } : null);
+  ed.setShadow = (o, patch) => {
+    if (patch === null) o.set("shadow", null);
+    else {
+      const n = { color: "rgba(0,0,0,0.35)", blur: 24, x: 0, y: 10, ...(ed.shadowOf(o) || {}), ...patch };
+      o.set("shadow", new fabric.Shadow({ color: n.color, blur: n.blur, offsetX: n.x, offsetY: n.y }));
+    }
+    o.dirty = true;
+    ed.canvas.requestRenderAll();
+  };
+  ed.copyStyle = () => {
+    const o = ed.sel()[0];
+    if (!o) return false;
+    const txt = o.type === "textbox";
+    ed.styleClip = { txt, fill: typeof o.fill === "string" ? o.fill : null, grad: o.glGradient || null, stroke: o.stroke || null, sw: o.strokeWidth || 0, opacity: o.opacity ?? 1, shadow: ed.shadowOf(o), font: txt ? { fontFamily: o.fontFamily, fontWeight: o.fontWeight, charSpacing: o.charSpacing, lineHeight: o.lineHeight, textAlign: o.textAlign } : null };
+    return true;
+  };
+  ed.pasteStyle = async () => {
+    const c = ed.styleClip;
+    const s = ed.sel();
+    if (!c || !s.length) return false;
+    for (const o of s) {
+      if (o.glLocked) continue;
+      const txt = o.type === "textbox", img = o.type === "image";
+      o.set("opacity", c.opacity);
+      ed.setShadow(o, c.shadow);
+      if (!img && c.txt === txt) {
+        if (c.grad) { o.glGradient = c.grad; o.set("fill", GL.gradient(c.grad, o.getScaledWidth(), o.getScaledHeight())); }
+        else if (c.fill) { o.glGradient = null; o.set("fill", c.fill); }
+      }
+      if (!img && !txt && !c.txt) { o.set({ stroke: c.stroke, strokeWidth: c.sw }); }
+      if (txt && c.font) { await GL.ensureFont(c.font.fontFamily, c.font.fontWeight); o.set(c.font); o.initDimensions(); }
+      o.setCoords();
+    }
+    ed.canvas.requestRenderAll();
+    ed.commit("Coller le style");
+    return true;
   };
   ed.nudge = (dx, dy) => {
     const s = ed.sel();

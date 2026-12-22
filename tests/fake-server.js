@@ -1,7 +1,7 @@
 const path=require("path");
 const root=require("path").join(__dirname,"..");
 const man=require(root+"/scripts/demo-manifest.json");
-let rows=man.map((m,i)=>({id:228-i,downloads:i%9===0?3+i:0,likes:0,created_at:new Date(2026,11,1,0,0,-i).toISOString(),published:true,updated_at:new Date().toISOString(),...m}));
+const nw=new Set(require('../scripts/assets/studio7').list.map(x=>x[0]));let oi=0,ni=0;const oldN=man.filter(m=>!nw.has(m.title)).length;let rows=man.map((m,i)=>({id:nw.has(m.title)?oldN+(++ni):oldN-(oi++),downloads:i%9===0?3+i:0,likes:0,created_at:new Date(2026,11,1,0,0,-i).toISOString(),published:true,updated_at:new Date().toISOString(),...m}));
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function rpcSearch(a){let r=rows.filter(x=>x.published);
  if(a.cat)r=r.filter(x=>x.category===a.cat); if(a.fmt)r=r.filter(x=>x.format===a.fmt); if(a.ids)r=r.filter(x=>a.ids.includes(x.id));

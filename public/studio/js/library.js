@@ -19,7 +19,34 @@
     ["Trait", "M2 50 H98", "stroke"],
     ["Trait pointillé", "M2 50 H98", "dash"],
     ["Flèche fine", "M2 50 H90 M72 30 L94 50 L72 70", "stroke"],
-    ["Accolade", "M34 4 C20 4 20 18 20 28 C20 42 14 48 6 50 C14 52 20 58 20 72 C20 82 20 96 34 96", "stroke"]
+    ["Accolade", "M34 4 C20 4 20 18 20 28 C20 42 14 48 6 50 C14 52 20 58 20 72 C20 82 20 96 34 96", "stroke"],
+    ["Arche", "M10 96 V50 A40 40 0 0 1 90 50 V96 Z", "fill"],
+    ["Demi-cercle", "M4 70 A46 46 0 0 1 96 70 Z", "fill"],
+    ["Quart de cercle", "M4 96 V4 A92 92 0 0 1 96 96 Z", "fill"],
+    ["Pentagone", "M50 4 L96 38 L78 94 L22 94 L4 38 Z", "fill"],
+    ["Octogone", "M30 4 H70 L96 30 V70 L70 96 H30 L4 70 V30 Z", "fill"],
+    ["Parallélogramme", "M26 14 H98 L74 86 H2 Z", "fill"],
+    ["Trapèze", "M24 14 H76 L98 86 H2 Z", "fill"],
+    ["Pilule", "M30 24 H70 A26 26 0 0 1 70 76 H30 A26 26 0 0 1 30 24 Z", "fill"],
+    ["Étincelle", "M50 2 C54 34 66 46 98 50 C66 54 54 66 50 98 C46 66 34 54 2 50 C34 46 46 34 50 2 Z", "fill"],
+    ["Étoile à 8 branches", "M50 2 L60 28 L84 16 L72 40 L98 50 L72 60 L84 84 L60 72 L50 98 L40 72 L16 84 L28 60 L2 50 L28 40 L16 16 L40 28 Z", "fill"],
+    ["Badge dentelé", "M50 2 L60 12 L74 8 L80 22 L94 26 L90 40 L98 50 L90 60 L94 74 L80 78 L74 92 L60 88 L50 98 L40 88 L26 92 L20 78 L6 74 L10 60 L2 50 L10 40 L6 26 L20 22 L26 8 L40 12 Z", "fill"],
+    ["Croissant", "M62 6 A44 44 0 1 0 94 66 A36 36 0 0 1 62 6 Z", "fill"],
+    ["Nuage", "M26 80 A20 20 0 0 1 24 40 A26 26 0 0 1 72 30 A22 22 0 0 1 78 80 Z", "fill"],
+    ["Feuille", "M8 92 C8 40 40 8 94 6 C96 60 64 92 8 92 Z", "fill"],
+    ["Ticket", "M4 20 H96 V40 A10 10 0 0 0 96 60 V80 H4 V60 A10 10 0 0 0 4 40 Z", "fill"],
+    ["Étiquette", "M4 50 L30 16 H96 V84 H30 Z", "fill"],
+    ["Bulle ronde", "M50 8 A40 36 0 1 1 30 78 L12 94 L16 70 A40 36 0 0 1 50 8 Z", "fill"],
+    ["Cercle plein", "M50 4 A46 46 0 1 1 49.9 4 Z", "fill"],
+    ["Anneau", "M50 4 A46 46 0 1 1 49.9 4 Z M50 24 A26 26 0 1 0 50.1 24 Z", "fill"],
+    ["Zigzag", "M2 70 L18 30 L34 70 L50 30 L66 70 L82 30 L98 70", "stroke"],
+    ["Courbe", "M2 70 C30 10 70 90 98 30", "stroke"],
+    ["Onde", "M2 50 C14 20 26 20 38 50 S62 80 74 50 S90 30 98 50", "stroke"],
+    ["Double flèche", "M10 50 H90 M28 32 L8 50 L28 68 M72 32 L92 50 L72 68", "stroke"],
+    ["Guillemet", "M8 56 C8 30 22 16 40 14 L40 28 C30 30 26 38 26 44 H44 V86 H8 Z M56 56 C56 30 70 16 88 14 L88 28 C78 30 74 38 74 44 H92 V86 H56 Z", "fill"],
+    ["Pointe de flèche", "M20 6 L90 50 L20 94 L36 50 Z", "fill"],
+    ["Maison", "M50 6 L96 46 H82 V94 H18 V46 H4 Z", "fill"],
+    ["Pin de lieu", "M50 96 C20 62 14 48 14 36 A36 36 0 0 1 86 36 C86 48 80 62 50 96 Z", "fill"]
   ];
   GL.PALETTES = [
     ["GratLab", ["#E4007C", "#00A3D9", "#FFD200", "#15181B", "#F6F6F4"]],
@@ -28,7 +55,16 @@
     ["Océan", ["#06263A", "#0A8FD1", "#8FE3F5", "#EEFAFF", "#0C3C5C"]],
     ["Prune", ["#2B0B2E", "#E4007C", "#FF9BC9", "#FFF1F8", "#5A1A5E"]],
     ["Sable", ["#2A2118", "#C98A3E", "#F2D49B", "#FBF5E9", "#6B4E2A"]],
-    ["Neutres", ["#000000", "#333333", "#777777", "#CCCCCC", "#FFFFFF"]]
+    ["Neutres", ["#000000", "#333333", "#777777", "#CCCCCC", "#FFFFFF"]],
+    ["Wax", ["#D7561F", "#0F5C6E", "#F2B33D", "#1D1410", "#F5E9D6"]],
+    ["Festival", ["#F7B52C", "#D2321F", "#0B6B4F", "#2A0F0A", "#FFF1CF"]],
+    ["Presse", ["#E5192B", "#0E0F12", "#FFFFFF", "#0C4DA2", "#F4F1EA"]],
+    ["Aurore tech", ["#070B1E", "#6C5CFF", "#19D3C5", "#F2F5FF", "#8B95C4"]],
+    ["Pastel rosé", ["#F7DDD6", "#D9776A", "#FFF4EE", "#C9A15B", "#3A1A1F"]],
+    ["Sauge", ["#DCE5D5", "#5E8466", "#F7F4EA", "#B88A3E", "#1E2D22"]],
+    ["Corail et nuit", ["#140A0A", "#FF5A36", "#FFC24D", "#FFF4EC", "#C79C88"]],
+    ["Cobalt vif", ["#1F3BFF", "#FFD84D", "#FFFFFF", "#0A1560", "#C7D0FF"]],
+    ["Terre", ["#E9DFCF", "#B8431F", "#F2B33D", "#1D1A16", "#FFFFFF"]]
   ];
   GL.GRADIENTS = [
     { angle: 160, stops: [[0, "#0C1226"], [1, "#1B2547"]] },
@@ -36,16 +72,32 @@
     { angle: 180, stops: [[0, "#06263A"], [1, "#0A8FD1"]] },
     { angle: 135, stops: [[0, "#0E2A22"], [1, "#1F9D6B"]] },
     { angle: 160, stops: [[0, "#FBF5E9"], [1, "#F2D49B"]] },
-    { angle: 135, stops: [[0, "#2B0B2E"], [1, "#E4007C"]] }
+    { angle: 135, stops: [[0, "#2B0B2E"], [1, "#E4007C"]] },
+    { angle: 160, stops: [[0, "#6C5CFF"], [1, "#19D3C5"]] },
+    { angle: 150, stops: [[0, "#FF5A36"], [1, "#FFC24D"]] },
+    { angle: 180, stops: [[0, "#F7DDD6"], [1, "#FFF4EE"]] },
+    { angle: 160, stops: [[0, "#F7B52C"], [1, "#D2321F"]] },
+    { angle: 135, stops: [[0, "#1F3BFF"], [1, "#FF6FB5"]] },
+    { angle: 180, stops: [[0, "#DCE5D5"], [1, "#5E8466"]] },
+    { angle: 160, stops: [[0, "#17181C"], [1, "#2A2C33"]] },
+    { angle: 135, stops: [[0, "#1B0F3B"], [1, "#FF6B3D"]] }
   ];
   GL.TEXT_PRESETS = [
     ["Titre", { fontFamily: "Bricolage Grotesque", fontWeight: 800, k: 0.085 }],
     ["Sous-titre", { fontFamily: "DM Sans", fontWeight: 600, k: 0.042 }],
-    ["Texte courant", { fontFamily: "DM Sans", fontWeight: 400, k: 0.03 }]
+    ["Texte courant", { fontFamily: "DM Sans", fontWeight: 400, k: 0.03 }],
+    ["Accroche", { fontFamily: "DM Serif Display", fontWeight: 400, k: 0.06 }],
+    ["Titre impact", { fontFamily: "Bebas Neue", fontWeight: 400, k: 0.14 }],
+    ["Titre large", { fontFamily: "Syne", fontWeight: 800, k: 0.075 }],
+    ["Étiquette", { fontFamily: "Space Grotesk", fontWeight: 700, k: 0.026 }],
+    ["Légende", { fontFamily: "DM Sans", fontWeight: 500, k: 0.022 }]
   ];
   GL.PAIRS = [
     ["Syne + DM Sans", ["Syne", 800, "Titre fort"], ["DM Sans", 500, "Sous-titre à compléter"]],
     ["DM Serif Display + DM Sans", ["DM Serif Display", 400, "Titre élégant"], ["DM Sans", 500, "Sous-titre à compléter"]],
-    ["Bebas Neue + Space Grotesk", ["Bebas Neue", 400, "TITRE IMPACT"], ["Space Grotesk", 500, "Sous-titre à compléter"]]
+    ["Bebas Neue + Space Grotesk", ["Bebas Neue", 400, "TITRE IMPACT"], ["Space Grotesk", 500, "Sous-titre à compléter"]],
+    ["Bricolage + DM Serif", ["Bricolage Grotesque", 800, "Titre affirmé"], ["DM Serif Display", 400, "Phrase d’accroche élégante"]],
+    ["Syne + DM Serif", ["Syne", 800, "Titre large"], ["DM Serif Display", 400, "Accroche éditoriale"]],
+    ["Bebas Neue + DM Sans", ["Bebas Neue", 400, "GRAND TITRE"], ["DM Sans", 500, "Informations pratiques"]]
   ];
 })();

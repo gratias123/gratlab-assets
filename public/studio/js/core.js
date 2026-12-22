@@ -81,7 +81,8 @@ window.GL = window.GL || {};
     return new fabric.Gradient({ type: "linear", gradientUnits: "pixels", coords: { x1: w / 2 - (dx * w) / 2, y1: h / 2 - (dy * h) / 2, x2: w / 2 + (dx * w) / 2, y2: h / 2 + (dy * h) / 2 }, colorStops: g.stops.map(([offset, color]) => ({ offset, color })) });
   };
 
-  const common = (o) => ({ originX: "left", originY: "top", left: o.x, top: o.y, angle: o.angle || 0, opacity: o.opacity ?? 1, glId: o.id || GL.uid(), glName: o.name || "", glLocked: !!o.locked, glHidden: !!o.hidden, glReplace: !!o.replaceable, visible: !o.hidden, lockMovementX: !!o.locked, lockMovementY: !!o.locked, lockRotation: !!o.locked, lockScalingX: !!o.locked, lockScalingY: !!o.locked, objectCaching: true, strokeUniform: true, transparentCorners: false });
+  const shadowOf = (s) => (s && typeof s.color === "string" && /^[#a-z0-9(),.\s%]+$/i.test(s.color) ? new fabric.Shadow({ color: s.color, blur: Math.min(200, Math.max(0, Number(s.blur) || 0)), offsetX: Number(s.x) || 0, offsetY: Number(s.y) || 0 }) : null);
+  const common = (o) => ({ shadow: shadowOf(o.shadow), flipX: !!o.flipX, flipY: !!o.flipY, originX: "left", originY: "top", left: o.x, top: o.y, angle: o.angle || 0, opacity: o.opacity ?? 1, glId: o.id || GL.uid(), glName: o.name || "", glLocked: !!o.locked, glHidden: !!o.hidden, glReplace: !!o.replaceable, visible: !o.hidden, lockMovementX: !!o.locked, lockMovementY: !!o.locked, lockRotation: !!o.locked, lockScalingX: !!o.locked, lockScalingY: !!o.locked, objectCaching: true, strokeUniform: true, transparentCorners: false });
   const fillOf = (o, w, h) => (o.fill && typeof o.fill === "object" ? GL.gradient(o.fill, w, h) : o.fill || null);
 
   GL.applyCrop = (img, o) => {
@@ -181,6 +182,9 @@ window.GL = window.GL || {};
   GL.fromFabric = (f) => {
     const t = String(f.type).toLowerCase();
     const b = { id: f.glId || GL.uid(), name: f.glName || "", x: round(f.left), y: round(f.top), angle: round(f.angle || 0), opacity: f.opacity ?? 1, locked: !!f.glLocked, hidden: !!f.glHidden };
+    if (f.shadow) b.shadow = { color: String(f.shadow.color), blur: round(f.shadow.blur), x: round(f.shadow.offsetX), y: round(f.shadow.offsetY) };
+    if (f.flipX) b.flipX = true;
+    if (f.flipY) b.flipY = true;
     if (f.group && f.group.type !== "activeselection") return null;
     if (t === "textbox") {
       GL.normalize(f);

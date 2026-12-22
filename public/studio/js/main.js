@@ -248,6 +248,8 @@
       if (mod && k.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? ed.redo() : ed.undo(); }
       else if (mod && k.toLowerCase() === "y") { e.preventDefault(); ed.redo(); }
       else if (mod && k.toLowerCase() === "d") { e.preventDefault(); ed.duplicateSel(); }
+      else if (mod && e.altKey && e.code === "KeyC") { e.preventDefault(); GL.toast(ed.copyStyle() ? "Style copié." : "Rien à copier."); }
+      else if (mod && e.altKey && e.code === "KeyV") { e.preventDefault(); ed.pasteStyle(); }
       else if (mod && k.toLowerCase() === "c") { ed.copy(); }
       else if (mod && k.toLowerCase() === "v") { e.preventDefault(); ed.paste(); }
       else if (mod && k.toLowerCase() === "g") { e.preventDefault(); e.shiftKey ? ed.ungroup() : ed.group(); }

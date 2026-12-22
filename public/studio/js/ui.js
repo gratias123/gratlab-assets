@@ -46,7 +46,7 @@
   GL.closeDialog = () => { const d = $("#dlg"); if (d.open) d.close(""); };
 
   const state = { tab: "templates", open: window.innerWidth > 820 };
-  const TABS = [["templates", "Modèles"], ["text", "Textes"], ["images", "Images"], ["import", "Importer"], ["shapes", "Formes"], ["elements", "Éléments"], ["backgrounds", "Fonds"], ["colors", "Couleurs"], ["pages", "Pages"], ["layers", "Calques"]];
+  const TABS = [["templates", "Modèles"], ["text", "Textes"], ["images", "Images"], ["import", "Importer"], ["shapes", "Formes"], ["elements", "Éléments"], ["backgrounds", "Fonds"], ["colors", "Couleurs"], ["brand", "Marque"], ["pages", "Pages"], ["layers", "Calques"]];
   const renderRail = () => {
     $("#rail").replaceChildren(...TABS.map(([id, label]) => h("button", { class: "rt" + (state.tab === id && state.open ? " on" : ""), type: "button", "aria-pressed": String(state.tab === id && state.open), onclick: () => { if (state.tab === id && window.innerWidth <= 820) state.open = !state.open; else { state.tab = id; state.open = true; } renderRail(); renderPanel(); } }, icon(id), h("span", { text: label }))));
     document.body.classList.toggle("panel-open", state.open);
@@ -61,7 +61,7 @@
   let templatesCache = null;
   const tplState = { q: "", cat: "" };
   async function panelTemplates(box) {
-    const q = h("input", { type: "search", placeholder: "Rechercher un modèle", value: tplState.q, "aria-label": "Rechercher un modèle" });
+    const q = h("input", { type: "search", placeholder: "Rechercher : restaurant, mode, CV, festival…", value: tplState.q, "aria-label": "Rechercher un modèle" });
     const cat = h("select", { "aria-label": "Catégorie" });
     const list = h("div", { class: "pgrid tpl" });
     box.append(h("div", { class: "psearch" }, q, cat), list, h("p", { class: "pnote", text: "Un modèle s’ouvre comme nouveau projet. Votre travail en cours est déjà enregistré dans ce navigateur." }));
@@ -74,8 +74,8 @@
     const draw = () => {
       tplState.q = q.value; tplState.cat = cat.value;
       const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-      const items = templatesCache.filter((t) => (!tplState.cat || t.category === tplState.cat) && norm(t.title).includes(norm(tplState.q)));
-      list.replaceChildren(...(items.length ? items.slice(0, 80).map((t) => h("a", { class: "pcard tplc", href: "/studio/" + t.id, "aria-label": t.title }, h("img", { src: t.thumb, alt: "", loading: "lazy", width: 120, height: 150 }), h("span", { text: t.title }))) : [h("p", { class: "pnote", text: "Aucun modèle ne correspond." })]));
+      const items = templatesCache.filter((t) => (!tplState.cat || t.category === tplState.cat) && (norm(t.title) + " " + norm((t.tags || []).join(" "))).includes(norm(tplState.q)));
+      list.replaceChildren(...(items.length ? items.slice(0, 120).map((t) => h("a", { class: "pcard tplc", href: "/studio/" + t.id, "aria-label": t.title }, h("img", { src: t.thumb, alt: "", loading: "lazy", width: 120, height: 150 }), h("span", { text: t.title }))) : [h("p", { class: "pnote", text: "Aucun modèle ne correspond." })]));
     };
     q.oninput = draw; cat.onchange = draw; draw();
   }
@@ -244,7 +244,7 @@
     p.replaceChildren();
     const box = h("div", { class: "pbox" });
     p.append(box);
-    const f = { templates: panelTemplates, text: panelText, images: panelImages, import: panelImport, shapes: panelShapes, elements: panelElements, backgrounds: panelBackgrounds, colors: panelColors, pages: panelPages, layers: panelLayers }[state.tab];
+    const f = { templates: panelTemplates, text: panelText, images: panelImages, import: panelImport, shapes: panelShapes, elements: panelElements, backgrounds: panelBackgrounds, colors: panelColors, brand: panelBrand, pages: panelPages, layers: panelLayers }[state.tab];
     f(box);
   }
   GL.renderPanel = renderPanel;
@@ -284,6 +284,27 @@
     o.setCoords();
   };
   const AL = [["left", "Aligner à gauche"], ["hcenter", "Centrer horizontalement"], ["right", "Aligner à droite"], ["top", "Aligner en haut"], ["vcenter", "Centrer verticalement"], ["bottom", "Aligner en bas"]];
+  const BRAND_KEY = "gratlab-brand";
+  const brandGet = () => {
+    try {
+      const b = JSON.parse(localStorage.getItem(BRAND_KEY) || "{}");
+      return { colors: (Array.isArray(b.colors) ? b.colors : []).filter((c) => /^#[0-9a-f]{6}$/i.test(c)).slice(0, 16), title: GL.FONTS[b.title] ? b.title : "Bricolage Grotesque", body: GL.FONTS[b.body] ? b.body : "DM Sans" };
+    } catch { return { colors: [], title: "Bricolage Grotesque", body: "DM Sans" }; }
+  };
+  const brandSet = (b) => { try { localStorage.setItem(BRAND_KEY, JSON.stringify(b)); } catch { GL.toast("Kit de marque non enregistré : stockage du navigateur indisponible."); } };
+  function panelBrand(box) {
+    const b = brandGet();
+    const redraw = () => { box.replaceChildren(); panelBrand(box); };
+    const pick = h("input", { type: "color", value: "#E4007C", "aria-label": "Nouvelle couleur de marque" });
+    const sw = b.colors.length ? h("div", { class: "sw" }, b.colors.map((c) => h("span", { class: "swx" }, h("button", { class: "swb", type: "button", style: `background:${c}`, "aria-label": "Appliquer " + c, title: c, onclick: () => GL.applyColor(c) }), h("button", { class: "swdel", type: "button", "aria-label": "Retirer " + c, text: "×", onclick: () => { b.colors = b.colors.filter((x) => x !== c); brandSet(b); redraw(); } })))) : h("p", { class: "pnote", text: "Aucune couleur enregistrée. Ajoutez celles de votre marque pour les retrouver dans tous vos projets." });
+    const add = (cols) => { const set = new Set(b.colors.map((c) => c.toLowerCase())); cols.forEach((c) => /^#[0-9a-f]{6}$/i.test(c) && set.add(c.toLowerCase())); b.colors = [...set].slice(0, 16); brandSet(b); redraw(); };
+    const fontSel = (label, key) => { const s = h("select", { "aria-label": label }, Object.keys(GL.FONTS).map((f) => h("option", { value: f, text: f, selected: f === b[key] }))); s.onchange = () => { b[key] = s.value; brandSet(b); GL.ensureFont(s.value, 400); }; return h("label", { class: "nf wide" }, h("span", { text: label }), s); };
+    box.append(
+      sec("Couleurs de marque", sw, h("div", { class: "prow" }, pick, h("button", { class: "tbtn s", type: "button", text: "Ajouter", onclick: () => add([pick.value]) }), h("button", { class: "tbtn s", type: "button", text: "Reprendre celles du document", onclick: () => add(docColors()) }))),
+      sec("Polices de marque", fontSel("Titres", "title"), fontSel("Textes", "body"),
+        h("div", { class: "prow" }, h("button", { class: "tbtn s", type: "button", text: "Ajouter un titre", onclick: () => addTextPreset({ label: "Votre titre", fontFamily: b.title, fontWeight: 800, k: 0.085 }) }), h("button", { class: "tbtn s", type: "button", text: "Ajouter un texte", onclick: () => addTextPreset({ label: "Votre texte ici", fontFamily: b.body, fontWeight: 400, k: 0.03 }) }))),
+      h("p", { class: "pnote", text: "Le kit de marque est conservé dans ce navigateur et reste disponible d’un projet à l’autre." }));
+  }
   const alignRow = () => h("div", { class: "arow" }, AL.map(([k, t], i) => h("button", { class: "ibtn s", type: "button", title: t, "aria-label": t, text: ["⇤", "↔", "⇥", "⤒", "↕", "⤓"][i], onclick: () => ed.align(k) })));
   const orderRow = () => h("div", { class: "prow" }, [["front", "Premier plan"], ["up", "Avancer"], ["down", "Reculer"], ["back", "Arrière-plan"]].map(([k, t]) => h("button", { class: "tbtn s", type: "button", text: t, onclick: () => ed.order(k) })));
 
@@ -344,7 +365,25 @@
       sec("Calque", orderRow(), alignRow(), h("div", { class: "prow" },
         h("button", { class: "tbtn s", type: "button", text: "Dupliquer", onclick: () => ed.duplicateSel() }),
         h("button", { class: "tbtn s", type: "button", "aria-pressed": String(!!o.glLocked), text: o.glLocked ? "Déverrouiller" : "Verrouiller", onclick: () => { setLock(o, !o.glLocked); ed.commit("Verrouillage"); renderInspector(); } }),
-        h("button", { class: "tbtn s danger", type: "button", text: "Supprimer", onclick: () => ed.deleteSel() })))];
+        h("button", { class: "tbtn s danger", type: "button", text: "Supprimer", onclick: () => ed.deleteSel() })),
+        h("div", { class: "prow" }, o.type === "textbox" ? null : h("button", { class: "tbtn s", type: "button", text: "Miroir ↔", onclick: () => ed.flip("x") }), o.type === "textbox" ? null : h("button", { class: "tbtn s", type: "button", text: "Miroir ↕", onclick: () => ed.flip("y") }),
+          h("button", { class: "tbtn s", type: "button", text: "Copier le style", onclick: () => GL.toast(ed.copyStyle() ? "Style copié." : "Rien à copier.") }),
+          h("button", { class: "tbtn s", type: "button", text: "Coller le style", onclick: async () => { if (!ed.styleClip) return GL.toast("Copiez d’abord un style."); await ed.pasteStyle(); renderInspector(); } }))),
+      shadowSec(o)];
+  }
+  const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+  const parseCol = (c) => { const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/.exec(c || ""); if (m) return { hex: "#" + [m[1], m[2], m[3]].map((x) => Number(x).toString(16).padStart(2, "0")).join(""), a: m[4] === undefined ? 1 : Number(m[4]) }; return { hex: /^#[0-9a-f]{6}$/i.test(c || "") ? c : "#000000", a: 1 }; };
+  function shadowSec(o) {
+    const sh = ed.shadowOf(o);
+    if (!sh) return sec("Ombre portée", h("button", { class: "tbtn wide", type: "button", text: "Ajouter une ombre", onclick: () => { ed.setShadow(o, {}); ed.commit("Ombre"); renderInspector(); } }));
+    const pc = parseCol(sh.color);
+    const set = (p) => ed.setShadow(o, p);
+    return sec("Ombre portée",
+      colorField("Couleur", () => parseCol(ed.shadowOf(o).color).hex, (v) => set({ color: rgba(v, parseCol(ed.shadowOf(o).color).a) })),
+      range("Opacité", () => pc.a, (v) => set({ color: rgba(parseCol(ed.shadowOf(o).color).hex, v) }), 0, 1, 0.05, (v) => Math.round(v * 100) + " %"),
+      range("Flou", () => sh.blur, (v) => set({ blur: v }), 0, 100, 1, (v) => v + " px"),
+      h("div", { class: "frow" }, num("Décalage X", () => ed.shadowOf(o).x, (v) => set({ x: v })), num("Décalage Y", () => ed.shadowOf(o).y, (v) => set({ y: v }))),
+      h("button", { class: "tbtn s danger", type: "button", text: "Retirer l’ombre", onclick: () => { ed.setShadow(o, null); ed.commit("Ombre"); renderInspector(); } }));
   }
   function pageInspector() {
     const p = ed.doc.pages[ed.page];
@@ -356,7 +395,8 @@
       sec("Adapter au format", fm, h("div", { class: "frow" }, h("label", { class: "nf" }, h("span", { text: "L" }), cw), h("label", { class: "nf" }, h("span", { text: "H" }), ch)),
         h("button", { class: "tbtn wide", type: "button", text: "Adapter la composition", onclick: async () => { const w = Math.round(Number(cw.value)), hh = Math.round(Number(ch.value)); if (!(w >= 64 && w <= 8000 && hh >= 64 && hh <= 8000)) return GL.toast("Dimensions invalides (64 à 8000 px)."); await ed.resizeDoc(w, hh); GL.toast("Composition adaptée : vérifiez les éléments."); renderInspector(); } }),
         h("p", { class: "pnote", text: "Les éléments sont repositionnés et mis à l’échelle sans déformation. Vérifiez le résultat, annulable avec Ctrl+Z." })),
-      sec("Affichage", chk("Grille", "grid"), chk("Marges de sécurité (5 %)", "margins"), chk("Alignement magnétique", "snap"))];
+      sec("Affichage", chk("Grille", "grid"), chk("Marges de sécurité (5 %)", "margins"), chk("Alignement magnétique", "snap")),
+      sec("Raccourcis", h("ul", { class: "keys" }, [["Ctrl+Z / Ctrl+Maj+Z", "Annuler / rétablir"], ["Ctrl+D", "Dupliquer"], ["Ctrl+C / Ctrl+V", "Copier / coller"], ["Ctrl+Alt+C / V", "Copier / coller le style"], ["Ctrl+G", "Grouper"], ["Ctrl+A", "Tout sélectionner"], ["Flèches (+Maj)", "Déplacer de 1 (10) px"], ["[ et ]", "Arrière / premier plan"], ["Ctrl+0", "Ajuster à l’écran"], ["Espace + glisser", "Déplacer la vue"], ["Ctrl+S", "Enregistrer"]].map(([k, t]) => h("li", {}, h("kbd", { text: k }), h("span", { text: t })))))];
   }
   function renderInspector() {
     const box = $("#inspector");
@@ -364,7 +404,7 @@
     const top = h("div", { class: "ihead" }, h("h2", { text: s.length === 0 ? "Page" : s.length > 1 ? `${s.length} objets` : (TYPE_LABEL[s[0].type] || "Objet") }), h("button", { class: "ibtn close-sheet", type: "button", "aria-label": "Fermer les propriétés", text: "×", onclick: () => document.body.classList.remove("props-open") }));
     let body;
     if (s.length === 0) body = pageInspector();
-    else if (s.length > 1) body = [sec("Sélection multiple", h("div", { class: "prow" }, h("button", { class: "tbtn", type: "button", text: "Grouper", onclick: () => ed.group() }), h("button", { class: "tbtn", type: "button", text: "Dupliquer", onclick: () => ed.duplicateSel() }), h("button", { class: "tbtn danger", type: "button", text: "Supprimer", onclick: () => ed.deleteSel() })), alignRow(), orderRow()), h("p", { class: "pnote", text: "Alignement sur la sélection. Ctrl+G pour grouper." })];
+    else if (s.length > 1) body = [sec("Sélection multiple", h("div", { class: "prow" }, h("button", { class: "tbtn", type: "button", text: "Grouper", onclick: () => ed.group() }), h("button", { class: "tbtn", type: "button", text: "Dupliquer", onclick: () => ed.duplicateSel() }), h("button", { class: "tbtn danger", type: "button", text: "Supprimer", onclick: () => ed.deleteSel() })), alignRow(), h("div", { class: "prow" }, h("button", { class: "tbtn s", type: "button", text: "Répartir ↔", disabled: s.length < 3, onclick: () => ed.distribute("h") }), h("button", { class: "tbtn s", type: "button", text: "Répartir ↕", disabled: s.length < 3, onclick: () => ed.distribute("v") })), orderRow()), h("p", { class: "pnote", text: "Alignement sur la sélection. Répartition à partir de 3 objets. Ctrl+G pour grouper." })];
     else {
       const o = s[0];
       body = [...(isText(o) ? textInspector(o) : isImage(o) ? imageInspector(o) : o.type === "group" ? [sec("Groupe", h("button", { class: "tbtn wide", type: "button", text: "Dégrouper", onclick: () => ed.ungroup() }))] : shapeInspector(o)), ...commonInspector(o)];

@@ -14,6 +14,11 @@ const studio = require("./lib/studio");
 const PORT = process.env.PORT || 3e3;
 const PAGE_SIZE = 24;
 const SORTS = ["recent", "popular", "downloads", "liked", "oldest"];
+const shortDesc = (d) => {
+  const f = /installez les polices gratuites (.+?) \(Google Fonts\)/.exec(d || "");
+  const s = String(d || "").replace(/ Fichier PSD à \d+ calques? : .*?(?= Textes modifiables| \d+×\d+ px\.)/, "").replace(/ Textes modifiables avec l’outil texte : .*?\(Google Fonts\)\./, "").replace(/ \d+×\d+ px\./, "").replace(" Libre d’usage pour vos projets personnels et commerciaux.", "").trim();
+  return f ? `${s} Polices gratuites : ${f[1]}.` : s;
+};
 const COLS = "id, title, description, category, tags, format, file_path, thumb_path, width, height, size, color, downloads, likes, created_at";
 const app = express();
 app.set("trust proxy", 1);
@@ -62,7 +67,7 @@ function publicAsset(r) {
     id: r.id,
     slug: `${r.id}-${slugify(r.title)}`,
     title: r.title,
-    description: r.description,
+    description: shortDesc(r.description),
     category: r.category,
     tags: r.tags || [],
     format: r.format,
@@ -379,7 +384,7 @@ app.get("/api/studio/templates", ah(async (req, res) => {
     const d = studio.info(r.file_path);
     if (!d) continue;
     const a = publicAsset(r);
-    items.push({ id: a.id, title: a.title, category: a.category, thumb: a.thumb, w: d.w, h: d.h, texts: d.texts, images: d.images });
+    items.push({ id: a.id, title: a.title, category: a.category, thumb: a.thumb, tags: (a.tags || []).slice(0, 12), w: d.w, h: d.h, texts: d.texts, images: d.images });
   }
   res.set("Cache-Control", cdn(300, 3600)).json({ items });
 }));

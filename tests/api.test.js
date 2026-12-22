@@ -65,10 +65,11 @@ test("collection inconnue refusée", async () => {
 test("recherche : total, pagination et hasMore cohérents", async () => {
   const p1 = await get("/api/assets?page=1");
   assert.strictEqual(p1.body.items.length, 24);
-  assert.strictEqual(p1.body.total, 228);
+  assert.strictEqual(p1.body.total, require("../scripts/demo-manifest.json").length);
   assert.strictEqual(p1.body.hasMore, true);
-  const last = await get("/api/assets?page=10");
-  assert.strictEqual(last.body.items.length, 12);
+  const total = require("../scripts/demo-manifest.json").length, pages = Math.ceil(total / 24);
+  const last = await get("/api/assets?page=" + pages);
+  assert.strictEqual(last.body.items.length, total - (pages - 1) * 24);
   assert.strictEqual(last.body.hasMore, false);
 });
 
@@ -121,6 +122,7 @@ test("fiche : calques, éléments modifiables et textes d'exemple", async () => 
   const a = (await get("/api/assets?q=Couverture%20de%20carrousel")).body.items[0];
   const page = await get(`/a/${a.slug}`);
   assert.match(page.body, /Calques du fichier \(7\)/);
+  assert.doesNotMatch(page.body, /Libre d’usage pour vos projets|Fichier PSD à \d+ calques/);
   assert.match(page.body, /Éléments modifiables/);
   assert.match(page.body, /Textes d’exemple à personnaliser/);
 });

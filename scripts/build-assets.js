@@ -11,6 +11,7 @@ const OUT = path.join(ROOT, "public", "demo");
 const GROUPS = [
   require("./assets/icons").singles,
   require("./assets/mockups").list,
+  require("./assets/studio7").list,
   require("./assets/studio6").list,
   require("./assets/studio5").list,
   require("./assets/studio4").list,
@@ -22,7 +23,7 @@ function ordered() {
   const [singles, mockups, ...studios] = GROUPS;
   const show = [];
   const max = Math.max(...studios.map((g) => g.length));
-  for (let i = 0; i < max; i++) for (const g of [studios[5], studios[4], studios[3], studios[2], studios[1], studios[0]]) if (g[i]) show.push(g[i]);
+  for (let i = 0; i < max; i++) for (const g of [...studios].reverse()) if (g[i]) show.push(g[i]);
   return [...singles, ...mockups, ...show.reverse()];
 }
 function copyFonts() {
