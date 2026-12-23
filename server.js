@@ -11,6 +11,7 @@ const { CATEGORIES, FORMATS, MAX_FILE_MB, slugify, CATEGORY_SLUGS } = require(".
 const { renderPage, sitemap, robots } = require("./lib/seo");
 const { BY_SLUG, COLLECTIONS, belongs } = require("./lib/collections");
 const studio = require("./lib/studio");
+const photos = require("./lib/photos");
 const PORT = process.env.PORT || 3e3;
 const PAGE_SIZE = 24;
 const SORTS = ["recent", "popular", "downloads", "liked", "oldest"];
@@ -46,6 +47,7 @@ app.use(compression());
 app.use(express.json({ limit: "20kb" }));
 const apiLimiter = rateLimit({ windowMs: 6e4, limit: 240, standardHeaders: true, legacyHeaders: false });
 const dlLimiter = rateLimit({ windowMs: 6e4, limit: 60, standardHeaders: true, legacyHeaders: false });
+const imgLimiter = rateLimit({ windowMs: 6e4, limit: 500, standardHeaders: true, legacyHeaders: false });
 const writeLimiter = rateLimit({ windowMs: 6e4, limit: 30, standardHeaders: true, legacyHeaders: false });
 const ah = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const fail = (status, message) => Object.assign(new Error(message), { status, expose: true });
@@ -395,6 +397,15 @@ app.get("/api/studio/template/:id", ah(async (req, res) => {
   const a = publicAsset(r);
   res.set("Cache-Control", cdn(300, 3600)).json({ id: a.id, slug: a.slug, title: a.title, url: `/studio/docs/${studio.nameOf(r.file_path)}.json` });
 }));
+app.get("/api/photos", ah(async (req, res) => {
+  try {
+    const d = await photos.search({ q: String(req.query.q || ""), page: parseInt(req.query.page, 10) || 1, orientation: String(req.query.o || ""), type: req.query.t === "illustration" ? "illustration" : "photo" });
+    res.set("Cache-Control", cdn(600, 3600)).json(d);
+  } catch (e) {
+    if (e.status === 400) throw e;
+    res.status(502).set("Cache-Control", "no-store").json({ error: "La recherche de photos est momentanément indisponible. Réessayez dans un instant." });
+  }
+}));
 app.use("/api", (req, res) => res.status(404).json({ error: "Route inconnue" }));
 const TEMPLATE = fs.readFileSync(path.join(__dirname, "views", "index.html"), "utf8");
 const siteUrl = (req) => process.env.SITE_URL || `${req.protocol}://${req.get("host")}`;
@@ -432,6 +443,24 @@ app.get("/collections", ah(async (req, res) => {
   const [meta, ...all] = await Promise.all([getMeta(), ...COLLECTIONS.map((c) => collectionSummary(c, 3))]);
   const collections = all.filter((c) => c.count > 0);
   html(res, 200, renderPage(TEMPLATE, { kind: "collections", base: siteUrl(req), meta, list: { items: [], total: 0 }, collections }));
+}));
+app.get("/photos/img/:id", imgLimiter, ah(async (req, res) => {
+  const id = String(req.params.id);
+  if (!photos.OV_ID.test(id) && !photos.WM_ID.test(id)) return res.status(400).type("text/plain").send("Identifiant invalide");
+  try {
+    const size = req.query.s === "full" ? "full" : "thumb";
+    const im = await photos.image(id, size);
+    const ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }[im.type] || "jpg";
+    res.set("Content-Type", im.type).set("Cache-Control", cdn(86400, 604800)).set("X-Robots-Tag", "noindex");
+    if (req.query.dl === "1") res.set("Content-Disposition", `attachment; filename="${slugify(im.title || "photo").slice(0, 60) || "photo"}.${ext}"`);
+    res.send(im.buf);
+  } catch (e) {
+    res.status(e.status === 404 ? 404 : 502).set("Cache-Control", "no-store").type("text/plain").send("Image indisponible");
+  }
+}));
+app.get("/photos", ah(async (req, res) => {
+  const meta = await getMeta();
+  html(res, 200, renderPage(TEMPLATE, { kind: "photos", base: siteUrl(req), meta, list: { items: [], total: 0 } }), 300);
 }));
 app.get("/favoris", ah(async (req, res) => {
   const meta = await getMeta();

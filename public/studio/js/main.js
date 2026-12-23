@@ -306,7 +306,20 @@
         await openDoc(p.doc, { id: p.id, templateId: p.templateId, assetSlug: p.assetSlug });
       } else if (seg === "new") {
         const m = /^(\d{2,4})x(\d{2,4})$/.exec(new URLSearchParams(location.search).get("f") || "");
-        if (m) { const w = +m[1], hh = +m[2]; await openDoc(GL.newDoc("Document sans titre", w, hh)); }
+        const qs = new URLSearchParams(location.search);
+        const pid = qs.get("photo");
+        if (pid && /^(ov-[0-9a-f-]{36}|wm-\d{1,12})$/i.test(pid)) {
+          const r = /^(\d{2,5})x(\d{2,5})$/.exec(qs.get("r") || "");
+          const k = r ? +r[1] / +r[2] : 1;
+          const [W, H] = k > 1.25 ? [1920, 1080] : k < 0.8 ? [1080, 1350] : [1080, 1080];
+          const doc = GL.newDoc("Photo", W, H);
+          try {
+            const url = await GL.fetchPhoto(pid);
+            doc.pages[0].objects.push({ id: GL.uid(), type: "image", src: url, x: 0, y: 0, width: W, height: H, name: "Photo", crop: { zoom: 1, fx: 0.5, fy: 0.5 } });
+          } catch (e) { GL.pendingToast = e.message || "Photo indisponible."; }
+          await openDoc(doc);
+          if (GL.pendingToast) { GL.toast(GL.pendingToast); GL.pendingToast = null; }
+        } else if (m) { const w = +m[1], hh = +m[2]; await openDoc(GL.newDoc("Document sans titre", w, hh)); }
         else if (!(await blankDialog())) await openDoc(GL.newDoc("Document sans titre", 1080, 1080));
       } else return fail("Adresse de document inconnue.");
     } catch (e) {

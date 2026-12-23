@@ -152,9 +152,75 @@
     drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); GL.importFiles([...e.dataTransfer.files]); });
     box.append(sec("Importer", drop), h("p", { class: "pnote", text: "Vos images restent dans ce navigateur : elles ne sont envoyées nulle part." }));
   }
+  GL.fetchPhoto = async (id) => {
+    const r = await fetch(`/photos/img/${encodeURIComponent(id)}?s=full`);
+    if (!r.ok) throw new Error("Cette photo n’a pas pu être chargée. Réessayez ou choisissez-en une autre.");
+    const b = await r.blob();
+    const f = new File([b], "photo", { type: b.type });
+    return (await GL.readImage(f)).url;
+  };
+  const photoUi = { q: "", items: [], page: 1, more: false, busy: false, err: "" };
+  async function photoLoad(box, replace) {
+    if (photoUi.busy) return;
+    photoUi.busy = true; photoUi.err = "";
+    if (replace) { photoUi.page = 1; photoUi.items = []; }
+    renderPhotos(box);
+    try {
+      const r = await fetch("/api/photos?" + new URLSearchParams({ q: photoUi.q, page: photoUi.page }));
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || "Recherche indisponible.");
+      photoUi.items.push(...d.items); photoUi.more = d.hasMore;
+      if (!photoUi.items.length) photoUi.err = "Aucune photo trouvée.";
+    } catch (e) { photoUi.err = e.message; }
+    photoUi.busy = false;
+    renderPhotos(box);
+  }
+  async function usePhoto(a, b) {
+    b.disabled = true;
+    try {
+      const url = await GL.fetchPhoto(a.id);
+      const o = ed.sel()[0];
+      if (o && isImage(o) && o.glFrame) {
+        const n = GL.fromFabric(o);
+        n.src = url; n.crop = { zoom: 1, fx: 0.5, fy: 0.5 }; n.replaceable = false;
+        const nf = await GL.toFabric(n);
+        const idx = ed.canvas.getObjects().indexOf(o);
+        ed.canvas.discardActiveObject(); ed.canvas.remove(o); ed.canvas.insertAt(idx, nf); ed.canvas.setActiveObject(nf); ed.canvas.requestRenderAll(); ed.commit("Remplacement d’image");
+        GL.toast("Image remplacée.");
+      } else {
+        const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+        const k = Math.min(1, (ed.doc.width * 0.7) / im.naturalWidth, (ed.doc.height * 0.7) / im.naturalHeight);
+        const w = Math.round(im.naturalWidth * k), hh = Math.round(im.naturalHeight * k);
+        await ed.addObject({ type: "image", src: url, x: Math.round((ed.doc.width - w) / 2), y: Math.round((ed.doc.height - hh) / 2), width: w, height: hh, name: a.title.slice(0, 40) || "Photo" });
+        GL.toast("Photo ajoutée.");
+      }
+    } catch (e) { GL.toast(e.message || "Photo indisponible."); }
+    b.disabled = false;
+  }
+  function renderPhotos(box) {
+    const wrap = box.querySelector("[data-photos]");
+    if (!wrap) return;
+    const cell = (a) => { const b = h("button", { class: "pcard phc", type: "button", title: `${a.title} · ${a.creator || a.source} · ${a.license}`, "aria-label": `Utiliser la photo : ${a.title}` }, h("img", { src: `/photos/img/${a.id}?s=thumb`, alt: "", loading: "lazy" })); b.addEventListener("click", () => usePhoto(a, b)); return b; };
+    wrap.replaceChildren(...[
+      h("div", { class: "pgrid" }, photoUi.items.map(cell)),
+      photoUi.busy ? h("p", { class: "pnote", text: "Recherche…" }) : null,
+      photoUi.err ? h("p", { class: "pnote", text: photoUi.err }) : null,
+      photoUi.more && !photoUi.busy ? h("button", { class: "tbtn wide", type: "button", text: "Afficher plus", onclick: () => { photoUi.page++; photoLoad(box, false); } }) : null
+    ].filter(Boolean));
+  }
+  function photoSection(box) {
+    const q = h("input", { type: "search", placeholder: "Photos libres : marché, plage, bureau…", value: photoUi.q, "aria-label": "Rechercher une photo libre de droits" });
+    const go = () => { photoUi.q = q.value.trim(); photoLoad(box, true); };
+    q.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+    const chips = ["Afrique", "Nature", "Ville", "Nourriture", "Texture"].map((t) => h("button", { class: "chipb", type: "button", text: t, onclick: () => { q.value = t; go(); } }));
+    const s = sec("Photos libres de droits", q, h("div", { class: "chiprow" }, chips), h("div", { "data-photos": "" }), h("p", { class: "pnote", text: "CC0 et domaine public. Cliquez une photo pour l’ajouter ; si une image est sélectionnée, elle est remplacée." }));
+    if (!photoUi.items.length && !photoUi.busy && !photoUi.err) { photoUi.q = photoUi.q || "Afrique"; q.value = photoUi.q; setTimeout(() => photoLoad(box, true), 0); }
+    else setTimeout(() => renderPhotos(box), 0);
+    return s;
+  }
   function panelImages(box) {
     const used = [...new Set(ed.doc.pages.flatMap((p) => p.objects.filter((o) => o.type === "image").map((o) => o.src)))];
-    box.append(sec("Images du projet", used.length ? h("div", { class: "pgrid" }, used.map((src) => h("button", { class: "pcard", type: "button", "aria-label": "Ajouter cette image", onclick: async () => { const im = new Image(); im.onload = async () => { const k = Math.min(1, (ed.doc.width * 0.5) / im.naturalWidth, (ed.doc.height * 0.5) / im.naturalHeight); const w = Math.round(im.naturalWidth * k), hh = Math.round(im.naturalHeight * k); await ed.addObject({ type: "image", src, x: Math.round((ed.doc.width - w) / 2), y: Math.round((ed.doc.height - hh) / 2), width: w, height: hh, name: "Image" }); }; im.src = src; } }, h("img", { src, alt: "", loading: "lazy" })))) : h("p", { class: "pnote", text: "Aucune image dans ce projet pour l’instant." })), h("button", { class: "tbtn wide", type: "button", text: "Importer des images", onclick: () => $("#fileIn").click() }));
+    box.append(photoSection(box), sec("Images du projet", used.length ? h("div", { class: "pgrid" }, used.map((src) => h("button", { class: "pcard", type: "button", "aria-label": "Ajouter cette image", onclick: async () => { const im = new Image(); im.onload = async () => { const k = Math.min(1, (ed.doc.width * 0.5) / im.naturalWidth, (ed.doc.height * 0.5) / im.naturalHeight); const w = Math.round(im.naturalWidth * k), hh = Math.round(im.naturalHeight * k); await ed.addObject({ type: "image", src, x: Math.round((ed.doc.width - w) / 2), y: Math.round((ed.doc.height - hh) / 2), width: w, height: hh, name: "Image" }); }; im.src = src; } }, h("img", { src, alt: "", loading: "lazy" })))) : h("p", { class: "pnote", text: "Aucune image dans ce projet pour l’instant." })), h("button", { class: "tbtn wide", type: "button", text: "Importer des images", onclick: () => $("#fileIn").click() }));
   }
 
   async function addShape(kind) {
@@ -336,7 +402,7 @@
     const fl = () => (o.glFilters = o.glFilters || {});
     const af = () => GL.applyFilters(o, o.glFilters);
     return [
-      sec("Image", h("button", { class: "tbtn wide", type: "button", text: "Remplacer l’image", onclick: () => $("#replaceIn").click() }),
+      sec("Image", h("button", { class: "tbtn wide", type: "button", text: "Remplacer l’image", onclick: () => $("#replaceIn").click() }), h("button", { class: "tbtn wide", type: "button", text: "Choisir une photo libre", onclick: () => GL.openTab("images") }),
         range("Zoom du recadrage", () => crop().zoom, (v) => { crop().zoom = v; re(); }, 1, 4, 0.01, (v) => Math.round(v * 100) + " %"),
         range("Position horizontale", () => crop().fx, (v) => { crop().fx = v; re(); }, 0, 1, 0.01, (v) => Math.round(v * 100) + " %"),
         range("Position verticale", () => crop().fy, (v) => { crop().fy = v; re(); }, 0, 1, 0.01, (v) => Math.round(v * 100) + " %")),

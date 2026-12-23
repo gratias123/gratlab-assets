@@ -160,3 +160,9 @@ body.has-sel:not(.props-open) .fab{display:block}
 .toast{bottom:84px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pcard.phc{min-height:0;padding:0;aspect-ratio:1;background:#2a3036}
+.pcard.phc img{width:100%;height:100%;object-fit:cover}
+.pcard.phc[disabled]{opacity:.5}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chipb{border:1px solid var(--line);background:var(--pan2);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}
+.chipb:hover{border-color:var(--acc2)}
