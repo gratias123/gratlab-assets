@@ -24,7 +24,7 @@
     for (const a of items) {
       const i = st.items.push(a) - 1;
       const ratio = a.w && a.h ? Math.min(1.8, Math.max(0.6, a.w / a.h)) : 1.2;
-      const img = el("img", { src: `/photos/img/${a.id}?s=thumb`, alt: a.title, loading: "lazy", decoding: "async" });
+      const img = el("img", { src: a.thumb || `/photos/img/${a.id}?s=thumb`, alt: a.title, loading: "lazy", decoding: "async" });
       const b = el("button", { type: "button", "data-i": i, "aria-label": `${a.title}, ouvrir le détail`, style: `aspect-ratio:${ratio.toFixed(3)}` }, img, el("span", { class: "pcap", text: a.creator || a.source }));
       img.addEventListener("error", () => b.classList.add("broken"));
       grid.append(el("li", { class: "pitem" }, b));
@@ -91,7 +91,7 @@
     if (!cur) return;
     const big = $("pdimg");
     big.alt = cur.title;
-    big.src = `/photos/img/${cur.id}?s=thumb`;
+    big.src = cur.thumb || `/photos/img/${cur.id}?s=thumb`;
     const full = new Image();
     full.onload = () => { if (cur && big.alt === cur.title) big.src = full.src; };
     full.src = `/photos/img/${cur.id}?s=full`;
@@ -102,7 +102,7 @@
     const src = $("pdsrc");
     src.hidden = !cur.landing;
     if (cur.landing) src.href = cur.landing;
-    $("pdlic").textContent = cur.license === "CC0" ? "Licence CC0 : aucune restriction, crédit facultatif." : "Domaine public : aucune restriction, crédit facultatif.";
+    $("pdlic").textContent = cur.license === "CC0" ? "Licence CC0 : aucune restriction, crédit facultatif." : cur.license === "Domaine public" ? "Domaine public : aucune restriction, crédit facultatif." : `Licence : ${cur.license}.`;
     dlg.showModal();
   });
   $("pclose").addEventListener("click", () => dlg.close());

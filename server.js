@@ -446,6 +446,10 @@ app.get("/collections", ah(async (req, res) => {
 }));
 app.get("/photos/img/:id", imgLimiter, ah(async (req, res) => {
   const id = String(req.params.id);
+  if (photos.LIB_ID.test(id)) {
+    const u = photos.localUrl(id, req.query.s === "full" ? "full" : "thumb");
+    return u ? res.redirect(302, u) : res.status(404).type("text/plain").send("Image indisponible");
+  }
   if (!photos.OV_ID.test(id) && !photos.WM_ID.test(id)) return res.status(400).type("text/plain").send("Identifiant invalide");
   try {
     const size = req.query.s === "full" ? "full" : "thumb";

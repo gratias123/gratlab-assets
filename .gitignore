@@ -13,3 +13,5 @@ public/studio/fonts/
 public/studio/vendor/
 lib/studio-index.json
 lib/studio-shell.html
+public/library/
+lib/library-index.json

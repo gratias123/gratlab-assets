@@ -1,0 +1,18 @@
+Bibliothèque de photos GratLab
+
+Déposez ici vos photos (JPG, PNG ou WebP) : elles apparaissent dans la page Photos et dans le panneau Images du Studio après le prochain déploiement.
+Le nom du fichier devient le titre (« marche-de-cotonou.jpg » donne « Marche de cotonou »).
+
+Pour ajouter un crédit, des mots-clés et une licence, créez le fichier credits.json :
+{
+  "marche-de-cotonou.jpg": {
+    "title": "Marché de Cotonou",
+    "creator": "Nom du photographe",
+    "creatorUrl": "https://...",
+    "source": "Photo personnelle",
+    "license": "Libre d’usage",
+    "tags": ["marché", "cotonou", "afrique", "commerce"]
+  }
+}
+
+Ne mettez que des photos dont vous détenez les droits ou qui sont libres de droits.

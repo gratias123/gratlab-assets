@@ -50,7 +50,7 @@
   const state = { tab: "templates", open: window.innerWidth > 820 };
   const TABS = [["assistant", "Assistant"], ["templates", "Modèles"], ["text", "Texte"], ["images", "Images"], ["elements", "Éléments"], ["style", "Style"], ["pages", "Calques"]];
   const renderRail = () => {
-    $("#rail").replaceChildren(...TABS.map(([id, label]) => h("button", { class: "rt" + (state.tab === id && state.open ? " on" : ""), type: "button", "aria-pressed": String(state.tab === id && state.open), onclick: () => { if (state.tab === id && window.innerWidth <= 820) state.open = !state.open; else { state.tab = id; state.open = true; } renderRail(); renderPanel(); } }, icon(id), h("span", { text: label }))));
+    $("#rail").replaceChildren(...TABS.map(([id, label]) => h("button", { class: "rt" + (state.tab === id && state.open ? " on" : ""), type: "button", "aria-pressed": String(state.tab === id && state.open), onclick: () => { if (state.tab === id && window.innerWidth <= 820) state.open = !state.open; else { state.tab = id; state.open = true; } renderRail(); renderPanel(); } }, icon(id), h("span", { text: label }), ...(id === "assistant" && state.badge ? [h("i", { class: "bdg", text: String(state.badge) })] : []))));
     document.body.classList.toggle("panel-open", state.open);
   };
 
@@ -202,7 +202,7 @@
   function renderPhotos(box) {
     const wrap = box.querySelector("[data-photos]");
     if (!wrap) return;
-    const cell = (a) => { const b = h("button", { class: "pcard phc", type: "button", title: `${a.title} · ${a.creator || a.source} · ${a.license}`, "aria-label": `Utiliser la photo : ${a.title}` }, h("img", { src: `/photos/img/${a.id}?s=thumb`, alt: "", loading: "lazy" })); b.addEventListener("click", () => usePhoto(a, b)); return b; };
+    const cell = (a) => { const b = h("button", { class: "pcard phc", type: "button", title: `${a.title} · ${a.creator || a.source} · ${a.license}`, "aria-label": `Utiliser la photo : ${a.title}` }, h("img", { src: a.thumb || `/photos/img/${a.id}?s=thumb`, alt: "", loading: "lazy" })); b.addEventListener("click", () => usePhoto(a, b)); return b; };
     wrap.replaceChildren(...[
       h("div", { class: "pgrid" }, photoUi.items.map(cell)),
       photoUi.busy ? h("p", { class: "pnote", text: "Recherche…" }) : null,
@@ -328,49 +328,107 @@
     return ed.doc.pages[ed.page].background && /^#/.test(ed.doc.pages[ed.page].background) ? ed.doc.pages[ed.page].background : "#ffffff";
   };
   const pick = (o) => { ed.canvas.discardActiveObject(); ed.canvas.setActiveObject(o); ed.canvas.requestRenderAll(); };
+  const cur = () => ed.canvas.getObjects().filter((o) => o.visible !== false);
+  const done = (label, msg) => { ed.canvas.requestRenderAll(); ed.commit(label); if (msg) GL.toast(msg); };
   function analyze() {
-    const objs = ed.canvas.getObjects().filter((o) => o.visible !== false);
+    const all = ed.canvas.getObjects();
+    const objs = cur();
     const texts = objs.filter((o) => o.isType && o.isType("textbox"));
     const imgs = objs.filter((o) => ["image", "fabricimage"].includes(String(o.type).toLowerCase()));
+    const W = ed.doc.width, H = ed.doc.height, M = Math.min(W, H);
     const tips = [];
     if (!objs.length) {
       tips.push({ id: "empty", level: "info", title: "La page est vide", text: "Choisissez un modèle ou ajoutez une photo pour commencer. Tout se modifie ensuite d’un clic.", actions: [["Voir les modèles", () => GL.openTab("templates")], ["Ajouter une photo", () => GL.openTab("images")]] });
       return tips;
     }
     const slots = imgs.filter((o) => o.glReplace);
-    if (slots.length) tips.push({ id: "slots", level: "todo", title: slots.length > 1 ? `${slots.length} photos à mettre` : "Une photo à mettre", text: "Ce modèle attend votre photo. Choisissez-en une libre de droits ou importez la vôtre : elle prend la place de l’image.", actions: [["Choisir une photo", () => { pick(slots[0]); GL.openTab("images"); }], ["Importer la mienne", () => { pick(slots[0]); $("#replaceIn").click(); }]] });
+    if (slots.length) tips.push({ id: "slots", level: "todo", title: slots.length > 1 ? `${slots.length} photos à mettre` : "Une photo à mettre", text: "Ce modèle attend votre photo. Choisissez-en une dans la bibliothèque ou importez la vôtre : elle prend la place de l’image.", actions: [["Choisir une photo", () => { pick(slots[0]); GL.openTab("images"); }], ["Importer la mienne", () => { pick(slots[0]); $("#replaceIn").click(); }]] });
     const sample = ed.doc.sampleTexts || {};
     const same = texts.filter((o) => o.glId && sample[o.glId] != null && sample[o.glId] === o.text);
     if (same.length) tips.push({ id: "sample", level: "todo", title: same.length > 1 ? `${same.length} textes d’exemple à remplacer` : "Un texte d’exemple à remplacer", text: "Les noms, prix, dates et adresses du modèle sont fictifs. Remplacez-les par les vôtres avant de partager.", actions: [["Modifier le suivant", () => { const o = same[0]; pick(o); if (o.enterEditing) { o.enterEditing(); o.selectAll && o.selectAll(); } }]] });
-    const low = [], small = [], out = [];
-    const W = ed.doc.width, H = ed.doc.height;
+    const low = [], small = [], out = [], tight = [];
     for (const o of texts) {
-      const bg = bgUnder(o, ed.canvas.getObjects());
+      const bg = bgUnder(o, all);
       const c = bg && typeof o.fill === "string" ? ratio(o.fill, bg) : null;
       if (c != null && c < 3 && (o.opacity ?? 1) > 0.5) low.push({ o, bg });
-      if (o.fontSize * (o.scaleY || 1) < Math.max(14, Math.min(W, H) * 0.016)) small.push(o);
+      if (o.fontSize * (o.scaleY || 1) < Math.max(14, M * 0.016)) small.push(o);
       const r = o.getBoundingRect();
       if (r.left < -4 || r.top < -4 || r.left + r.width > W + 4 || r.top + r.height > H + 4) out.push(o);
+      else if (!o.angle && (r.left < M * 0.025 || r.top < M * 0.025 || W - (r.left + r.width) < M * 0.025 || H - (r.top + r.height) < M * 0.025) && r.width < W * 0.96) tight.push(o);
     }
-    if (low.length) tips.push({ id: "contrast", level: "warn", title: low.length > 1 ? `${low.length} textes difficiles à lire` : "Un texte difficile à lire", text: "La couleur du texte est trop proche du fond. Sur un téléphone, on ne le verra presque pas.", actions: [["Corriger la lisibilité", () => { for (const { o, bg } of low) { const w = ratio("#ffffff", bg), k = ratio("#111111", bg); o.set("fill", w > k ? "#ffffff" : "#111111"); } ed.canvas.requestRenderAll(); ed.commit("Lisibilité"); GL.toast("Lisibilité corrigée."); }], ["Voir le texte", () => pick(low[0].o)]] });
-    if (small.length) tips.push({ id: "small", level: "warn", title: small.length > 1 ? `${small.length} textes trop petits` : "Un texte trop petit", text: "Les petits textes sont illisibles sur mobile. Une taille minimale confortable est conseillée.", actions: [["Agrandir", () => { const min = Math.round(Math.max(16, Math.min(W, H) * 0.02)); for (const o of small) { o.set({ fontSize: min * 1 / (o.scaleY || 1) }); o.initDimensions && o.initDimensions(); } ed.canvas.requestRenderAll(); ed.commit("Taille du texte"); GL.toast("Textes agrandis."); }], ["Voir le texte", () => pick(small[0])]] });
-    if (out.length) tips.push({ id: "out", level: "warn", title: out.length > 1 ? `${out.length} textes dépassent de la page` : "Un texte dépasse de la page", text: "Une partie sera coupée à l’export. Ramenez-le dans la page.", actions: [["Ramener dans la page", () => { for (const o of out) { const r = o.getBoundingRect(); const dx = r.left < 0 ? -r.left + 12 : r.left + r.width > W ? W - (r.left + r.width) - 12 : 0; const dy = r.top < 0 ? -r.top + 12 : r.top + r.height > H ? H - (r.top + r.height) - 12 : 0; o.set({ left: o.left + dx, top: o.top + dy }); o.setCoords(); } ed.canvas.requestRenderAll(); ed.commit("Recadrage"); GL.toast("Textes ramenés dans la page."); }], ["Voir le texte", () => pick(out[0])]] });
+    const fixLow = () => { for (const { o, bg } of low) o.set("fill", ratio("#ffffff", bg) > ratio("#111111", bg) ? "#ffffff" : "#111111"); done("Lisibilité", "Lisibilité corrigée."); };
+    const fixSmall = () => { const min = Math.round(Math.max(16, M * 0.02)); for (const o of small) { o.set({ fontSize: min / (o.scaleY || 1) }); o.initDimensions && o.initDimensions(); o.setCoords(); } done("Taille du texte", "Textes agrandis."); };
+    const fixOut = () => { for (const o of out) { const r = o.getBoundingRect(); const dx = r.left < 0 ? -r.left + 12 : r.left + r.width > W ? W - (r.left + r.width) - 12 : 0; const dy = r.top < 0 ? -r.top + 12 : r.top + r.height > H ? H - (r.top + r.height) - 12 : 0; o.set({ left: o.left + dx, top: o.top + dy }); o.setCoords(); } done("Recadrage", "Textes ramenés dans la page."); };
+    const fixTight = () => { const g = Math.round(M * 0.04); for (const o of tight) { const r = o.getBoundingRect(); const dx = r.left < g ? g - r.left : W - (r.left + r.width) < g ? -(g - (W - (r.left + r.width))) : 0; const dy = r.top < g ? g - r.top : H - (r.top + r.height) < g ? -(g - (H - (r.top + r.height))) : 0; o.set({ left: o.left + dx, top: o.top + dy }); o.setCoords(); } done("Marges", "Marges ajoutées."); };
+    if (low.length) tips.push({ id: "contrast", level: "warn", title: low.length > 1 ? `${low.length} textes difficiles à lire` : "Un texte difficile à lire", text: "La couleur du texte est trop proche du fond. Sur un téléphone, on ne le verra presque pas.", fix: fixLow, actions: [["Corriger la lisibilité", fixLow], ["Voir le texte", () => pick(low[0].o)]] });
+    if (small.length) tips.push({ id: "small", level: "warn", title: small.length > 1 ? `${small.length} textes trop petits` : "Un texte trop petit", text: "Les petits textes sont illisibles sur mobile.", fix: fixSmall, actions: [["Agrandir", fixSmall], ["Voir le texte", () => pick(small[0])]] });
+    if (out.length) tips.push({ id: "out", level: "warn", title: out.length > 1 ? `${out.length} textes dépassent de la page` : "Un texte dépasse de la page", text: "Une partie sera coupée à l’export. Ramenez-le dans la page.", fix: fixOut, actions: [["Ramener dans la page", fixOut], ["Voir le texte", () => pick(out[0])]] });
+    if (tight.length) tips.push({ id: "margins", level: "tip", title: tight.length > 1 ? `${tight.length} textes collés au bord` : "Un texte collé au bord", text: "Garder un peu d’air autour des textes rend le visuel plus pro et évite qu’ils soient coupés à l’impression.", fix: fixTight, actions: [["Ajouter des marges", fixTight], ["Voir le texte", () => pick(tight[0])]] });
+    const lefts = texts.filter((o) => !o.angle && (o.textAlign || "left") === "left");
+    const group = [];
+    for (const o of lefts) for (const q of lefts) if (o !== q && Math.abs(o.left - q.left) >= 1 && Math.abs(o.left - q.left) <= Math.max(14, M * 0.012) && !group.includes(o)) group.push(o);
+    if (group.length >= 2) {
+      const fixAlign = () => { const x = Math.min(...group.map((o) => o.left)); for (const o of group) { o.set("left", x); o.setCoords(); } done("Alignement", "Textes alignés."); };
+      tips.push({ id: "align", level: "tip", title: "Des textes sont presque alignés", text: "Quelques pixels de décalage se voient à l’œil. Les aligner donne un rendu net.", fix: fixAlign, actions: [["Aligner", fixAlign]] });
+    }
+    const sizes = texts.map((o) => ({ o, s: o.fontSize * (o.scaleY || 1) })).sort((x, y) => y.s - x.s);
+    if (sizes.length >= 3 && sizes[0].s < sizes[1].s * 1.3 && sizes[0].s >= 28) {
+      const fixTitle = () => { const t = sizes[0]; t.o.set({ fontSize: Math.round((sizes[1].s * 1.5) / (t.o.scaleY || 1)) }); t.o.initDimensions && t.o.initDimensions(); t.o.setCoords(); done("Titre", "Titre agrandi."); };
+      tips.push({ id: "hierarchy", level: "tip", title: "Le titre ne ressort pas assez", text: "Un bon visuel a un élément qui attire l’œil en premier. Agrandir le titre guide la lecture.", fix: fixTitle, actions: [["Agrandir le titre", fixTitle], ["Voir le titre", () => pick(sizes[0].o)]] });
+    }
+    const longT = texts.filter((o) => (o.text || "").length > 240);
+    if (longT.length) tips.push({ id: "long", level: "tip", title: "Un texte est très long", text: "Sur un visuel, 2 ou 3 lignes courtes sont lues. Au-delà, personne ne lit : gardez l’essentiel.", actions: [["Voir le texte", () => pick(longT[0])]] });
     const fams = new Set(texts.map((o) => o.fontFamily));
     if (fams.size > 3) tips.push({ id: "fonts", level: "tip", title: `${fams.size} polices différentes`, text: "Deux polices suffisent en général : une pour le titre, une pour le texte. Cela rend le visuel plus propre.", actions: [["Voir les calques", () => GL.openTab("pages")]] });
-    if (!tips.some((t) => t.level !== "info" && t.level !== "tip")) tips.unshift({ id: "ok", level: "ok", title: "Votre visuel est prêt", text: "Je n’ai rien trouvé à corriger. Vous pouvez l’exporter en PNG pour les réseaux sociaux, ou en PDF pour l’impression.", actions: [["Exporter", () => $("#exportBtn").click()]] });
+    if (!tips.some((t) => ["todo", "warn"].includes(t.level))) {
+      const k = W / H;
+      const alt = [["Story 1080×1920", 1080, 1920], ["Carré 1080×1080", 1080, 1080], ["Post 1080×1350", 1080, 1350], ["Bannière 1920×1080", 1920, 1080]].filter(([, w, hh]) => Math.abs(w / hh - k) > 0.15);
+      tips.unshift({ id: "ok", level: "ok", title: "Votre visuel est prêt", text: "Je n’ai rien de grave à signaler. Exportez en PNG pour les réseaux sociaux, ou en PDF pour l’impression.", actions: [["Exporter", () => $("#exportBtn").click()]] });
+      tips.push({ id: "formats", level: "tip", title: "Besoin d’un autre format ?", text: "Je peux adapter votre composition pour une autre plateforme. Vérifiez le résultat ensuite.", actions: alt.slice(0, 3).map(([label, w, hh]) => [label, async () => { await ed.resizeDoc(w, hh); GL.toast("Composition adaptée : vérifiez les éléments."); }]) });
+    }
     return tips;
   }
   const LEVEL = { todo: "À faire", warn: "À corriger", tip: "Conseil", info: "Pour commencer", ok: "Prêt" };
+  const count = (tips) => tips.filter((t) => ["todo", "warn", "tip"].includes(t.level)).length;
   function panelAssistant(box) {
     const tips = analyze();
-    const quick = [["Changer un texte", "Double-cliquez sur un texte du visuel pour l’écrire directement.", () => { const t = ed.canvas.getObjects().find((o) => o.isType && o.isType("textbox") && o.visible !== false); if (t) { pick(t); GL.toast("Double-cliquez sur le texte pour le modifier."); } else GL.openTab("text"); }], ["Ajouter une photo", "", () => GL.openTab("images")], ["Changer les couleurs", "", () => GL.openTab("style")], ["Ajouter un élément", "", () => GL.openTab("elements")], ["Exporter", "", () => $("#exportBtn").click()]];
-    box.append(
-      sec("Assistant", h("p", { class: "pnote", text: "Je regarde votre création et je vous dis quoi améliorer, en mots simples. Un clic suffit pour corriger." })),
-      sec("Que voulez-vous faire ?", h("div", { class: "qgrid" }, quick.map(([label, , run]) => h("button", { class: "tbtn", type: "button", text: label, onclick: run })))),
-      sec(tips.length === 1 && tips[0].level === "ok" ? "Résultat" : `Mes conseils (${tips.filter((t) => t.level !== "ok").length})`, ...tips.map((t) => h("div", { class: "tip tip-" + t.level }, h("span", { class: "tip-k", text: LEVEL[t.level] }), h("b", { text: t.title }), h("p", { text: t.text }), h("div", { class: "prow" }, t.actions.map(([label, run], i) => h("button", { class: "tbtn s" + (i === 0 ? " primary" : ""), type: "button", text: label, onclick: () => { run(); if (state.tab === "assistant") setTimeout(renderPanel, 60); } })))))),
-      h("p", { class: "pnote", text: "Analyse automatique : lisibilité, taille des textes, éléments hors page, textes d’exemple et photos à remplacer." })
-    );
+    const quick = [["Changer un texte", () => { const t = cur().find((o) => o.isType && o.isType("textbox")); if (t) { pick(t); GL.toast("Double-cliquez sur le texte pour le modifier."); } else GL.openTab("text"); }], ["Ajouter une photo", () => GL.openTab("images")], ["Changer les couleurs", () => GL.openTab("style")], ["Ajouter un élément", () => GL.openTab("elements")], ["Exporter", () => $("#exportBtn").click()]];
+    const fixable = tips.filter((t) => t.fix);
+    box.append(...[
+      sec("Assistant", h("p", { class: "pnote", text: "Je surveille votre création et je vous propose des améliorations au fur et à mesure. Vous n’avez rien à me demander." })),
+      fixable.length > 1 ? sec("Gagner du temps", h("button", { class: "tbtn wide primary", type: "button", text: `Tout corriger automatiquement (${fixable.length})`, onclick: () => { fixable.forEach((t) => t.fix()); setTimeout(renderPanel, 60); } })) : null,
+      sec(tips.length === 1 && tips[0].level === "ok" ? "Résultat" : `Mes suggestions (${count(tips)})`, ...tips.map((t) => h("div", { class: "tip tip-" + t.level }, h("span", { class: "tip-k", text: LEVEL[t.level] }), h("b", { text: t.title }), h("p", { text: t.text }), h("div", { class: "prow" }, t.actions.map(([label, run], i) => h("button", { class: "tbtn s" + (i === 0 ? " primary" : ""), type: "button", text: label, onclick: async () => { await run(); if (state.tab === "assistant") setTimeout(renderPanel, 60); } })))))),
+      sec("Aller plus vite", h("div", { class: "qgrid" }, quick.map(([label, run]) => h("button", { class: "tbtn", type: "button", text: label, onclick: run })))),
+      h("p", { class: "pnote", text: "Analyse automatique : lisibilité, taille et marges des textes, alignement, hiérarchie, éléments hors page, textes d’exemple et photos à remplacer." })
+    ].filter(Boolean));
   }
+  const nudge = { seen: new Set(), last: 0, doc: null, timer: null, el: null };
+  function hideNudge() { if (nudge.el) { nudge.el.remove(); nudge.el = null; } }
+  function watch() {
+    clearTimeout(nudge.timer);
+    nudge.timer = setTimeout(() => {
+      let tips;
+      try { tips = analyze(); } catch { return; }
+      const n = count(tips);
+      state.badge = n;
+      const b = document.querySelector("#rail .rt .bdg");
+      const first = document.querySelector("#rail .rt");
+      if (first && first.querySelector("span")) { let el = b; if (!el && n) { el = h("i", { class: "bdg" }); first.append(el); } if (el) { el.textContent = String(n); el.hidden = !n; } }
+      if (nudge.doc !== ed.doc) { nudge.doc = ed.doc; nudge.seen = new Set(); nudge.last = 0; hideNudge(); }
+      if (state.tab === "assistant" && state.open) return;
+      if (Date.now() - nudge.last < 15000) return;
+      const t = tips.find((x) => ["todo", "warn"].includes(x.level) && !nudge.seen.has(x.id) && x.actions.length);
+      if (!t) return;
+      nudge.seen.add(t.id);
+      nudge.last = Date.now();
+      hideNudge();
+      const [label, run] = t.actions[0];
+      nudge.el = h("div", { class: "nudge", role: "status" }, h("b", { text: "Suggestion" }), h("p", { text: t.title + ". " + (t.fix ? "Je peux le faire pour vous." : "") }), h("div", { class: "prow" }, h("button", { class: "tbtn s primary", type: "button", text: label, onclick: async () => { hideNudge(); await run(); watch(); } }), h("button", { class: "tbtn s", type: "button", text: "Plus tard", onclick: hideNudge })));
+      document.body.append(nudge.el);
+      setTimeout(() => { if (nudge.el && nudge.el.isConnected) hideNudge(); }, 14000);
+    }, 1400);
+  }
+  GL.watchAssistant = watch;
   function renderPanel() {
     const p = $("#panel");
     p.replaceChildren();
@@ -551,8 +609,8 @@
 
   ed.on("selection", () => { renderInspector(); if (state.tab === "pages") renderPanel(); });
   ed.on("transform", liveFields);
-  ed.on("page", () => { renderInspector(); if (["pages", "images", "style", "assistant"].includes(state.tab)) renderPanel(); });
-  ed.on("change", () => { if (["pages", "images", "style", "assistant"].includes(state.tab)) renderPanel(); liveFields(); });
+  ed.on("page", () => { watch(); renderInspector(); if (["pages", "images", "style", "assistant"].includes(state.tab)) renderPanel(); });
+  ed.on("change", () => { watch(); if (["pages", "images", "style", "assistant"].includes(state.tab)) renderPanel(); liveFields(); });
   ed.on("layers", () => { if (state.tab === "pages") renderPanel(); });
   ed.on("zoom", (z) => { $("#zoomVal").textContent = Math.round(z * 100) + " %"; });
   GL.bindChrome = () => {
@@ -585,5 +643,5 @@
       } catch (err) { GL.toast(err.message); }
     });
   };
-  GL.initUI = () => { if (ed.canvas.getObjects().length) state.tab = "assistant"; renderRail(); renderPanel(); renderInspector(); GL.bindChrome(); };
+  GL.initUI = () => { if (ed.canvas.getObjects().length) state.tab = "assistant"; renderRail(); setTimeout(watch, 600); renderPanel(); renderInspector(); GL.bindChrome(); };
 })();

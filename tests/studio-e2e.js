@@ -272,6 +272,22 @@ const truthy = (v, m) => { if (!v) throw new Error(m || "faux"); };
     const r = await page.evaluate(() => { const t = GL.ed.canvas.getObjects().filter((o) => o.isType("textbox"))[1]; return { fill: t.fill, fs: t.fontSize }; });
     eq(r.fill, "#111111"); truthy(r.fs >= 16, "taille " + r.fs);
   });
+  await t("assistant proactif : bulle de suggestion hors du panneau, pastille, correction en un clic", async () => {
+    await open(12);
+    await page.click('#rail button:has-text("Texte")');
+    await page.evaluate(() => { const t = GL.ed.canvas.getObjects().filter((o) => o.isType("textbox"))[1]; GL.ed.canvas.getObjects().filter((o) => o !== t && !o.isType("textbox")).forEach((o) => o.set("visible", false)); GL.ed.doc.pages[0].background = "#ffffff"; t.set({ fill: "#fbfbfb", left: 3 }); t.setCoords(); GL.ed.canvas.requestRenderAll(); GL.ed.commit("Test"); });
+    await page.waitForSelector(".nudge", { timeout: 6000 });
+    truthy((await page.textContent(".nudge")).includes("Suggestion"), "bulle");
+    truthy(await page.locator("#rail .rt .bdg").count() === 1, "pastille");
+    await page.click('.nudge button:has-text("Plus tard")');
+    eq(await page.locator(".nudge").count(), 0);
+    await page.click('#rail button:has-text("Assistant")');
+    await page.waitForSelector('#panel button:has-text("Tout corriger")');
+    await page.click('#panel button:has-text("Tout corriger")');
+    await page.waitForTimeout(300);
+    const r = await page.evaluate(() => { const t = GL.ed.canvas.getObjects().filter((o) => o.isType("textbox"))[1]; return { fill: t.fill, left: t.getBoundingRect().left }; });
+    eq(r.fill, "#111111"); truthy(r.left >= 20, "marge " + r.left);
+  });
   await t("menu latéral réduit à 7 entrées, sous-panneaux regroupés", async () => {
     eq(await page.locator("#rail .rt").count(), 7);
     await page.click('#rail button:has-text("Images")');

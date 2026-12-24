@@ -8,8 +8,13 @@ const PORT = 3142, UP = 3143;
 const base = `http://localhost:${PORT}`;
 const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64");
 const A = "11111111-1111-4111-8111-111111111111", B = "22222222-2222-4222-8222-222222222222", C = "33333333-3333-4333-8333-333333333333";
+const fs = require("node:fs");
+const INDEX = path.join(__dirname, "..", "lib", "library-index.json");
+let hadIndex = null;
 let up, proc, hits = { search: 0 }, queries = [];
 test.before(async () => {
+  hadIndex = fs.existsSync(INDEX) ? fs.readFileSync(INDEX) : null;
+  fs.writeFileSync(INDEX, JSON.stringify([{ id: "lib-marche-cotonou", title: "Marché de Cotonou", creator: "Awa", creatorUrl: null, source: "GratLab", license: "Libre d’usage", landing: null, w: 1600, h: 900, tags: ["marché", "afrique"] }, { id: "lib-portrait-test", title: "Portrait test", creator: null, creatorUrl: null, source: "GratLab", license: "Libre d’usage", landing: null, w: 800, h: 1200, tags: [] }]));
   up = http.createServer((req, res) => {
     const u = new URL(req.url, "http://x");
     const send = (o) => res.setHeader("Content-Type", "application/json").end(JSON.stringify(o));
@@ -46,11 +51,12 @@ test.before(async () => {
   }
   throw new Error("serveur de test indisponible");
 });
-test.after(() => { proc && proc.kill(); up && up.close(); });
+test.after(() => { proc && proc.kill(); up && up.close(); if (hadIndex) fs.writeFileSync(INDEX, hadIndex); else fs.rmSync(INDEX, { force: true }); });
 const j = async (u) => { const r = await fetch(base + u); return { r, d: await r.json().catch(() => ({})) }; };
 test("recherche : licences CC0 et domaine public seulement, texte nettoyé", async () => {
-  const { r, d } = await j("/api/photos?q=marché&page=1");
+  const { r, d: all } = await j("/api/photos?q=marché&page=1");
   assert.equal(r.status, 200);
+  const d = { ...all, items: all.items.filter((x) => !x.id.startsWith("lib-")) };
   assert.deepEqual(d.items.map((x) => x.license), ["CC0", "Domaine public"]);
   assert.equal(d.items[0].title, "Marché de Cotonou");
   assert.equal(d.items[0].source, "Flickr");
@@ -108,4 +114,23 @@ test("page /photos : rendue, indexable, dans le menu et le sitemap", async () =>
   assert.match(h, /<script src="\/photos\.js" defer>/);
   assert.match(h, /name="robots" content="index, follow/);
   assert.match(await (await fetch(base + "/sitemap.xml")).text(), /<loc>[^<]*\/photos<\/loc>/);
+});
+
+test("bibliothèque locale : passe en premier, filtre par mots et format, miniature directe", async () => {
+  const { d } = await j("/api/photos?q=marche");
+  assert.equal(d.items[0].id, "lib-marche-cotonou");
+  assert.equal(d.items[0].thumb, "/library/marche-cotonou-t.webp");
+  assert.equal(d.items[0].license, "Libre d’usage");
+  assert.equal(d.items[0].tags, undefined);
+  const t = await j("/api/photos?q=portrait&o=tall");
+  assert.equal(t.d.items[0].id, "lib-portrait-test");
+  const w = await j("/api/photos?q=portrait&o=wide");
+  assert.ok(!w.d.items.some((x) => x.id === "lib-portrait-test"));
+});
+test("bibliothèque locale : redirection des images, identifiant inconnu refusé", async () => {
+  const r = await fetch(`${base}/photos/img/lib-marche-cotonou?s=full&dl=1`, { redirect: "manual" });
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get("location"), "/library/marche-cotonou.webp");
+  assert.equal((await fetch(`${base}/photos/img/lib-inconnu`, { redirect: "manual" })).status, 404);
+  assert.equal((await fetch(`${base}/photos/img/lib-..%2Fx`, { redirect: "manual" })).status, 400);
 });
