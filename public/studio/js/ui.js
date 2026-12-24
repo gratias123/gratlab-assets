@@ -390,12 +390,29 @@
   }
   const LEVEL = { todo: "À faire", warn: "À corriger", tip: "Conseil", info: "Pour commencer", ok: "Prêt" };
   const count = (tips) => tips.filter((t) => ["todo", "warn", "tip"].includes(t.level)).length;
+  const ai = { q: "", a: "", busy: false };
+  function aiBox() {
+    const input = h("textarea", { class: "ai-q", rows: "3", maxlength: "600", placeholder: "Ex. : propose un titre pour ma promo", "aria-label": "Votre demande" });
+    input.value = ai.q; input.oninput = () => { ai.q = input.value; };
+    const send = async () => {
+      if (ai.busy || !ai.q.trim()) return;
+      ai.busy = true; ai.a = "Je réfléchis…"; renderPanel();
+      try {
+        const context = ed.canvas.getObjects().map((o) => o.text).filter(Boolean).join(" | ");
+        const r = await fetch("/api/assistant", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question: ai.q, context }) });
+        const d = await r.json(); ai.a = d.answer || d.error;
+      } catch { ai.a = "Connexion impossible. Réessayez."; }
+      ai.busy = false; renderPanel();
+    };
+    return sec("Demander à l’assistant", input, h("button", { class: "tbtn wide primary", type: "button", text: "Envoyer", onclick: send }), ...(ai.a ? [h("p", { class: "pnote", text: ai.a })] : []), h("p", { class: "pnote", text: "Votre demande et les textes du visuel sont envoyés à Google Gemini, qui peut les utiliser pour améliorer ses produits. N’écrivez rien de confidentiel." }));
+  }
   function panelAssistant(box) {
     const tips = analyze();
     const quick = [["Changer un texte", () => { const t = cur().find((o) => o.isType && o.isType("textbox")); if (t) { pick(t); GL.toast("Double-cliquez sur le texte pour le modifier."); } else GL.openTab("text"); }], ["Ajouter une photo", () => GL.openTab("images")], ["Changer les couleurs", () => GL.openTab("style")], ["Ajouter un élément", () => GL.openTab("elements")], ["Exporter", () => $("#exportBtn").click()]];
     const fixable = tips.filter((t) => t.fix);
     box.append(...[
-      sec("Assistant", h("p", { class: "pnote", text: "Je surveille votre création et je vous propose des améliorations au fur et à mesure. Vous n’avez rien à me demander." })),
+      aiBox(),
+      sec("Assistant", h("p", { class: "pnote", text: "Je surveille votre création et je vous propose des améliorations au fur et à mesure." })),
       fixable.length > 1 ? sec("Gagner du temps", h("button", { class: "tbtn wide primary", type: "button", text: `Tout corriger automatiquement (${fixable.length})`, onclick: () => { fixable.forEach((t) => t.fix()); setTimeout(renderPanel, 60); } })) : null,
       sec(tips.length === 1 && tips[0].level === "ok" ? "Résultat" : `Mes suggestions (${count(tips)})`, ...tips.map((t) => h("div", { class: "tip tip-" + t.level }, h("span", { class: "tip-k", text: LEVEL[t.level] }), h("b", { text: t.title }), h("p", { text: t.text }), h("div", { class: "prow" }, t.actions.map(([label, run], i) => h("button", { class: "tbtn s" + (i === 0 ? " primary" : ""), type: "button", text: label, onclick: async () => { await run(); if (state.tab === "assistant") setTimeout(renderPanel, 60); } })))))),
       sec("Aller plus vite", h("div", { class: "qgrid" }, quick.map(([label, run]) => h("button", { class: "tbtn", type: "button", text: label, onclick: run })))),

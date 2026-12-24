@@ -6,6 +6,7 @@ const express = require("express");
 const compression = require("compression");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
+const { askGemini, AI_BUSY } = require("./lib/assistant");
 const { sb, bucket, publicUrl, baseUrl, hasServiceKey } = require("./lib/supabase");
 const { CATEGORIES, FORMATS, MAX_FILE_MB, slugify, CATEGORY_SLUGS } = require("./lib/constants");
 const { renderPage, sitemap, robots } = require("./lib/seo");
@@ -406,6 +407,13 @@ app.get("/api/photos", ah(async (req, res) => {
     res.status(502).set("Cache-Control", "no-store").json({ error: "La recherche de photos est momentanément indisponible. Réessayez dans un instant." });
   }
 }));
+const aiLimiter = rateLimit({ windowMs: 36e5, limit: 15, standardHeaders: false, legacyHeaders: false, message: { error: AI_BUSY } });
+app.post("/api/assistant", aiLimiter, async (req, res) => {
+  const q = String(req.body?.question || "").trim().slice(0, 600);
+  if (!q) return res.status(400).json({ error: "Écrivez votre demande." });
+  const answer = await askGemini(q, String(req.body?.context || "").slice(0, 1500));
+  return answer ? res.json({ answer }) : res.status(503).json({ error: AI_BUSY });
+});
 app.use("/api", (req, res) => res.status(404).json({ error: "Route inconnue" }));
 const TEMPLATE = fs.readFileSync(path.join(__dirname, "views", "index.html"), "utf8");
 const siteUrl = (req) => process.env.SITE_URL || `${req.protocol}://${req.get("host")}`;

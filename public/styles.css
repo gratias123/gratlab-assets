@@ -359,3 +359,5 @@ main { min-height:60vh; }
 .fold-specs { margin-top:6px; }
 .detail-side .specs + .fold .specs { margin-top:8px; }
 @media (prefers-reduced-motion:reduce) { .fold > summary::after { transition:none; } }
+
+body:has(.hero) .top .search{display:none}

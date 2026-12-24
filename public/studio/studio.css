@@ -182,3 +182,5 @@ body.has-sel:not(.props-open) .fab{display:block}
 @keyframes ngin{from{opacity:0;transform:translateY(8px)}}
 @media (max-width:820px){.nudge{left:12px;right:12px;bottom:76px;max-width:none}}
 @media (prefers-reduced-motion:reduce){.nudge{animation:none}}
+
+.ai-q{width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:8px;margin-bottom:8px}
