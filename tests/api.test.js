@@ -121,7 +121,7 @@ test("icônes marquées transparentes, affiches non", async () => {
 test("fiche : calques, éléments modifiables et textes d'exemple", async () => {
   const a = (await get("/api/assets?q=Couverture%20de%20carrousel")).body.items[0];
   const page = await get(`/a/${a.slug}`);
-  assert.match(page.body, /Calques du fichier \(7\)/);
+  assert.match(page.body, /calques du fichier \(7\)/);
   assert.doesNotMatch(page.body, /Libre d’usage pour vos projets|Fichier PSD à \d+ calques/);
   assert.match(page.body, /Éléments modifiables/);
   assert.match(page.body, /Textes d’exemple à personnaliser/);

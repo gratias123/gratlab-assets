@@ -351,3 +351,11 @@ main { min-height:60vh; }
 .hero-cta .textlink + .textlink { margin-left:18px; }
 .hdr-cta { order:5; min-height:40px; padding:0 18px; }
 @media (max-width:820px) { .hdr-cta { order:1; } .brand { margin-right:auto; } }
+.fold { margin:14px 0 0; border-top:1px solid var(--line); padding-top:10px; }
+.fold > summary { cursor:pointer; font-weight:600; font-size:.92rem; list-style:none; display:flex; align-items:center; gap:8px; min-height:36px; }
+.fold > summary::-webkit-details-marker { display:none; }
+.fold > summary::after { content:""; width:7px; height:7px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); margin-left:auto; transition:transform .2s; }
+.fold[open] > summary::after { transform:rotate(225deg); }
+.fold-specs { margin-top:6px; }
+.detail-side .specs + .fold .specs { margin-top:8px; }
+@media (prefers-reduced-motion:reduce) { .fold > summary::after { transition:none; } }
