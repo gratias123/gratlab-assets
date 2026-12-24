@@ -349,3 +349,5 @@ main { min-height:60vh; }
 @media (prefers-reduced-motion:reduce) { .pitem img, .pcap, .pdlg[open] { transition:none; animation:none; } .pitem.skel { animation:none; } }
 .lead.tight { margin:0 0 14px; }
 .hero-cta .textlink + .textlink { margin-left:18px; }
+.hdr-cta { order:5; min-height:40px; padding:0 18px; }
+@media (max-width:820px) { .hdr-cta { order:1; } .brand { margin-right:auto; } }

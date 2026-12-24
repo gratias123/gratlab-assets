@@ -231,14 +231,14 @@ const truthy = (v, m) => { if (!v) throw new Error(m || "faux"); };
   });
   await t("kit de marque : couleurs enregistrées et conservées", async () => {
     await page.evaluate(() => { localStorage.removeItem("gratlab-brand"); });
-    await page.click('#rail button:has-text("Marque")');
+    await page.click('#rail button:has-text("Style")');
     await page.fill('#panel input[type=color]', "#12ab34");
     await page.click('#panel button:has-text("Ajouter")');
     const c = await page.evaluate(() => JSON.parse(localStorage.getItem("gratlab-brand")).colors);
     truthy(c.includes("#12ab34"), "couleur absente");
     await page.reload({ waitUntil: "load" });
     await page.waitForFunction(() => window.GL && GL.ed.doc);
-    await page.click('#rail button:has-text("Marque")');
+    await page.click('#rail button:has-text("Style")');
     truthy(await page.locator('#panel .swb[title="#12ab34"]').count() === 1, "couleur non restaurée");
   });
   await t("recherche de modèles par mot-clé (étiquettes)", async () => {
@@ -249,6 +249,35 @@ const truthy = (v, m) => { if (!v) throw new Error(m || "faux"); };
   });
   await t("nouvelles formes disponibles", async () => {
     eq(await page.evaluate(() => GL.ELEMENTS.length >= 40), true);
+  });
+  await t("assistant : ouvert par défaut, textes d'exemple détectés puis corrigés à la saisie", async () => {
+    await open(12);
+    eq(await page.evaluate(() => document.querySelector("#rail .rt.on span").textContent), "Assistant");
+    truthy(await page.locator("#panel .tip-todo").count() >= 1, "conseil texte d'exemple absent");
+    const before = await page.evaluate(() => Object.keys(GL.ed.doc.sampleTexts).length);
+    truthy(before > 3, "textes d'exemple non mémorisés");
+    await page.evaluate(() => { const t = GL.ed.canvas.getObjects().find((o) => o.isType("textbox")); t.set("text", "Mon texte"); GL.ed.canvas.requestRenderAll(); GL.ed.commit("Texte"); });
+    await page.waitForTimeout(200);
+    const left = await page.evaluate(() => { const s = GL.ed.doc.sampleTexts; return GL.ed.canvas.getObjects().filter((o) => o.isType("textbox") && s[o.glId] === o.text).length; });
+    eq(left, before - 1, "un texte modifié ne doit plus compter");
+  });
+  await t("assistant : texte illisible et trop petit corrigés en un clic", async () => {
+    await page.evaluate(() => { const t = GL.ed.canvas.getObjects().filter((o) => o.isType("textbox"))[1]; GL.ed.doc.pages[0].background = "#ffffff"; t.set({ fill: "#fafafa", fontSize: 8 }); GL.ed.canvas.getObjects().filter((o) => o !== t && !o.isType("textbox")).forEach((o) => o.set("visible", false)); GL.ed.canvas.requestRenderAll(); GL.ed.commit("Test"); });
+    await page.waitForSelector("#panel .tip-warn");
+    const titles = await page.locator("#panel .tip-warn b").allTextContents();
+    truthy(titles.some((x) => /difficile/.test(x)), "contraste non détecté : " + titles.join("|"));
+    truthy(titles.some((x) => /petit/.test(x)), "petit texte non détecté");
+    await page.click('#panel .tip-warn:has-text("difficile") button:has-text("Corriger")');
+    await page.click('#panel .tip-warn:has-text("petit") button:has-text("Agrandir")');
+    const r = await page.evaluate(() => { const t = GL.ed.canvas.getObjects().filter((o) => o.isType("textbox"))[1]; return { fill: t.fill, fs: t.fontSize }; });
+    eq(r.fill, "#111111"); truthy(r.fs >= 16, "taille " + r.fs);
+  });
+  await t("menu latéral réduit à 7 entrées, sous-panneaux regroupés", async () => {
+    eq(await page.locator("#rail .rt").count(), 7);
+    await page.click('#rail button:has-text("Images")');
+    truthy(await page.locator("#panel .drop").count() === 1 && await page.locator('#panel input[aria-label="Rechercher une photo libre de droits"]').count() === 1, "images : import + photos libres");
+    await page.click('#rail button:has-text("Style")');
+    truthy(await page.locator("#panel").innerText().then((x) => /Marque/i.test(x) && /Dégradés|Fonds|Couleurs/i.test(x)), "style regroupé");
   });
   await t("aucune erreur JavaScript", async () => { eq(errs.length, 0, errs.join(" | ")); });
 

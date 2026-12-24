@@ -166,3 +166,10 @@ body.has-sel:not(.props-open) .fab{display:block}
 .chiprow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chipb{border:1px solid var(--line);background:var(--pan2);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}
 .chipb:hover{border-color:var(--acc2)}
+.qgrid{display:grid;grid-template-columns:1fr;gap:8px}.qgrid .tbtn{text-align:left;white-space:normal}
+.tip{border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:var(--r);padding:10px 12px;margin-bottom:10px;background:var(--pan2)}
+.tip b{display:block;margin:2px 0 4px;font-size:13px}
+.tip p{margin:0 0 8px;font-size:12px;line-height:1.45;color:var(--mut)}
+.tip-k{font-size:11px;font-weight:700;color:var(--mut)}
+.tip-warn{border-left-color:#e8a317}.tip-todo{border-left-color:#e4007c}.tip-ok{border-left-color:#2fa56b}.tip-tip,.tip-info{border-left-color:#4a8fe0}
+.tbtn.primary{background:var(--acc2);color:#fff;border-color:var(--acc2)}

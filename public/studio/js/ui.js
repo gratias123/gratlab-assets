@@ -26,6 +26,8 @@
     import: '<path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v4h16v-4"/>',
     shapes: '<rect x="3" y="3" width="9" height="9" rx="1"/><circle cx="16.5" cy="16.5" r="4.5"/>',
     elements: '<path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7Z"/>',
+    assistant: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9Z"/>',
+    style: '<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="15.5" cy="10" r="1.2"/><path d="M12 21c2 0 2-2 2-3s1-2 3-2"/>',
     backgrounds: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l5-4 4 3 4-5 5 4"/>',
     colors: '<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="15.5" cy="10" r="1.2"/><path d="M12 21c2 0 2-2 2-3s1-2 3-2"/>',
     pages: '<rect x="6" y="3" width="12" height="16" rx="1.5"/><path d="M3 7v14h12"/>',
@@ -46,7 +48,7 @@
   GL.closeDialog = () => { const d = $("#dlg"); if (d.open) d.close(""); };
 
   const state = { tab: "templates", open: window.innerWidth > 820 };
-  const TABS = [["templates", "Modèles"], ["text", "Textes"], ["images", "Images"], ["import", "Importer"], ["shapes", "Formes"], ["elements", "Éléments"], ["backgrounds", "Fonds"], ["colors", "Couleurs"], ["brand", "Marque"], ["pages", "Pages"], ["layers", "Calques"]];
+  const TABS = [["assistant", "Assistant"], ["templates", "Modèles"], ["text", "Texte"], ["images", "Images"], ["elements", "Éléments"], ["style", "Style"], ["pages", "Calques"]];
   const renderRail = () => {
     $("#rail").replaceChildren(...TABS.map(([id, label]) => h("button", { class: "rt" + (state.tab === id && state.open ? " on" : ""), type: "button", "aria-pressed": String(state.tab === id && state.open), onclick: () => { if (state.tab === id && window.innerWidth <= 820) state.open = !state.open; else { state.tab = id; state.open = true; } renderRail(); renderPanel(); } }, icon(id), h("span", { text: label }))));
     document.body.classList.toggle("panel-open", state.open);
@@ -305,13 +307,77 @@
   const setLock = (o, v) => { o.glLocked = v; o.set({ lockMovementX: v, lockMovementY: v, lockRotation: v, lockScalingX: v, lockScalingY: v, hasControls: !v }); };
   GL.setLock = setLock;
 
+  const lum = (hex) => {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || "").trim());
+    if (!m) return null;
+    const v = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return x == null || y == null ? null : (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const bgUnder = (o, objs) => {
+    const r = o.getBoundingRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    for (let i = objs.indexOf(o) - 1; i >= 0; i--) {
+      const u = objs[i];
+      if (u.visible === false) continue;
+      const b = u.getBoundingRect();
+      if (cx < b.left || cx > b.left + b.width || cy < b.top || cy > b.top + b.height) continue;
+      const t = String(u.type).toLowerCase();
+      if (t === "image" || t === "fabricimage") return null;
+      if ((t === "rect" || t === "ellipse" || t === "path") && typeof u.fill === "string" && /^#/.test(u.fill) && (u.opacity ?? 1) > 0.85) return u.fill;
+    }
+    return ed.doc.pages[ed.page].background && /^#/.test(ed.doc.pages[ed.page].background) ? ed.doc.pages[ed.page].background : "#ffffff";
+  };
+  const pick = (o) => { ed.canvas.discardActiveObject(); ed.canvas.setActiveObject(o); ed.canvas.requestRenderAll(); };
+  function analyze() {
+    const objs = ed.canvas.getObjects().filter((o) => o.visible !== false);
+    const texts = objs.filter((o) => o.isType && o.isType("textbox"));
+    const imgs = objs.filter((o) => ["image", "fabricimage"].includes(String(o.type).toLowerCase()));
+    const tips = [];
+    if (!objs.length) {
+      tips.push({ id: "empty", level: "info", title: "La page est vide", text: "Choisissez un modèle ou ajoutez une photo pour commencer. Tout se modifie ensuite d’un clic.", actions: [["Voir les modèles", () => GL.openTab("templates")], ["Ajouter une photo", () => GL.openTab("images")]] });
+      return tips;
+    }
+    const slots = imgs.filter((o) => o.glReplace);
+    if (slots.length) tips.push({ id: "slots", level: "todo", title: slots.length > 1 ? `${slots.length} photos à mettre` : "Une photo à mettre", text: "Ce modèle attend votre photo. Choisissez-en une libre de droits ou importez la vôtre : elle prend la place de l’image.", actions: [["Choisir une photo", () => { pick(slots[0]); GL.openTab("images"); }], ["Importer la mienne", () => { pick(slots[0]); $("#replaceIn").click(); }]] });
+    const sample = ed.doc.sampleTexts || {};
+    const same = texts.filter((o) => o.glId && sample[o.glId] != null && sample[o.glId] === o.text);
+    if (same.length) tips.push({ id: "sample", level: "todo", title: same.length > 1 ? `${same.length} textes d’exemple à remplacer` : "Un texte d’exemple à remplacer", text: "Les noms, prix, dates et adresses du modèle sont fictifs. Remplacez-les par les vôtres avant de partager.", actions: [["Modifier le suivant", () => { const o = same[0]; pick(o); if (o.enterEditing) { o.enterEditing(); o.selectAll && o.selectAll(); } }]] });
+    const low = [], small = [], out = [];
+    const W = ed.doc.width, H = ed.doc.height;
+    for (const o of texts) {
+      const bg = bgUnder(o, ed.canvas.getObjects());
+      const c = bg && typeof o.fill === "string" ? ratio(o.fill, bg) : null;
+      if (c != null && c < 3 && (o.opacity ?? 1) > 0.5) low.push({ o, bg });
+      if (o.fontSize * (o.scaleY || 1) < Math.max(14, Math.min(W, H) * 0.016)) small.push(o);
+      const r = o.getBoundingRect();
+      if (r.left < -4 || r.top < -4 || r.left + r.width > W + 4 || r.top + r.height > H + 4) out.push(o);
+    }
+    if (low.length) tips.push({ id: "contrast", level: "warn", title: low.length > 1 ? `${low.length} textes difficiles à lire` : "Un texte difficile à lire", text: "La couleur du texte est trop proche du fond. Sur un téléphone, on ne le verra presque pas.", actions: [["Corriger la lisibilité", () => { for (const { o, bg } of low) { const w = ratio("#ffffff", bg), k = ratio("#111111", bg); o.set("fill", w > k ? "#ffffff" : "#111111"); } ed.canvas.requestRenderAll(); ed.commit("Lisibilité"); GL.toast("Lisibilité corrigée."); }], ["Voir le texte", () => pick(low[0].o)]] });
+    if (small.length) tips.push({ id: "small", level: "warn", title: small.length > 1 ? `${small.length} textes trop petits` : "Un texte trop petit", text: "Les petits textes sont illisibles sur mobile. Une taille minimale confortable est conseillée.", actions: [["Agrandir", () => { const min = Math.round(Math.max(16, Math.min(W, H) * 0.02)); for (const o of small) { o.set({ fontSize: min * 1 / (o.scaleY || 1) }); o.initDimensions && o.initDimensions(); } ed.canvas.requestRenderAll(); ed.commit("Taille du texte"); GL.toast("Textes agrandis."); }], ["Voir le texte", () => pick(small[0])]] });
+    if (out.length) tips.push({ id: "out", level: "warn", title: out.length > 1 ? `${out.length} textes dépassent de la page` : "Un texte dépasse de la page", text: "Une partie sera coupée à l’export. Ramenez-le dans la page.", actions: [["Ramener dans la page", () => { for (const o of out) { const r = o.getBoundingRect(); const dx = r.left < 0 ? -r.left + 12 : r.left + r.width > W ? W - (r.left + r.width) - 12 : 0; const dy = r.top < 0 ? -r.top + 12 : r.top + r.height > H ? H - (r.top + r.height) - 12 : 0; o.set({ left: o.left + dx, top: o.top + dy }); o.setCoords(); } ed.canvas.requestRenderAll(); ed.commit("Recadrage"); GL.toast("Textes ramenés dans la page."); }], ["Voir le texte", () => pick(out[0])]] });
+    const fams = new Set(texts.map((o) => o.fontFamily));
+    if (fams.size > 3) tips.push({ id: "fonts", level: "tip", title: `${fams.size} polices différentes`, text: "Deux polices suffisent en général : une pour le titre, une pour le texte. Cela rend le visuel plus propre.", actions: [["Voir les calques", () => GL.openTab("pages")]] });
+    if (!tips.some((t) => t.level !== "info" && t.level !== "tip")) tips.unshift({ id: "ok", level: "ok", title: "Votre visuel est prêt", text: "Je n’ai rien trouvé à corriger. Vous pouvez l’exporter en PNG pour les réseaux sociaux, ou en PDF pour l’impression.", actions: [["Exporter", () => $("#exportBtn").click()]] });
+    return tips;
+  }
+  const LEVEL = { todo: "À faire", warn: "À corriger", tip: "Conseil", info: "Pour commencer", ok: "Prêt" };
+  function panelAssistant(box) {
+    const tips = analyze();
+    const quick = [["Changer un texte", "Double-cliquez sur un texte du visuel pour l’écrire directement.", () => { const t = ed.canvas.getObjects().find((o) => o.isType && o.isType("textbox") && o.visible !== false); if (t) { pick(t); GL.toast("Double-cliquez sur le texte pour le modifier."); } else GL.openTab("text"); }], ["Ajouter une photo", "", () => GL.openTab("images")], ["Changer les couleurs", "", () => GL.openTab("style")], ["Ajouter un élément", "", () => GL.openTab("elements")], ["Exporter", "", () => $("#exportBtn").click()]];
+    box.append(
+      sec("Assistant", h("p", { class: "pnote", text: "Je regarde votre création et je vous dis quoi améliorer, en mots simples. Un clic suffit pour corriger." })),
+      sec("Que voulez-vous faire ?", h("div", { class: "qgrid" }, quick.map(([label, , run]) => h("button", { class: "tbtn", type: "button", text: label, onclick: run })))),
+      sec(tips.length === 1 && tips[0].level === "ok" ? "Résultat" : `Mes conseils (${tips.filter((t) => t.level !== "ok").length})`, ...tips.map((t) => h("div", { class: "tip tip-" + t.level }, h("span", { class: "tip-k", text: LEVEL[t.level] }), h("b", { text: t.title }), h("p", { text: t.text }), h("div", { class: "prow" }, t.actions.map(([label, run], i) => h("button", { class: "tbtn s" + (i === 0 ? " primary" : ""), type: "button", text: label, onclick: () => { run(); if (state.tab === "assistant") setTimeout(renderPanel, 60); } })))))),
+      h("p", { class: "pnote", text: "Analyse automatique : lisibilité, taille des textes, éléments hors page, textes d’exemple et photos à remplacer." })
+    );
+  }
   function renderPanel() {
     const p = $("#panel");
     p.replaceChildren();
     const box = h("div", { class: "pbox" });
     p.append(box);
-    const f = { templates: panelTemplates, text: panelText, images: panelImages, import: panelImport, shapes: panelShapes, elements: panelElements, backgrounds: panelBackgrounds, colors: panelColors, brand: panelBrand, pages: panelPages, layers: panelLayers }[state.tab];
-    f(box);
+    const fs = { assistant: [panelAssistant], templates: [panelTemplates], text: [panelText], images: [panelImages, panelImport], elements: [panelShapes, panelElements], style: [panelColors, panelBackgrounds, panelBrand], pages: [panelPages, panelLayers] }[state.tab] || [panelTemplates];
+    fs.forEach((f) => f(box));
   }
   GL.renderPanel = renderPanel;
   GL.openTab = (t) => { state.tab = t; state.open = true; renderRail(); renderPanel(); };
@@ -483,11 +549,11 @@
   GL.renderInspector = renderInspector;
   const liveFields = () => document.querySelectorAll("#inspector input[data-live]").forEach((i) => { if (document.activeElement !== i) i.value = String(Math.round(i._get() * 100) / 100); });
 
-  ed.on("selection", () => { renderInspector(); if (state.tab === "layers") renderPanel(); });
+  ed.on("selection", () => { renderInspector(); if (state.tab === "pages") renderPanel(); });
   ed.on("transform", liveFields);
-  ed.on("page", () => { renderInspector(); if (["pages", "layers", "images", "colors"].includes(state.tab)) renderPanel(); });
-  ed.on("change", () => { if (["pages", "layers", "images", "colors"].includes(state.tab)) renderPanel(); liveFields(); });
-  ed.on("layers", () => { if (state.tab === "layers") renderPanel(); });
+  ed.on("page", () => { renderInspector(); if (["pages", "images", "style", "assistant"].includes(state.tab)) renderPanel(); });
+  ed.on("change", () => { if (["pages", "images", "style", "assistant"].includes(state.tab)) renderPanel(); liveFields(); });
+  ed.on("layers", () => { if (state.tab === "pages") renderPanel(); });
   ed.on("zoom", (z) => { $("#zoomVal").textContent = Math.round(z * 100) + " %"; });
   GL.bindChrome = () => {
     $("#propsBtn").addEventListener("click", () => document.body.classList.toggle("props-open"));
@@ -519,5 +585,5 @@
       } catch (err) { GL.toast(err.message); }
     });
   };
-  GL.initUI = () => { renderRail(); renderPanel(); renderInspector(); GL.bindChrome(); };
+  GL.initUI = () => { if (ed.canvas.getObjects().length) state.tab = "assistant"; renderRail(); renderPanel(); renderInspector(); GL.bindChrome(); };
 })();

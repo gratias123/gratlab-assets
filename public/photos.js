@@ -54,6 +54,7 @@
       paint(d.items);
       st.hasMore = d.hasMore;
       status(st.items.length ? `${st.items.length} photo${st.items.length > 1 ? "s" : ""} affichée${st.items.length > 1 ? "s" : ""} pour « ${st.q || "Afrique"} »` : "");
+      if (d.degraded && st.items.length < 8) status(`Source principale momentanément saturée : seules quelques photos sont affichées pour « ${st.q} ». Réessayez plus tard.`);
       show("pempty", !st.items.length);
       show("pmore", st.hasMore);
     } catch (e) {

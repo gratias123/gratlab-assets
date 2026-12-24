@@ -78,6 +78,8 @@
     }
     const doc = await fetchJson(meta.url);
     doc.name = meta.title || doc.name;
+    doc.sampleTexts = {};
+    doc.pages.forEach((pg) => pg.objects.forEach((o) => { if (o.type === "text" && o.id) doc.sampleTexts[o.id] = o.text; }));
     return openDoc(doc, { templateId: id, assetSlug: meta.slug });
   };
 
