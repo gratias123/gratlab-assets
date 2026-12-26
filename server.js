@@ -85,8 +85,15 @@ function publicAsset(r) {
     layers: layerInfo(r.description),
     studio: studio.has(r.file_path),
     thumb: publicUrl(r.thumb_path),
+    scene: sceneUrl(r.thumb_path),
     preview: !isPsd && r.file_path ? publicUrl(r.file_path) : publicUrl(r.thumb_path.replace("/demo/thumbs/", "/demo/previews/"))
   };
+}
+let SCENES = new Set();
+try { SCENES = new Set(require("./lib/scenes-index.json")); } catch (_) {}
+function sceneUrl(thumbPath) {
+  const m = /^\/demo\/thumbs\/([a-z0-9-]+)\.webp$/.exec(String(thumbPath || ""));
+  return m && SCENES.has(m[1]) ? publicUrl(`/demo/scenes/${m[1]}.webp`) : null;
 }
 const parseId = (v) => {
   const id = Number(v);

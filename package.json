@@ -8,13 +8,13 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "node scripts/build-assets.js && node scripts/build-library.js",
+    "build": "node scripts/build-assets.js && node scripts/build-library.js && node scripts/build-scenes.js",
     "start": "node server.js",
     "dev": "node --env-file=.env --watch server.js",
     "test": "node --test tests/api.test.js tests/photos.test.js",
     "test:e2e": "node tests/e2e.js",
     "audit": "node scripts/audit-assets.js",
-    "check": "node --check server.js && node --check lib/seo.js && node --check lib/collections.js && node --check public/app.js && node --check public/admin/admin.js && node --check lib/studio.js && node --check public/studio/js/core.js && node --check public/studio/js/store.js && node --check public/studio/js/export.js && node --check public/studio/js/editor.js && node --check public/studio/js/library.js && node --check public/studio/js/ui.js && node --check public/studio/js/main.js && node --check scripts/assets/studio-export.js && node --check lib/photos.js && node --check public/photos.js && node --check scripts/build-library.js",
+    "check": "node --check server.js && node --check lib/seo.js && node --check lib/collections.js && node --check public/app.js && node --check public/admin/admin.js && node --check lib/studio.js && node --check public/studio/js/core.js && node --check public/studio/js/store.js && node --check public/studio/js/export.js && node --check public/studio/js/editor.js && node --check public/studio/js/library.js && node --check public/studio/js/ui.js && node --check public/studio/js/main.js && node --check scripts/assets/studio-export.js && node --check lib/photos.js && node --check public/photos.js && node --check scripts/build-library.js && node --check scripts/build-scenes.js",
     "test:studio": "node tests/studio-e2e.js",
     "test:photos": "node tests/photos-e2e.js",
     "build:library": "node scripts/build-library.js"

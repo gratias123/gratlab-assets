@@ -16,6 +16,15 @@
       ]
     },
     {
+      "source": "/demo/scenes/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/demo/thumbs/(.*)",
       "headers": [
         {
@@ -45,7 +54,7 @@
   ],
   "functions": {
     "server.js": {
-      "includeFiles": "{views/**,lib/studio-index.json,lib/studio-shell.html,lib/library-index.json}"
+      "includeFiles": "{views/**,lib/studio-index.json,lib/studio-shell.html,lib/library-index.json,lib/scenes-index.json}"
     }
   }
 }
